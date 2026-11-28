@@ -38,5 +38,32 @@ public class FormularioClasificacion {
         return botonVolver;
     }
 
+    public void ponerFilaClasificacion(int fila, String nombre, String puntos, String tiempo){
+
+        if (fila == 1){
+
+            nombre1.setText(nombre);
+            puntos1.setText(puntos);
+            tiempo1.setText(tiempo);
+
+        } else if (fila == 2) {
+
+            nombre2.setText(nombre);
+            puntos2.setText(puntos);
+            tiempo2.setText(tiempo);
+
+
+
+        } else if (fila == 3) {
+
+            nombre3.setText(nombre);
+            puntos3.setText(puntos);
+            tiempo3.setText(tiempo);
+
+        }
+
+
+    }
+
 
 }

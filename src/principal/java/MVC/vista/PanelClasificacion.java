@@ -8,6 +8,7 @@ public class PanelClasificacion extends JPanel {
     private Image[] fondos = new Image[4];
     private int indice = 0;
     private Timer timer;
+    private FormularioClasificacion formulario;
 
 
     public PanelClasificacion(VentanaPrincipal ventana) {
@@ -31,7 +32,7 @@ public class PanelClasificacion extends JPanel {
         setPreferredSize(new Dimension(800, 600));
         setLayout(null);
 
-        FormularioClasificacion formulario = new FormularioClasificacion();
+        formulario = new FormularioClasificacion();
         JPanel panelFormulario = formulario.getPanelPrincipal();
         panelFormulario.setBounds(206, 256, 388, 265);
         add(panelFormulario);
@@ -40,6 +41,30 @@ public class PanelClasificacion extends JPanel {
 
 
     }
+
+    public void  mostrarFilaClasificacion(int fila, String nombre, int puntaje, int segundos){
+
+        String puntajeTexto = String.format("%05d", puntaje);
+        String tiempoTexto = String.format("%02d:%02d", segundos / 60, segundos % 60);
+
+        formulario.ponerFilaClasificacion(fila, nombre, puntajeTexto, tiempoTexto);
+
+    }
+
+    public void limpiarFilaClasificacion(int fila){
+
+        formulario.ponerFilaClasificacion(fila, "", "","");
+
+
+    }
+
+
+
+
+
+
+
+
 
     @Override
     protected void paintComponent(Graphics g) {
