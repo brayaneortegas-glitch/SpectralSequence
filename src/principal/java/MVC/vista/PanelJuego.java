@@ -27,6 +27,19 @@ public class PanelJuego extends JPanel {
     private final Image vida = imagen("objetos/Vida_extra.png");
     private final Image exodo = imagen("objetos/Nexo.png");
     private final Image lluvia = imagen("proyectiles/Arghon_proyectil_juego.png");
+    private final Image espectroRenacido = imagen("animaciones/espectro/Espectro_reposo_renacido.png");
+    private final Image jefeFuria = imagen("animaciones/arghon-juego/Arghon_reposo_furia.png");
+    private final Image ianReposo = imagen("animaciones/ian-juego/Ian_reposo.png");
+    private final Image poderReposo = imagen("animaciones/ian-juego/Ian_reposo_poder.png");
+    private double ianXAnterior;
+    private final  Image ianSalto = imagen("animaciones/ian-juego/Ian_salto.png");
+    private final Image poderSalto = imagen("animaciones/ian-juego/Ian_salto_poder.png");
+    private double ianYAnterior;
+    private final Image nube1 = imagen("nivel/fondo/Nube_1.png");
+    private final Image nube2 = imagen("nivel/fondo/Nube_2.png");
+    private final Image nube3 = imagen("nivel/fondo/Nube_3.png");
+    private final Image ceniza = imagen("nivel/fondo/Ceniza_brasas.png");
+    private final Image neblina = imagen("nivel/fondo/Neblina.png");
     private final Indicadores indicadores = new Indicadores();
     private int camaraX;
     private int cuadro;
@@ -71,6 +84,11 @@ public class PanelJuego extends JPanel {
         Partida partida = controlador.getPartida();
         camaraX = Math.max(0, Math.min((int) jugador.getX() - 400, nivel.getAncho() - 800));
         dibujarCapa(g, cielo, 0.1);
+        dibujarNube(g, nube1, 240, 52, 50, 12, 100);
+        dibujarNube(g, nube2, 168, 40, 110, 8, 450);
+        dibujarNube(g, nube3, 120, 28, 170, 5, 700);
+        dibujarNube(g, neblina, 800, 144, 456, 6, 0);
+        dibujarNube(g, neblina, 800,144, 456,6,800);
         dibujarCapa(g, catedral, 0.3);
         dibujarCapa(g, ruinas, 0.6);
         Graphics mundo = g.create();
@@ -96,11 +114,27 @@ public class PanelJuego extends JPanel {
 
                 if (esJefe){
 
-                    dibujarAnclado(mundo, enemigo, jefe, 128,64,116, 2, cuadro, false);
+                    Arghon arghon = (Arghon) enemigo;
+                    Image hojajefe = jefe;
+
+                    if (arghon.getFase() == Arghon.Fase.FURIA){
+
+                        hojajefe = jefeFuria;
+                    }
+
+                    dibujarAnclado(mundo, enemigo, hojajefe,128,64, 116, 2, cuadro, false);
 
                 }else {
 
-                    dibujarAnclado(mundo, enemigo, espectro, 48,24,46,2, cuadro, false);
+                    Spectrum espectroActual = (Spectrum) enemigo;
+                    Image hojaEspectro = espectro;
+                    if (espectroActual.getEstado() == Spectrum.Estado.RENACIDO){
+
+                        hojaEspectro = espectroRenacido;
+
+                    }
+
+                    dibujarAnclado(mundo, enemigo, hojaEspectro, 48,24,46,2, cuadro, enemigo.getDireccion() > 0);
 
                 }
             }
@@ -126,18 +160,44 @@ public class PanelJuego extends JPanel {
 
         }
 
-        Image hojaIan;
-        if (jugador.isPoderActivo()){
-            hojaIan = poder;
-        }else {
+        boolean seMueve = jugador.getX() != ianXAnterior;
+
+        Image hojaIan = ianReposo;
+        if (seMueve){
 
             hojaIan = ian;
 
         }
+        if (jugador.isPoderActivo()){
+
+            hojaIan = poderReposo;
+
+
+        }
+        if (jugador.isPoderActivo() && seMueve){
+
+            hojaIan = poder;
+        }
+
+        boolean enAire = jugador.getY() != ianYAnterior;
+
+        if (enAire){
+
+            hojaIan = ianSalto;
+        }
+        if (enAire && jugador.isPoderActivo()){
+
+            hojaIan = poderSalto;
+
+
+        }
 
         dibujarAnclado(mundo, jugador, hojaIan, 80, 28, 62,1,  cuadro, jugador.getDireccion() < 0);
+        ianXAnterior = jugador.getX();
+        ianYAnterior = jugador.getY();
 
         mundo.dispose();
+        dibujarCeniza(g);
 
         g.setColor(Color.BLACK);
         //g.fillRect(0, 0, getWidth(), 32);
@@ -161,6 +221,34 @@ public class PanelJuego extends JPanel {
         int x = -(int) (camaraX * velocidad) % 1600;
         g.drawImage(imagen, x, 0, 1600, 600, this);
         g.drawImage(imagen, x + 1600, 0, 1600, 600, this);
+    }
+
+    private void dibujarNube(Graphics g, Image nube,int ancho, int alto, int y, double velocidad, int inicio){
+
+        double segundos = System.nanoTime() / 1_000_000_000.0;
+        int recorrido = 800 + ancho;
+        int x = (int) (inicio + segundos * velocidad - camaraX * 0.1) % recorrido;
+        if (x < 0){
+
+            x = x + recorrido;
+
+
+
+        }
+
+        g.drawImage(nube, x - ancho, y, ancho, alto, this);
+
+
+    }
+
+    private void dibujarCeniza(Graphics g){
+
+        int numero = cuadro % 16;
+        int origen = numero * 800;
+        g.drawImage(ceniza, 0,0, 800, 600, origen, 0, origen + 800, 300, this);
+
+
+
     }
 
     private void rectangulo(Graphics g, Entidad entidad, Color color) {
