@@ -43,6 +43,7 @@ public class PanelJuego extends JPanel {
     private final Indicadores indicadores = new Indicadores();
     private int camaraX;
     private int cuadro;
+    private PanelPausa pausa;
 
 
     public PanelJuego(ControladorJuego controlador, VentanaPrincipal ventana) {
@@ -58,6 +59,18 @@ public class PanelJuego extends JPanel {
             }
         });
         ciclo = new CicloJuego(controlador, this, ventana);
+        setLayout(null);
+        pausa = new PanelPausa(ventana);
+        pausa.setBounds(0,0,800,600);
+        pausa.setVisible(false);
+        add(pausa);
+        pausa.getBotonContinuar().addActionListener(e -> {
+
+            controlador.alternarPausa();
+            requestFocusInWindow();
+
+
+        });
     }
 
     private Image imagen(String ruta) {
@@ -209,12 +222,7 @@ public class PanelJuego extends JPanel {
         indicadores.dibujar(g,jugador.getSalud(), jugador.getCargaPoder(), partida.getVidas());
         indicadores.dibujarTexto(g, partida.getPuntaje(), partida.getSegundosJugados());
 
-        if (partida.estaPausada()) {
-            g.setColor(Color.BLACK);
-            g.fillRect(275, 260, 250, 45);
-            g.setColor(Color.WHITE);
-            g.drawString("PAUSA    ·    Esc para continuar", 306, 287);
-        }
+        pausa.setVisible(partida.estaPausada());
     }
 
     private void dibujarCapa(Graphics g, Image imagen, double velocidad) {
