@@ -20,7 +20,6 @@ public abstract class Personaje extends Entidad {
         return saludActual > 0;
     }
 
-    // El area que recibe disparos puede ser menor que la celda del sprite.
     public Rectangle2D obtenerLimitesImpacto() {
         return obtenerLimites();
     }

@@ -19,7 +19,6 @@ public class Arghon extends Enemigo {
     private static final double SEPARACION_LLUVIA = 65.0;
     private static final double ALTURA_LLUVIA = 300.0;
     private static final double MARGEN_BORDE_LLUVIA = 16.0;
-    // Cuerpo central en cada celda de 128 x 128: excluye margenes, baston y adornos.
     private static final double IMPACTO_X = 42.0 / 128;
     private static final double IMPACTO_Y = 32.0 / 128;
     private static final double IMPACTO_ANCHO = 48.0 / 128;

@@ -13,7 +13,6 @@ public class Spectrum extends Enemigo {
     private static final double TIEMPO_PARA_RENACER = 5.0;
     private static final double SEPARACION_ENEMIGOS = 4.0;
     private static final int SALUD_BASE = 12;
-    // Cuerpo aproximado dentro de cada celda de 48 x 48, sin los margenes y adornos.
     private static final double IMPACTO_X = 12.0 / 48;
     private static final double IMPACTO_Y = 2.0 / 48;
     private static final double IMPACTO_ANCHO = 20.0 / 48;
@@ -61,21 +60,42 @@ public class Spectrum extends Enemigo {
     }
 
     public void perseguir(Jugador jugador, Nivel nivel, double dt) {
-        if (dt <= 0.0 || !Double.isFinite(dt) || !detectar(jugador)) {
+        if (dt <= 0.0 || !Double.isFinite(dt)) {
             return;
         }
-        double diferenciaX = (jugador.getX() + jugador.getAncho() / 2.0) - (getX() + getAncho() / 2.0);
+        if (!detectar(jugador)) {
+            return;
+        }
+
+        double centroJugador = jugador.getX() + jugador.getAncho() / 2.0;
+        double centroEnemigo = getX() + getAncho() / 2.0;
+        double diferenciaX = centroJugador - centroEnemigo;
+
         if (diferenciaX == 0.0) {
             return;
         }
+        if (diferenciaX > 0) {
+            setDireccion(1);
+        } else {
+            setDireccion(-1);
+        }
 
-        setDireccion(diferenciaX > 0 ? 1 : -1);
+        double separacion = Math.abs(diferenciaX) - (getAncho() + jugador.getAncho()) / 2.0;
+        double distanciaRestante = separacion - rangoAtaque;
+        if (distanciaRestante < 0) {
+            distanciaRestante = 0;
+        }
 
-        double separacionX = Math.abs(diferenciaX) - (getAncho() + jugador.getAncho()) / 2.0;
-        double distanciaRestante = Math.max(0.0, separacionX - rangoAtaque);
-        double rapidez = (estado == Estado.RENACIDO) ? velocidadRenacido : getVelocidad();
+        double velocidad = getVelocidad();
+        if (estado == Estado.RENACIDO) {
+            velocidad = velocidadRenacido;
+        }
 
-        double paso = Math.min(rapidez * dt, distanciaRestante);
+        double paso = velocidad * dt;
+        if (paso > distanciaRestante) {
+            paso = distanciaRestante;
+        }
+
         moverSinAtravesar(getDireccion() * paso, nivel);
     }
 

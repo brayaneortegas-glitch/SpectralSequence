@@ -13,11 +13,11 @@ public class Jugador extends Personaje {
     private static final double COOLDOWN_INVULNERABILIDAD = 1.5;
     private static final double ALTURA_PISTOLA = 0.45;
     private static final double VELOCIDAD_PROYECTIL = 500;
-    // Cuerpo aproximado en las celdas de Ian (80 x 72), mirando a la derecha.
     private static final double IMPACTO_X = 14.0 / 80;
     private static final double IMPACTO_Y = 8.0 / 72;
     private static final double IMPACTO_ANCHO = 26.0 / 80;
     private static final double IMPACTO_ALTO = 54.0 / 72;
+    private static final double DURACION_ANIMACION_DISPARO = 0.20;
 
     private double velocidadY;
     private boolean enSuelo;
@@ -26,6 +26,8 @@ public class Jugador extends Personaje {
     private boolean poderActivo;
     private double segundosPoder;
     private double invulnerabilidadRestante;
+    private double tiempoDisparoRestante;
+    private boolean caminando;
 
     public Jugador(double x, double y, int ancho, int alto) {
         super(x, y, ancho, alto, SALUD_BASE, VELOCIDAD_BASE);
@@ -33,7 +35,12 @@ public class Jugador extends Personaje {
     }
 
     public void mover(int direccion, double dt) {
-        if (direccion == -1 || direccion == 1) {
+        if ((direccion == -1 || direccion == 1) && dt > 0.0) {
+            caminando = true;
+        } else {
+            caminando = false;
+        }
+        if (caminando) {
             setDireccion(direccion);
             establecerPosicion(getX() + direccion * getVelocidad() * dt, getY());
         }
@@ -44,6 +51,22 @@ public class Jugador extends Personaje {
             velocidadY = SALTO;
             enSuelo = false;
         }
+    }
+
+    public boolean estaEnSuelo() {
+        return enSuelo;
+    }
+
+    public boolean estaHerido() {
+        return invulnerabilidadRestante > 0.0;
+    }
+
+    public boolean estaCaminando() {
+        return caminando && enSuelo;
+    }
+
+    public boolean estaDisparando() {
+        return tiempoDisparoRestante > 0.0;
     }
 
     public void actualizar(double dt) {
@@ -62,6 +85,7 @@ public class Jugador extends Personaje {
         if (invulnerabilidadRestante > 0.0) {
             invulnerabilidadRestante = Math.max(0.0, invulnerabilidadRestante - dt);
         }
+        tiempoDisparoRestante = Math.max(0.0, tiempoDisparoRestante - dt);
     }
 
     public void aterrizarSobre(double ySuperior) {
@@ -76,13 +100,24 @@ public class Jugador extends Personaje {
 
     public Proyectil disparar() {
         Rectangle2D cuerpo = obtenerLimitesImpacto();
-        double origenX = (getDireccion() == 1) ? cuerpo.getMaxX() : cuerpo.getMinX();
-        double origenY = getY() + getAlto() * ALTURA_PISTOLA;
-        Proyectil bala = new Proyectil(origenX, origenY, getDireccion(), 0.0,
+        int direccion = getDireccion();
+        double x;
+        if (direccion == 1) {
+            x = cuerpo.getMaxX();
+        } else {
+            x = cuerpo.getMinX();
+        }
+        double y = getY() + getAlto() * ALTURA_PISTOLA;
+        Proyectil bala = new Proyectil(x, y, getDireccion(), 0.0,
                 VELOCIDAD_PROYECTIL, getDanioActual(), Proyectil.Origen.JUGADOR);
-        // x/y son la esquina de la bala: centrarla en la mano y sacarla hacia fuera.
-        bala.establecerPosicion(origenX - (getDireccion() < 0 ? bala.getAncho() : 0),
-                origenY - bala.getAlto() / 2.0);
+
+        if (direccion < 0) {
+            x -= bala.getAncho();
+        }
+        y -= bala.getAlto() / 2.0;
+        bala.establecerPosicion(x, y);
+
+        tiempoDisparoRestante = DURACION_ANIMACION_DISPARO;
         return bala;
     }
 
