@@ -3,6 +3,7 @@ package MVC.controlador;
 import MVC.modelo.entidades.Arghon;
 import MVC.modelo.entidades.Jugador;
 import MVC.modelo.mundo.Nivel;
+import MVC.modelo.mundo.Plataforma;
 import MVC.modelo.partida.GestorPartidas;
 import MVC.modelo.partida.Partida;
 
@@ -31,16 +32,41 @@ public class PruebaArenaArghon {
         Arghon jefe = nivel.getArghon();
         double inicioX = jefe.getX();
         double inicioY = jefe.getY();
-        for (int i = 0; i < 30; i++) {
+        comprobar(jefe.obtenerLimitesImpacto().getMaxY() == 536,
+                "Arghon espera inicialmente sobre el piso de la arena");
+        double[] ordenPlataformasX = {3296, 3744, 3520};
+        for (int i = 0; i < 8; i++) {
+            jefe.teletransportarse();
+            Plataforma destino = buscarPlataforma(nivel, ordenPlataformasX[i % ordenPlataformasX.length]);
             comprobar(jefe.getX() >= 3232 && jefe.getX() + jefe.getAncho() <= 3968,
                     "Arghon y todos sus destinos deben quedar dentro de la arena final");
-            comprobar(jefe.getY() + jefe.getAlto() == 536,
-                    "Arghon debe quedar sobre el piso de la arena");
-            jefe.teletransportarse();
+            comprobar(jefe.getX() + jefe.getAncho() / 2.0 == destino.getX() + destino.getAncho() / 2.0,
+                    "Recorrer izquierda, derecha y centro, centrado en cada plataforma");
+            comprobar(jefe.obtenerLimitesImpacto().getMaxY() == destino.getY(),
+                    "Los pies de Arghon deben quedar sobre la plataforma de destino");
+            for (Plataforma plataforma : nivel.getPlataformas()) {
+                comprobar(!jefe.obtenerLimitesImpacto().intersects(plataforma.obtenerLimites()),
+                        "El teletransporte no debe dejar a Arghon dentro de una plataforma o muro");
+            }
         }
         jefe.reiniciarCombate();
         comprobar(jefe.getX() == inicioX && jefe.getY() == inicioY,
                 "Reiniciar el combate devuelve al jefe a su posicion final inicial");
+        comprobar(jefe.obtenerLimitesImpacto().getMaxY() == 536,
+                "Al reiniciar, los pies vuelven a tocar el suelo sin flotar");
+        jefe.teletransportarse();
+        comprobar(jefe.getX() == ordenPlataformasX[0] && jefe.obtenerLimitesImpacto().getMaxY() == 440,
+                "Reiniciar tambien devuelve la secuencia a la plataforma izquierda");
+        jefe.reiniciarCombate();
+    }
+
+    private static Plataforma buscarPlataforma(Nivel nivel, double x) {
+        for (Plataforma plataforma : nivel.getPlataformas()) {
+            if (plataforma.getX() == x) {
+                return plataforma;
+            }
+        }
+        throw new AssertionError("No existe la plataforma de arena en x=" + x);
     }
 
     private static void comprobarEntrada(ControladorJuego juego) throws Exception {

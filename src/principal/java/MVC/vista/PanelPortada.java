@@ -35,7 +35,7 @@ public class PanelPortada extends JPanel {
         formulario.getBotonNueva().addActionListener(e -> ventana.mostrar(new PanelNombre(ventana)));
         formulario.getBotonInstrucciones().addActionListener(e -> ventana.mostrar(new PanelInstrucciones(ventana)));
         formulario.getBotonSalir().addActionListener(e -> System.exit(0));
-        formulario.getBotonClasificacion().addActionListener(e -> ventana.mostrar(new PanelClasificacion(ventana)));
+        formulario.getBotonClasificacion().addActionListener(e -> ventana.mostrarClasificacion());
 
 
     }
