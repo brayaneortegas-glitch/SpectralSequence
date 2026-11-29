@@ -275,6 +275,25 @@ public class PanelJuego extends JPanel {
         indicadores.dibujar(g,jugador.getSalud(), jugador.getCargaPoder(), partida.getVidas());
         indicadores.dibujarTexto(g, partida.getPuntaje(), partida.getSegundosJugados());
 
+        for (Enemigo enemigo : nivel.getEnemigos()){
+
+            if (enemigo instanceof Arghon){
+
+                Arghon jefeActual = (Arghon) enemigo;
+                if (jefeActual.estaEnCombate() && jefeActual.estaVivo()){
+
+                    indicadores.dibujarBarraJefe(g, jefeActual.getSalud(), jefeActual.getSaludMaxima(), cuadro);
+
+                }
+
+
+
+            }
+
+
+
+        }
+
         pausa.setVisible(partida.estaPausada());
     }
 
