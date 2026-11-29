@@ -6,7 +6,6 @@ import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.ThreadLocalRandom;
 
 public class Arghon extends Enemigo {
 
@@ -25,7 +24,15 @@ public class Arghon extends Enemigo {
     private static final double IMPACTO_ALTO = 84.0 / 128;
     private Fase fase;
     private boolean combateActivo;
-    private int umbralPendiente;
+    private int siguienteDestino;
+    private double tiempoTeleport;
+    private int filasPendientes;
+    private double esperaFila;
+    private double lluviaX;
+    private double lluviaY;
+    private double velocidadLluvia;
+    private static final double INTERVALO_TELEPORT = 6.0;
+    private static final double INTERVALO_FILA = 0.28;
     private final double xOrigen;
     private final double yOrigen;
     private final List<Point2D.Double> posicionesTeleport;
@@ -39,7 +46,7 @@ public class Arghon extends Enemigo {
         this.xOrigen = x;
         this.yOrigen = y;
         this.combateActivo = false;
-        this.umbralPendiente = 150;
+        this.tiempoTeleport = INTERVALO_TELEPORT;
         this.posicionesTeleport = new ArrayList<>();
 
         for (Point2D.Double posicion : posicionesTeletransporte) {
@@ -57,7 +64,6 @@ public class Arghon extends Enemigo {
 
     @Override
     public Rectangle2D obtenerLimitesImpacto() {
-        // La vista mantiene la orientacion de esta hoja aunque cambie la direccion del ataque.
         return new Rectangle2D.Double(getX() + getAncho() * IMPACTO_X,
                 getY() + getAlto() * IMPACTO_Y,
                 getAncho() * IMPACTO_ANCHO, getAlto() * IMPACTO_ALTO);
@@ -70,7 +76,7 @@ public class Arghon extends Enemigo {
         }
 
         double centroX = getX() + getAncho() / 2.0;
-        double centroJugadorX = jugador.getX() + jugador.getAncho() / 2.0;
+        double centroJugadorX = jugador.obtenerLimitesImpacto().getCenterX();
 
         if (centroJugadorX >= centroX) {
             setDireccion(1);
@@ -79,9 +85,14 @@ public class Arghon extends Enemigo {
         }
 
         double anchoLluvia = (CANTIDAD_PROYECTILES_LLUVIA - 1) * SEPARACION_LLUVIA;
-        double inicioX = Math.max(MARGEN_BORDE_LLUVIA,
-                Math.min(centroJugadorX - anchoLluvia / 2.0,
-                        nivel.getAncho() - MARGEN_BORDE_LLUVIA - anchoLluvia));
+        double inicioX = centroJugadorX - anchoLluvia / 2.0;
+        double maximoInicioX = nivel.getAncho() - MARGEN_BORDE_LLUVIA - anchoLluvia;
+
+        if (inicioX < MARGEN_BORDE_LLUVIA) {
+            inicioX += Math.ceil((MARGEN_BORDE_LLUVIA - inicioX) / SEPARACION_LLUVIA) * SEPARACION_LLUVIA;
+        } else if (inicioX > maximoInicioX) {
+            inicioX -= Math.ceil((inicioX - maximoInicioX) / SEPARACION_LLUVIA) * SEPARACION_LLUVIA;
+        }
         double origenY = Math.max(0.0, jugador.getY() - ALTURA_LLUVIA);
 
         double velocidadProyectil;
@@ -90,40 +101,38 @@ public class Arghon extends Enemigo {
         } else {
             velocidadProyectil = VELOCIDAD_PROYECTIL;
         }
-        // La oleada cae verticalmente; Ian puede moverse entre sus proyectiles.
-        for (int i = 0; i < CANTIDAD_PROYECTILES_LLUVIA; i++) {
-            double origenX = inicioX + i * SEPARACION_LLUVIA;
-            Proyectil proyectil = new Proyectil(origenX, origenY,
-                    0.0, 1.0, velocidadProyectil,
-                    getDanio(), Proyectil.Origen.ENEMIGO);
-            nivel.agregarProyectil(proyectil);
-        }
+        lluviaX = inicioX;
+        lluviaY = origenY;
+        velocidadLluvia = velocidadProyectil;
+        emitirFila(nivel);
+        filasPendientes = 2;
+        esperaFila = INTERVALO_FILA;
         reiniciarCooldown();
+    }
+
+    private void emitirFila(Nivel nivel) {
+        for (int i = 0; i < CANTIDAD_PROYECTILES_LLUVIA; i++) {
+            double x = lluviaX + i * SEPARACION_LLUVIA;
+            Proyectil bala = new Proyectil(x, lluviaY, 0, 1, velocidadLluvia,
+                    getDanio(), Proyectil.Origen.ENEMIGO, true);
+            bala.establecerPosicion(x - bala.getAncho() / 2.0, lluviaY);
+            nivel.agregarProyectil(bala);
+        }
     }
 
     public void teletransportarse() {
         if (estaDerrotado()) {
             return;
         }
-        List<Point2D.Double> destinos = new ArrayList<>();
-
-        for (Point2D.Double posicion : posicionesTeleport) {
-            boolean esPosicionActual = posicion.x == getX() && posicion.y == getY();
-            if (!esPosicionActual) {
-                destinos.add(posicion);
-            }
-        }
-        if (destinos.isEmpty()) {
-            return;
-        }
-        int indice = ThreadLocalRandom.current().nextInt(destinos.size());
-        Point2D.Double destino = destinos.get(indice);
+        if (posicionesTeleport.isEmpty()) return;
+        Point2D.Double destino = posicionesTeleport.get(siguienteDestino);
+        siguienteDestino = (siguienteDestino + 1) % posicionesTeleport.size();
         establecerPosicion(destino.x, destino.y);
     }
 
     @Override
     public void actualizar(double dt, Jugador jugador, Nivel nivel) {
-        if (!combateActivo) {
+        if (!combateActivo || jugador == null || jugador.estaMuerto() || dt <= 0 || !Double.isFinite(dt)) {
             return;
         }
         double multiplicadorVelocidad;
@@ -132,24 +141,34 @@ public class Arghon extends Enemigo {
         } else {
             multiplicadorVelocidad = 1.0;
         }
+        if (filasPendientes > 0) {
+            esperaFila -= dt;
+            while (filasPendientes > 0 && esperaFila <= 0) {
+                emitirFila(nivel);
+                filasPendientes--;
+                esperaFila += INTERVALO_FILA;
+            }
+        }
+        tiempoTeleport -= dt;
+        if (tiempoTeleport <= 0) {
+            teletransportarse();
+            tiempoTeleport = INTERVALO_TELEPORT;
+        }
         actualizarCooldown(dt * multiplicadorVelocidad);
         atacar(jugador, nivel);
     }
 
     @Override
     public boolean recibirDanio(int cantidad) {
+        if (!combateActivo) {
+            return false;
+        }
         boolean daniado = super.recibirDanio(cantidad);
         if (!daniado) {
             return false;
         }
         if (getSalud() < 100) {
             fase = Fase.FURIA;
-        }
-        while (umbralPendiente > 0 && getSalud() <= umbralPendiente) {
-            umbralPendiente -= 50;
-            if (estaVivo()) {
-                teletransportarse();
-            }
         }
         return true;
     }
@@ -180,7 +199,10 @@ public class Arghon extends Enemigo {
         setDireccion(1);
         fase = Fase.NORMAL;
         combateActivo = false;
-        umbralPendiente = 150;
+        siguienteDestino = 0;
+        tiempoTeleport = INTERVALO_TELEPORT;
+        filasPendientes = 0;
+        esperaFila = 0;
         reiniciarCooldown();
     }
 }

@@ -60,7 +60,10 @@ public class ControladorJuego {
     }
 
     public void disparar() {
-        if (!partida.estaPausada() && !partida.estaTerminada()) nivel.agregarProyectil(nivel.getJugador().disparar());
+        if (!partida.estaPausada() && !partida.estaTerminada()) {
+            Proyectil bala = nivel.getJugador().disparar();
+            if (bala != null) nivel.agregarProyectil(bala);
+        }
     }
 
     public void activarPoder() {

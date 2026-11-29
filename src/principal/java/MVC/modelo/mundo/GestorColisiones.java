@@ -70,7 +70,7 @@ public class GestorColisiones {
             }
 
 
-            if (tocaPlataforma(proyectil, nivel)) {
+            if (!proyectil.atraviesaPlataformas() && tocaPlataforma(proyectil, nivel)) {
                 proyectil.destruir();
                 continue;
             }

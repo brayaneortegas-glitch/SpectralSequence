@@ -92,16 +92,17 @@ public class Nivel {
         enemigos.add(new Spectrum(4, 1, 1.2, 2496, 344 - ALTO_SPECTRUM, ANCHO_SPECTRUM, ALTO_SPECTRUM, 100.0, 300.0, 15.0));
 
         List<Point2D.Double> destinos = new ArrayList<>();
-        double yArghon = SUELO_ARENA_ARGHON - ALTO_ARGHON;
-        destinos.add(new Point2D.Double(3360, yArghon));
-        destinos.add(new Point2D.Double(3560, yArghon));
-        destinos.add(new Point2D.Double(3760, yArghon));
+        double piesArghon = ALTO_ARGHON * 116.0 / 128.0;
+        double yArghon = SUELO_ARENA_ARGHON - piesArghon;
+        destinos.add(new Point2D.Double(3296, 435 - piesArghon));
+        destinos.add(new Point2D.Double(3744, 435 - piesArghon));
+        destinos.add(new Point2D.Double(3520, 340 - piesArghon));
 
         enemigos.add(new Arghon(5, 1, 2.0, 3560, yArghon, ANCHO_ARGHON, ALTO_ARGHON, destinos));
 
 
-        objetos.add(new ObjetoRecogible(500, 608, 32, 32, 1, ObjetoRecogible.Tipo.VIDA));
-        objetos.add(new ObjetoRecogible(1500, 608, 32, 32, 2, ObjetoRecogible.Tipo.VIDA));
+        objetos.add(new ObjetoRecogible(576, 500, 32, 32, 1, ObjetoRecogible.Tipo.VIDA));
+        objetos.add(new ObjetoRecogible(3100, 500, 32, 32, 2, ObjetoRecogible.Tipo.VIDA));
     }
 
     public void actualizar(double dt) {
