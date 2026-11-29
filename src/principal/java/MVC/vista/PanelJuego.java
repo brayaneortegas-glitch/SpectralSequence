@@ -35,11 +35,19 @@ public class PanelJuego extends JPanel {
     private final  Image ianSalto = imagen("animaciones/ian-juego/Ian_salto.png");
     private final Image poderSalto = imagen("animaciones/ian-juego/Ian_salto_poder.png");
     private double ianYAnterior;
+    private final Image ianDisparar = imagen("animaciones/ian-juego/Ian_disparar.png");
+    private final Image poderDisparar = imagen("animaciones/ian-juego/Ian_disparar_poder.png");
+    private final Image ianDano = imagen("animaciones/ian-juego/Ian_dano.png");
+    private final Image poderDano = imagen("animaciones/ian-juego/Ian_dano_poder.png");
     private final Image nube1 = imagen("nivel/fondo/Nube_1.png");
     private final Image nube2 = imagen("nivel/fondo/Nube_2.png");
     private final Image nube3 = imagen("nivel/fondo/Nube_3.png");
     private final Image ceniza = imagen("nivel/fondo/Ceniza_brasas.png");
     private final Image neblina = imagen("nivel/fondo/Neblina.png");
+    private final Image espectroAtaque = imagen("animaciones/espectro/Espectro_ataque.png");
+    private final Image espectroAtaqueRenacido = imagen("animaciones/espectro/Espectro_ataque_renacido.png");
+    private final Image espectroDano = imagen("animaciones/espectro/Espectro_dano.png");
+    private final Image espectroDanoRenacido = imagen("animaciones/espectro/Espectro_dano_renacido.png");
     private final Indicadores indicadores = new Indicadores();
     private int camaraX;
     private int cuadro;
@@ -146,6 +154,28 @@ public class PanelJuego extends JPanel {
                         hojaEspectro = espectroRenacido;
 
                     }
+                    boolean renacido = espectroActual.getEstado() == Spectrum.Estado.RENACIDO;
+
+                    if (espectroActual.estaAtacando()){
+
+                        hojaEspectro = espectroAtaque;
+                    }
+
+                    if (espectroActual.estaAtacando() && renacido){
+
+                        hojaEspectro = espectroAtaqueRenacido;
+                    }
+
+                    if (espectroActual.estaHerido()){
+
+                        hojaEspectro = espectroDano;
+
+                    }
+
+                    if (espectroActual.estaHerido() && renacido){
+
+                        hojaEspectro = espectroDanoRenacido;
+                    }
 
                     dibujarAnclado(mundo, enemigo, hojaEspectro, 48,24,46,2, cuadro, enemigo.getDireccion() > 0);
 
@@ -203,6 +233,29 @@ public class PanelJuego extends JPanel {
             hojaIan = poderSalto;
 
 
+        }
+
+        if (jugador.estaDisparando()){
+
+            hojaIan = ianDisparar;
+
+
+        }
+
+        if (jugador.estaDisparando() && jugador.isPoderActivo()){
+
+            hojaIan = poderDisparar;
+
+        }
+
+        if (jugador.estaHerido()){
+
+            hojaIan = ianDano;
+        }
+
+        if (jugador.estaHerido() && jugador.isPoderActivo()){
+
+            hojaIan = poderDano;
         }
 
         dibujarAnclado(mundo, jugador, hojaIan, 80, 28, 62,1,  cuadro, jugador.getDireccion() < 0);
