@@ -44,6 +44,10 @@ public class PanelJuego extends JPanel {
     private final Image nube3 = imagen("nivel/fondo/Nube_3.png");
     private final Image ceniza = imagen("nivel/fondo/Ceniza_brasas.png");
     private final Image neblina = imagen("nivel/fondo/Neblina.png");
+    private final Image espectroAtaque = imagen("animaciones/espectro/Espectro_ataque.png");
+    private final Image espectroAtaqueRenacido = imagen("animaciones/espectro/Espectro_ataque_renacido.png");
+    private final Image espectroDano = imagen("animaciones/espectro/Espectro_dano.png");
+    private final Image espectroDanoRenacido = imagen("animaciones/espectro/Espectro_dano_renacido.png");
     private final Indicadores indicadores = new Indicadores();
     private int camaraX;
     private int cuadro;
@@ -149,6 +153,28 @@ public class PanelJuego extends JPanel {
 
                         hojaEspectro = espectroRenacido;
 
+                    }
+                    boolean renacido = espectroActual.getEstado() == Spectrum.Estado.RENACIDO;
+
+                    if (espectroActual.estaAtacando()){
+
+                        hojaEspectro = espectroAtaque;
+                    }
+
+                    if (espectroActual.estaAtacando() && renacido){
+
+                        hojaEspectro = espectroAtaqueRenacido;
+                    }
+
+                    if (espectroActual.estaHerido()){
+
+                        hojaEspectro = espectroDano;
+
+                    }
+
+                    if (espectroActual.estaHerido() && renacido){
+
+                        hojaEspectro = espectroDanoRenacido;
                     }
 
                     dibujarAnclado(mundo, enemigo, hojaEspectro, 48,24,46,2, cuadro, enemigo.getDireccion() > 0);
