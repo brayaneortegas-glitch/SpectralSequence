@@ -1,7 +1,6 @@
 package MVC.controlador;
 
 import MVC.vista.PanelJuego;
-import MVC.vista.VentanaPrincipal;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 import javax.swing.Timer;
@@ -9,13 +8,13 @@ import java.io.IOException;
 
 public class CicloJuego {
     private final ControladorJuego controlador;
-    private final VentanaPrincipal ventana;
+    private final PanelJuego panel;
     private final Timer refresco;
     private Thread hilo;
 
-    public CicloJuego(ControladorJuego controlador, PanelJuego panel, VentanaPrincipal ventana) {
+    public CicloJuego(ControladorJuego controlador, PanelJuego panel) {
         this.controlador = controlador;
-        this.ventana = ventana;
+        this.panel = panel;
         refresco = new Timer(16, evento -> panel.repaint());
     }
 
@@ -64,12 +63,12 @@ public class CicloJuego {
         refresco.stop();
         while (hilo == terminado) {
             if (error != null) {
-                JOptionPane.showMessageDialog(ventana,
+                JOptionPane.showMessageDialog(panel,
                         "Revisa el historial y pulsa Aceptar para reintentar.\n" + error.getMessage());
                 if (hilo != terminado) return;
             }
             try {
-                ventana.mostrarFinPartida(controlador);
+                panel.mostrarFinPartida();
                 return;
             } catch (IOException falloGuardado) {
                 error = falloGuardado;
