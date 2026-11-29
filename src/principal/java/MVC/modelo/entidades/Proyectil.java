@@ -34,6 +34,10 @@ public class Proyectil extends Entidad {
         this.activo = true;
     }
 
+    public double getDireccionX() {
+        return direccionX;
+    }
+
     private static int anchoSegunOrigen(Origen origen) {
         if (origen == Origen.JUGADOR) {
             return ANCHO_JUGADOR;
