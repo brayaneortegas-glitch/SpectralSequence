@@ -42,13 +42,12 @@ public class ControladorJuego {
         Arghon jefe = nivel.getArghon();
         boolean combate = jefe != null && jefe.estaEnCombate() && !jefe.estaDerrotado()
                 && !partida.estaTerminada();
-        if (combate != musicaArghon) {
-            musicaArghon = combate;
-            if (combate) {
-                audio.musica("arghon.mp3");
-            } else {
-                audio.musica(null);
-            }
+        if (combate) {
+            audio.musica("arghon.mp3");
+        } else if (partida.estaTerminada()) {
+            audio.musica(null);
+        } else {
+            audio.musica("partida.mp3");
         }
     }
 

@@ -103,6 +103,7 @@ public class VentanaPrincipal extends JFrame {
     public void mostrar(JPanel panel) {
         if (panel instanceof PanelJuego) {
             audio.detenerTodo();
+            audio.musica("partida.mp3");
         } else if (!(panel instanceof PanelResultado)) {
             if (getContentPane() instanceof PanelJuego || getContentPane() instanceof PanelResultado) {
                 audio.detenerTodo();
