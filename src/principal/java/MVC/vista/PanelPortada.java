@@ -8,6 +8,7 @@ public class PanelPortada extends JPanel {
     private Image[] fondos = new Image[4];
     private int indice = 0;
     private Timer timer;
+    private Image logo = new ImageIcon(getClass().getResource("/imagenes/menu/PORTADA/Logo_UAM.png")).getImage();
 
     public PanelPortada(VentanaPrincipal ventana) {
 
@@ -57,6 +58,9 @@ public class PanelPortada extends JPanel {
 
         super.paintComponent(g);
         g.drawImage(fondos[indice], 0, 0, this);
+        g.setColor(new Color(5, 4, 6));
+        g.fillRect(14, 14, 90, 94);
+        g.drawImage(logo, 21, 20, 77, 80, this);
 
 
     }
