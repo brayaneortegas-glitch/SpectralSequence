@@ -4,6 +4,7 @@ import java.awt.geom.Rectangle2D;
 
 public class Jugador extends Personaje {
     private static final int SALUD_BASE = 7;
+    private static final double TOLERANCIA_TIEMPO = 0.000000001;
     private static final double VELOCIDAD_BASE = 220.0;
     private static final double SALTO = -460;
     private static final double CAIDA_G = 980.0;
@@ -20,6 +21,11 @@ public class Jugador extends Personaje {
     private static final double DURACION_ANIMACION_DISPARO = 0.20;
 
     private double velocidadY;
+    private double cooldownDisparo;
+    private double aturdimientoRestante;
+    private static final double COOLDOWN_DISPARO = 0.20;
+    private static final double DURACION_ATURDIMIENTO = 0.30;
+
     private boolean enSuelo;
     private int danioBase;
     private int cargaPoder;
@@ -35,7 +41,7 @@ public class Jugador extends Personaje {
     }
 
     public void mover(int direccion, double dt) {
-        if ((direccion == -1 || direccion == 1) && dt > 0.0) {
+        if (!estaMuerto() && !estaAturdido() && (direccion == -1 || direccion == 1) && dt > 0.0) {
             caminando = true;
         } else {
             caminando = false;
@@ -47,10 +53,14 @@ public class Jugador extends Personaje {
     }
 
     public void saltar() {
-        if (enSuelo) {
+        if (enSuelo && !estaMuerto() && !estaAturdido()) {
             velocidadY = SALTO;
             enSuelo = false;
         }
+    }
+
+    public boolean estaAturdido() {
+        return aturdimientoRestante > TOLERANCIA_TIEMPO;
     }
 
     public boolean estaEnSuelo() {
@@ -70,6 +80,8 @@ public class Jugador extends Personaje {
     }
 
     public void actualizar(double dt) {
+        cooldownDisparo = Math.max(0.0, cooldownDisparo - dt);
+        aturdimientoRestante = Math.max(0.0, aturdimientoRestante - dt);
         velocidadY += CAIDA_G * dt;
         establecerPosicion(getX(), getY() + velocidadY * dt);
         enSuelo = false;
@@ -99,6 +111,10 @@ public class Jugador extends Personaje {
     }
 
     public Proyectil disparar() {
+        if (estaMuerto() || estaAturdido() || cooldownDisparo > TOLERANCIA_TIEMPO) {
+            return null;
+        }
+        cooldownDisparo = COOLDOWN_DISPARO;
         Rectangle2D cuerpo = obtenerLimitesImpacto();
         int direccion = getDireccion();
         double x;
@@ -123,14 +139,23 @@ public class Jugador extends Personaje {
 
     @Override
     public Rectangle2D obtenerLimitesImpacto() {
-        double inicioX = getDireccion() == 1 ? IMPACTO_X : 1.0 - IMPACTO_X - IMPACTO_ANCHO;
+        double inicioX;
+        if (getDireccion() == 1) {
+            inicioX = IMPACTO_X;
+        } else {
+            inicioX = 1.0 - IMPACTO_X - IMPACTO_ANCHO;
+        }
         return new Rectangle2D.Double(getX() + getAncho() * inicioX,
                 getY() + getAlto() * IMPACTO_Y,
                 getAncho() * IMPACTO_ANCHO, getAlto() * IMPACTO_ALTO);
     }
 
     public int getDanioActual() {
-        return poderActivo ? danioBase * 2 : danioBase;
+        if (poderActivo) {
+            return danioBase * 2;
+        } else {
+            return danioBase;
+        }
     }
 
     @Override
@@ -140,6 +165,8 @@ public class Jugador extends Personaje {
         }
         super.recibirDanio(cantidad);
         invulnerabilidadRestante = COOLDOWN_INVULNERABILIDAD;
+        aturdimientoRestante = DURACION_ATURDIMIENTO;
+        caminando = false;
         return true;
     }
 
@@ -154,7 +181,7 @@ public class Jugador extends Personaje {
     }
 
     public boolean activarPoder() {
-        if (cargaPoder == CARGA_MAX && !poderActivo) {
+        if (!estaMuerto() && !estaAturdido() && cargaPoder == CARGA_MAX && !poderActivo) {
             cargaPoder = 0;
             poderActivo = true;
             segundosPoder = TIEMPO_PODER;
@@ -189,6 +216,10 @@ public class Jugador extends Personaje {
     public void reaparecer(double x, double y) {
         establecerPosicion(x, y);
         restaurarSalud();
+        cooldownDisparo = 0.0;
+        aturdimientoRestante = 0.0;
+        tiempoDisparoRestante = 0.0;
+        caminando = false;
         velocidadY = 0.0;
         enSuelo = false;
         poderActivo = false;

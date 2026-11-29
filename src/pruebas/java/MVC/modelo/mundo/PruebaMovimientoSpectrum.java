@@ -18,7 +18,7 @@ public class PruebaMovimientoSpectrum {
         nivel.getEnemigos().clear();
         nivel.getPlataformas().clear();
         nivel.getTrampas().clear();
-        nivel.getJugador().establecerPosicion(800, 330);
+        nivel.getJugador().establecerPosicion(800, 325);
         return nivel;
     }
 
@@ -39,7 +39,7 @@ public class PruebaMovimientoSpectrum {
         comprobar(!spectrum.obtenerLimites().intersects(pared.obtenerLimites()),
                 "El Spectrum no termina dentro de la estructura");
         spectrum.establecerPosicion(600, 300);
-        nivel.getJugador().establecerPosicion(100, 330);
+        nivel.getJugador().establecerPosicion(100, 325);
         spectrum.perseguir(nivel.getJugador(), nivel, 10);
         comprobar(spectrum.getX() == pared.getX() + pared.getAncho(),
                 "La pared tambien bloquea al caminar hacia la izquierda");
@@ -48,7 +48,7 @@ public class PruebaMovimientoSpectrum {
         nivel.getPlataformas().add(new Plataforma(0, 400, 1000, 30));
         nivel.getPlataformas().add(new Plataforma(300, 250, 200, 30));
         spectrum.establecerPosicion(200, 300);
-        nivel.getJugador().establecerPosicion(800, 330);
+        nivel.getJugador().establecerPosicion(800, 325);
         spectrum.perseguir(nivel.getJugador(), nivel, 1);
         comprobar(spectrum.getX() == 400,
                 "Pisar el suelo o pasar bajo una plataforma libre no bloquea el movimiento");
@@ -74,7 +74,7 @@ public class PruebaMovimientoSpectrum {
 
         Spectrum obstaculo = crearSpectrum(nivel, 3, 500);
         seguidor.establecerPosicion(700, 300);
-        nivel.getJugador().establecerPosicion(100, 330);
+        nivel.getJugador().establecerPosicion(100, 325);
         seguidor.perseguir(nivel.getJugador(), nivel, 10);
         comprobar(seguidor.getX() - obstaculo.getX() - obstaculo.getAncho() >= 4,
                 "Conservar separacion tambien al perseguir hacia la izquierda");
@@ -84,10 +84,10 @@ public class PruebaMovimientoSpectrum {
         Nivel nivel = crearNivel();
         Spectrum spectrum = crearSpectrum(nivel, 1, 200);
         Jugador ian = nivel.getJugador();
-        ian.establecerPosicion(-1000, 330);
+        ian.establecerPosicion(-1000, 325);
         spectrum.perseguir(ian, nivel, 100);
         comprobar(spectrum.getX() == 0, "No salir por el borde izquierdo");
-        ian.establecerPosicion(nivel.getAncho() + 1000, 330);
+        ian.establecerPosicion(nivel.getAncho() + 1000, 325);
         spectrum.perseguir(ian, nivel, 100);
         comprobar(spectrum.getX() + spectrum.getAncho() == nivel.getAncho(),
                 "No salir por el borde derecho");
