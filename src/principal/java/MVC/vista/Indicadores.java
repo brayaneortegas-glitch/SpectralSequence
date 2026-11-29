@@ -9,6 +9,10 @@ public class Indicadores {
     private Image [] vida = new Image[8];
     private Image [] poder = new Image[8];
     private Image [] vidas = new  Image[4];
+    private Image marcoJefe;
+    private Image marcoJefeIra;
+    private Image rellenoJefe;
+    private Image rellenoJefeIra;
 
 
 
@@ -34,6 +38,12 @@ public class Indicadores {
 
         }
 
+        marcoJefe = new ImageIcon(getClass().getResource("/imagenes/menu/INDICADORES/jefe_barra_marco_x2.png")).getImage();
+        marcoJefeIra = new ImageIcon(getClass().getResource("/imagenes/menu/INDICADORES/jefe_barra_marco_ira_x2.png")).getImage();
+        rellenoJefe = new ImageIcon(getClass().getResource("/imagenes/menu/INDICADORES/jefe_barra_relleno_normal_x2.png")).getImage();
+        rellenoJefeIra  = new ImageIcon(getClass().getResource("/imagenes/menu/INDICADORES/jefe_barra_relleno_ira_x2.png")).getImage();
+
+
     }
 
     public void dibujar(Graphics g,int salud, int nivelpoder, int vidasRestantes){
@@ -55,7 +65,33 @@ public class Indicadores {
         g.drawString(textoPuntos, 700, 24);
         g.drawString(textoTiempo, 700, 44);
 
+    }
 
+    public void dibujarBarraJefe(Graphics g, int salud, int saludMaxima, int cuadro){
+
+        int x = 128;
+        int y = 512;
+        int ancho = 160 * salud / saludMaxima;
+
+        Image relleno = rellenoJefe;
+        int yRelleno = y + 37;
+        int origen = (cuadro % 3) * 160;
+        Image marco = marcoJefe;
+        int origenMarco = 0;
+        if (salud <= 100){
+
+
+            relleno = rellenoJefeIra;
+            yRelleno = y + 39;
+            origen = (cuadro % 12) * 160;
+            marco = marcoJefeIra;
+            origenMarco = (cuadro % 4) * 544;
+
+        }
+
+        g.drawImage(marco, x,y,x + 544, y + 88, origenMarco, 0,  origenMarco + 544, 88, null);
+        g.drawImage(relleno, x + 32 + 160 - ancho, yRelleno, x + 32 + 160, yRelleno + 6, origen, 0, origen + ancho, 6, null);
+        g.drawImage(relleno, x + 352, yRelleno, x + 352 + ancho, yRelleno + 6, origen, 0, origen + ancho,6, null);
 
 
 
