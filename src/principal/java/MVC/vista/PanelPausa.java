@@ -24,6 +24,8 @@ public class PanelPausa extends JPanel {
         Formulario.getBotonVolverInicio().addActionListener(e -> ventana.mostrar(new PanelPortada(ventana)));
         Formulario.getBotonInstrucciones().setVisible(false);
         botonContinuar = Formulario.getBotonContinuar();
+        Formulario.getBotonPuntoControl().setVisible(false);
+        Formulario.getBotonReiniciar().setVisible(false);
 
 
     }
