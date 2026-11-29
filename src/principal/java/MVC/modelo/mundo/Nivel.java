@@ -62,9 +62,12 @@ public class Nivel {
         plataformas.add(new Plataforma(2144, 440, 192, 16));
         plataformas.add(new Plataforma(2400, 344, 224, 16));
         plataformas.add(new Plataforma(2688, 440, 160, 16));
-        plataformas.add(new Plataforma(3296, 440, 160, 16));
-        plataformas.add(new Plataforma(3520, 344, 160, 16));
-        plataformas.add(new Plataforma(3744, 440, 160, 16));
+        Plataforma izquierda = new Plataforma(3296, 440, 160, 16);
+        plataformas.add(izquierda);
+        Plataforma centro = new Plataforma(3520, 344, 160, 16);
+        plataformas.add(centro);
+        Plataforma derecha = new Plataforma(3744, 440, 160, 16);
+        plataformas.add(derecha);
 
         // Parkour
         plataformas.add(new Plataforma(1376, 472, 32, 32));
@@ -94,9 +97,9 @@ public class Nivel {
         List<Point2D.Double> destinos = new ArrayList<>();
         double piesArghon = ALTO_ARGHON * 116.0 / 128.0;
         double yArghon = SUELO_ARENA_ARGHON - piesArghon;
-        destinos.add(new Point2D.Double(3296, 435 - piesArghon));
-        destinos.add(new Point2D.Double(3744, 435 - piesArghon));
-        destinos.add(new Point2D.Double(3520, 340 - piesArghon));
+        destinos.add(new Point2D.Double(izquierda.getX() + (izquierda.getAncho() - ANCHO_ARGHON) / 2.0, izquierda.getY() - piesArghon));
+        destinos.add(new Point2D.Double(derecha.getX() + (derecha.getAncho() - ANCHO_ARGHON) / 2.0, derecha.getY() - piesArghon));
+        destinos.add(new Point2D.Double(centro.getX() + (centro.getAncho() - ANCHO_ARGHON) / 2.0, centro.getY() - piesArghon));
 
         enemigos.add(new Arghon(5, 1, 2.0, 3560, yArghon, ANCHO_ARGHON, ALTO_ARGHON, destinos));
 

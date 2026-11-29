@@ -12,10 +12,12 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
+import java.io.IOException;
 
 public class PanelJuego extends JPanel {
     private final ControladorJuego controlador;
     private final CicloJuego ciclo;
+    private final VentanaPrincipal ventana;
     private final Image cielo = imagen("nivel/fondo/Fondo_capa_cielo.png");
     private final Image catedral = imagen("nivel/fondo/Fondo_capa_catedral.png");
     private final Image ruinas = imagen("nivel/fondo/Fondo_capa_ruinas.png");
@@ -56,6 +58,7 @@ public class PanelJuego extends JPanel {
 
     public PanelJuego(ControladorJuego controlador, VentanaPrincipal ventana) {
         this.controlador = controlador;
+        this.ventana = ventana;
         setPreferredSize(new Dimension(800, 600));
         setFocusable(true);
         ControladorEntrada entrada = new ControladorEntrada(controlador);
@@ -66,7 +69,7 @@ public class PanelJuego extends JPanel {
                 entrada.soltarTeclas();
             }
         });
-        ciclo = new CicloJuego(controlador, this, ventana);
+        ciclo = new CicloJuego(controlador, this);
         setLayout(null);
         pausa = new PanelPausa(ventana);
         pausa.setBounds(0,0,800,600);
@@ -74,11 +77,15 @@ public class PanelJuego extends JPanel {
         add(pausa);
         pausa.getBotonContinuar().addActionListener(e -> {
 
-            controlador.alternarPausa();
+            controlador.enviarOrden(controlador::alternarPausa);
             requestFocusInWindow();
 
 
         });
+    }
+
+    public void mostrarFinPartida() throws IOException {
+        ventana.mostrarFinPartida(controlador);
     }
 
     private Image imagen(String ruta) {
@@ -100,7 +107,12 @@ public class PanelJuego extends JPanel {
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        Nivel nivel = controlador.getNivel();
+        synchronized (controlador.getNivel()) {
+            dibujarJuego(g, controlador.getNivel());
+        }
+    }
+
+    private void dibujarJuego(Graphics g, Nivel nivel) {
         Jugador jugador = nivel.getJugador();
         Partida partida = controlador.getPartida();
         camaraX = Math.max(0, Math.min((int) jugador.getX() - 400, nivel.getAncho() - 800));

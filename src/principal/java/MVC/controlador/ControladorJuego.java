@@ -16,6 +16,7 @@ import java.io.IOException;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentLinkedQueue;
 
 public class ControladorJuego {
     private final Partida partida;
@@ -25,6 +26,7 @@ public class ControladorJuego {
     private final GestorColisiones colisiones = new GestorColisiones();
     private double fraccionSegundo;
     private int direccion;
+    private final ConcurrentLinkedQueue<Runnable> ordenes = new ConcurrentLinkedQueue<>();
     private final Map<String, Integer> recompensasFinales = new LinkedHashMap<>();
 
     public ControladorJuego(Partida partida, GestorPartidas gestor) {
@@ -70,7 +72,17 @@ public class ControladorJuego {
         if (!partida.estaPausada() && !partida.estaTerminada()) nivel.getJugador().activarPoder();
     }
 
+    public void enviarOrden(Runnable orden) {
+        ordenes.add(orden);
+    }
+
     public void actualizar(double dt) throws IOException {
+        boolean estabaPausada = partida.estaPausada();
+        Runnable orden;
+        while ((orden = ordenes.poll()) != null) {
+            orden.run();
+        }
+        if (estabaPausada) return;
         if (dt <= 0 || !Double.isFinite(dt) || partida.estaPausada() || partida.estaTerminada()) return;
         fraccionSegundo += dt;
         while (fraccionSegundo >= 1) {

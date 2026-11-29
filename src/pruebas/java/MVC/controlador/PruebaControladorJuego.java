@@ -49,8 +49,9 @@ public class PruebaControladorJuego {
         controlador.alternarPausa();
         controlador.actualizar(0.5);
         comprobar(partida.getSegundosJugados() == 1, "Conservar fracciones de segundo");
-        comprobar(nivel.getJugador().getY() == 592, "El jugador sigue sobre el piso");
-        nivel.agregarProyectil(new Proyectil(80, 600, 1, 0, 0, 1, Proyectil.Origen.ENEMIGO));
+        comprobar(nivel.getJugador().obtenerLimites().getMaxY() == nivel.getPlataformas().get(0).getY(), "El jugador sigue sobre el piso");
+        var jugador = nivel.getJugador().obtenerLimitesImpacto();
+        nivel.agregarProyectil(new Proyectil(jugador.getCenterX(), jugador.getCenterY(), 1, 0, 0, 1, Proyectil.Origen.ENEMIGO));
         controlador.actualizar(0.01);
         comprobar(nivel.getJugador().getSalud() == 6 && partida.getVidas() == 3,
                 "Un impacto resta salud, no vidas");
@@ -65,14 +66,17 @@ public class PruebaControladorJuego {
         Nivel nivel = controlador.getNivel();
         Spectrum spectrum = (Spectrum) nivel.getEnemigos().get(0);
         spectrum.recibirDanio(5);
-        nivel.getJugador().establecerPosicion(780, 592);
+        var punto = nivel.getPuntosControl().get(1);
+        nivel.getJugador().establecerPosicion(punto.getX(), punto.getY());
         controlador.actualizar(0.01);
-        comprobar(partida.getPuntoControlActual() == 1, "Activar checkpoint por contacto");
-        nivel.getJugador().establecerPosicion(600, 592);
+        comprobar(partida.getPuntoControlActual() == punto.getNumero(), "Activar checkpoint por contacto");
+        var trampa = nivel.getTrampas().get(0);
+        nivel.getJugador().establecerPosicion(trampa.obtenerLimites().getCenterX(), trampa.getY());
         controlador.actualizar(0.01);
         comprobar(partida.getVidas() == 2 && nivel.getJugador().getSalud() == 7,
                 "Los pinchos descuentan una vida y restauran salud al reaparecer");
-        comprobar(nivel.getJugador().getX() == 780 && nivel.getJugador().getY() == 592,
+        comprobar(nivel.getJugador().getX() == punto.obtenerPosicionReaparicion().x
+                        && nivel.getJugador().getY() == punto.obtenerPosicionReaparicion().y,
                 "Reaparecer en el checkpoint activo");
         comprobar(spectrum.getSalud() == 7 && spectrum.getEstado() == Spectrum.Estado.NORMAL,
                 "Conservar el daño del Spectrum");
@@ -93,11 +97,13 @@ public class PruebaControladorJuego {
         controlador.iniciar();
         Nivel nivel = controlador.getNivel();
         Spectrum spectrum = (Spectrum) nivel.getEnemigos().get(0);
-        nivel.agregarProyectil(new Proyectil(405, 600, 1, 0, 0, 5, Proyectil.Origen.JUGADOR));
+        var blanco = spectrum.obtenerLimitesImpacto();
+        nivel.agregarProyectil(new Proyectil(blanco.getCenterX(), blanco.getCenterY(), 1, 0, 0, 5, Proyectil.Origen.JUGADOR));
         controlador.actualizar(0.01);
         comprobar(spectrum.getSalud() == 7, "Aplicar impacto al enemigo");
         comprobar(nivel.getJugador().getCargaPoder() == 1, "Cargar poder solo con impacto valido");
-        nivel.agregarProyectil(new Proyectil(500, 645, 1, 0, 0, 5, Proyectil.Origen.JUGADOR));
+        var suelo = nivel.getPlataformas().get(0).obtenerLimites();
+        nivel.agregarProyectil(new Proyectil(suelo.getCenterX(), suelo.getCenterY(), 1, 0, 0, 5, Proyectil.Origen.JUGADOR));
         controlador.actualizar(0.01);
         comprobar(nivel.getProyectiles().isEmpty(), "Destruir proyectil contra el piso");
     }
@@ -107,9 +113,12 @@ public class PruebaControladorJuego {
         ControladorJuego controlador = new ControladorJuego(partida, crearGestor());
         controlador.iniciar();
         Nivel nivel = controlador.getNivel();
-        nivel.getJugador().establecerPosicion(600, 592);
+        var trampa = nivel.getTrampas().get(0);
+        nivel.getJugador().establecerPosicion(trampa.obtenerLimites().getCenterX(), trampa.getY());
         controlador.actualizar(0.01);
-        nivel.getJugador().establecerPosicion(500, 592);
+        comprobar(partida.getVidas() == 2, "Perder una vida antes de recoger el objeto");
+        ObjetoRecogible vida = nivel.getObjetoRecogibles().get(0);
+        nivel.getJugador().establecerPosicion(vida.getX(), vida.getY());
         controlador.actualizar(0.01);
         comprobar(partida.getVidas() == 3, "Recuperar la vida al tocar el objeto");
         comprobar(!nivel.getObjetoRecogibles().get(0).estaDisponible(), "Consumir la vida extra");
@@ -126,7 +135,9 @@ public class PruebaControladorJuego {
         Arghon arghon = nivel.getArghon();
         nivel.getEnemigos().clear();
         nivel.getEnemigos().add(arghon);
-        arghon.recibirDanio(200);
+        nivel.getJugador().establecerPosicion(arghon.getX(), arghon.obtenerLimitesImpacto().getMaxY() - nivel.getJugador().getAlto());
+        controlador.actualizar(0.01);
+        comprobar(arghon.recibirDanio(arghon.getSalud()), "El jefe recibe daño al entrar en la arena");
         controlador.actualizar(0.01);
         for (ObjetoRecogible objeto : nivel.getObjetoRecogibles()) {
             if (objeto.getTipo() == ObjetoRecogible.Tipo.EXODO) {

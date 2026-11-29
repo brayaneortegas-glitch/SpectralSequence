@@ -27,6 +27,7 @@ public class PruebaPanelJuego {
             double nuevaX = juego.getNivel().getJugador().getX();
             if (nuevaX <= inicio) throw new AssertionError("Ian debe avanzar");
             pulsar(panel, teclado, KeyEvent.VK_J);
+            juego.actualizar(0);
             if (juego.getNivel().getProyectiles().isEmpty()) throw new AssertionError("Falta el disparo");
             pulsar(panel, teclado, KeyEvent.VK_ESCAPE);
             juego.actualizar(3);

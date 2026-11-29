@@ -18,10 +18,10 @@ public class ControladorEntrada extends KeyAdapter {
         int tecla = evento.getKeyCode();
         if (!pulsadas.add(tecla)) return;
         switch (tecla) {
-            case KeyEvent.VK_ESCAPE -> juego.alternarPausa();
-            case KeyEvent.VK_SPACE, KeyEvent.VK_W -> juego.saltar();
-            case KeyEvent.VK_J -> juego.disparar();
-            case KeyEvent.VK_K -> juego.activarPoder();
+            case KeyEvent.VK_ESCAPE -> juego.enviarOrden(juego::alternarPausa);
+            case KeyEvent.VK_SPACE, KeyEvent.VK_W -> juego.enviarOrden(juego::saltar);
+            case KeyEvent.VK_J -> juego.enviarOrden(juego::disparar);
+            case KeyEvent.VK_K -> juego.enviarOrden(juego::activarPoder);
         }
         actualizarDireccion();
     }
@@ -34,13 +34,14 @@ public class ControladorEntrada extends KeyAdapter {
 
     public void soltarTeclas() {
         pulsadas.clear();
-        juego.mover(0);
+        juego.enviarOrden(() -> juego.mover(0));
     }
 
     private void actualizarDireccion() {
         int direccion = 0;
         if (pulsadas.contains(KeyEvent.VK_A) || pulsadas.contains(KeyEvent.VK_LEFT)) direccion--;
         if (pulsadas.contains(KeyEvent.VK_D) || pulsadas.contains(KeyEvent.VK_RIGHT)) direccion++;
-        juego.mover(direccion);
+        int ordenDireccion = direccion;
+        juego.enviarOrden(() -> juego.mover(ordenDireccion));
     }
 }
