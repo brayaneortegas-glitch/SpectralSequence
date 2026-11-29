@@ -74,7 +74,7 @@ public class PanelJuego extends JPanel {
         add(pausa);
         pausa.getBotonContinuar().addActionListener(e -> {
 
-            controlador.alternarPausa();
+            controlador.enviarOrden(controlador::alternarPausa);
             requestFocusInWindow();
 
 
