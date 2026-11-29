@@ -1,6 +1,7 @@
 package MVC.controlador;
 
 import MVC.modelo.entidades.Arghon;
+import MVC.modelo.entidades.Enemigo;
 import MVC.modelo.entidades.Jugador;
 import MVC.modelo.entidades.Proyectil;
 import MVC.modelo.entidades.Spectrum;
@@ -13,6 +14,7 @@ import MVC.modelo.partida.Partida;
 import MVC.modelo.partida.RegistroPartida;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -26,8 +28,29 @@ public class ControladorJuego {
     private final GestorColisiones colisiones = new GestorColisiones();
     private double fraccionSegundo;
     private int direccion;
+    private GestorAudio audio;
+    private boolean musicaArghon;
     private final ConcurrentLinkedQueue<Runnable> ordenes = new ConcurrentLinkedQueue<>();
     private final Map<String, Integer> recompensasFinales = new LinkedHashMap<>();
+
+    public void setAudio(GestorAudio audio) {
+        if (audio != null) this.audio = audio;
+    }
+
+    private void actualizarMusica() {
+        if (audio == null) return;
+        Arghon jefe = nivel.getArghon();
+        boolean combate = jefe != null && jefe.estaEnCombate() && !jefe.estaDerrotado()
+                && !partida.estaTerminada();
+        if (combate != musicaArghon) {
+            musicaArghon = combate;
+            if (combate) {
+                audio.musica("arghon.mp3");
+            } else {
+                audio.musica(null);
+            }
+        }
+    }
 
     public ControladorJuego(Partida partida, GestorPartidas gestor) {
         this.partida = partida;
@@ -54,6 +77,7 @@ public class ControladorJuego {
     public void alternarPausa() {
         if (!partida.estaTerminada()) {
             partida.setPausada(!partida.estaPausada());
+            if (audio != null) audio.pausar(partida.estaPausada());
         }
     }
 
@@ -64,7 +88,10 @@ public class ControladorJuego {
     public void disparar() {
         if (!partida.estaPausada() && !partida.estaTerminada()) {
             Proyectil bala = nivel.getJugador().disparar();
-            if (bala != null) nivel.agregarProyectil(bala);
+            if (bala != null) {
+                nivel.agregarProyectil(bala);
+                if (audio != null) audio.efecto("disparo.mp3");
+            }
         }
     }
 
@@ -98,11 +125,21 @@ public class ControladorJuego {
 
     private void actualizarNivel(double paso) throws IOException {
         Jugador jugador = nivel.getJugador();
+        int saludAnterior = jugador.getSalud();
+        List<Spectrum> pendientes = new ArrayList<>();
+        for (Enemigo enemigo : nivel.getEnemigos()) {
+            if (enemigo instanceof Spectrum spectrum && spectrum.getEstado() == Spectrum.Estado.PENDIENTE) {
+                pendientes.add(spectrum);
+            }
+        }
         jugador.mover(direccion, paso);
         jugador.ajustarHorizontal(Math.max(0, Math.min(jugador.getX(), nivel.getAncho() - jugador.getAncho())));
         Arghon jefe = nivel.getArghon();
         if (jefe != null && nivel.jugadorEstaEnArenaArghon()) jefe.iniciarCombate();
         nivel.actualizar(paso);
+        for (Spectrum spectrum : pendientes) {
+            if (audio != null && spectrum.getEstado() == Spectrum.Estado.RENACIDO) audio.efecto("gritoSpectrum.mp3");
+        }
         colisiones.validarMundo(nivel);
         for (Impacto impacto : colisiones.detectarImpactos(nivel)) {
             Proyectil bala = impacto.getProyectil();
@@ -118,16 +155,21 @@ public class ControladorJuego {
         }
         nivel.eliminarProyectilesInactivos();
         if (colisiones.tocaPinchos(nivel)) jugador.morirPorPinchos();
+        if (audio != null && jugador.getSalud() < saludAnterior) audio.efecto("daño_ian.mp3");
         if (jugador.estaMuerto()) {
             partida.registrarMuerte();
             if (partida.hayReaparicionPendiente()) {
                 nivel.reiniciarPuntoControl(partida.getPuntoControlActual());
                 partida.confirmarReaparicion();
+                actualizarMusica();
             } else {
+                if (audio != null) audio.efecto("gameover.mp3");
+                actualizarMusica();
                 finalizarPartida();
             }
             return;
         }
+        actualizarMusica();
         partida.activarPuntoControl(colisiones.detectarPuntoControl(nivel));
         for (ObjetoRecogible objeto : colisiones.detectarObjetos(nivel)) {
             if (objeto.getTipo() == ObjetoRecogible.Tipo.VIDA && partida.recuperarVida()) {
@@ -138,6 +180,7 @@ public class ControladorJuego {
                     partida.agregarPuntos(premio.getKey(), premio.getValue());
                 }
                 partida.registrarVictoria();
+                actualizarMusica();
                 finalizarPartida();
                 return;
             }

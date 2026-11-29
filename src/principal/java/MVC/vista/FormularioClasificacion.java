@@ -1,6 +1,9 @@
 package MVC.vista;
 
 import javax.swing.*;
+import java.awt.*;
+import java.io.IOException;
+import java.io.InputStream;
 
 public class FormularioClasificacion {
     private JPanel panelPrincipal;
@@ -24,6 +27,22 @@ public class FormularioClasificacion {
         botonVolver.setContentAreaFilled(false);
         botonVolver.setFocusPainted(false);
 
+        try (InputStream archivo = getClass().getResourceAsStream("/fuente/PixeloidMono.ttf")) {
+            Font fuente = Font.createFont(Font.TRUETYPE_FONT, archivo).deriveFont(20f);
+
+            nombre1.setFont(fuente);
+            puntos1.setFont(fuente);
+            tiempo1.setFont(fuente);
+            nombre2.setFont(fuente);
+            puntos2.setFont(fuente);
+            tiempo2.setFont(fuente);
+            nombre3.setFont(fuente);
+            puntos3.setFont(fuente);
+            tiempo3.setFont(fuente);
+        } catch (FontFormatException | IOException error) {
+            throw new RuntimeException(error);
+        }
+
     }
 
     public JPanel getPanelPrincipal() {
@@ -38,9 +57,9 @@ public class FormularioClasificacion {
         return botonVolver;
     }
 
-    public void ponerFilaClasificacion(int fila, String nombre, String puntos, String tiempo){
+    public void ponerFilaClasificacion(int fila, String nombre, String puntos, String tiempo) {
 
-        if (fila == 1){
+        if (fila == 1) {
 
             nombre1.setText(nombre);
             puntos1.setText(puntos);
@@ -51,7 +70,6 @@ public class FormularioClasificacion {
             nombre2.setText(nombre);
             puntos2.setText(puntos);
             tiempo2.setText(tiempo);
-
 
 
         } else if (fila == 3) {

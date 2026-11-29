@@ -1,9 +1,11 @@
 package MVC.vista;
 
 import MVC.controlador.Juego;
-import java.io.IOException;
+
 import javax.swing.*;
 import java.awt.*;
+import java.io.IOException;
+import java.io.InputStream;
 
 public class PanelNombre extends JPanel {
 
@@ -20,6 +22,13 @@ public class PanelNombre extends JPanel {
         JPanel panelFormulario = formulario.getPanelPrincipal();
         panelFormulario.setBounds(204, 264, 392, 204);
         add(panelFormulario);
+
+        try (InputStream archivo = getClass().getResourceAsStream("/fuente/PixeloidMono.ttf")) {
+            Font fuente = Font.createFont(Font.TRUETYPE_FONT, archivo).deriveFont(20f);
+            formulario.getCampoNombre().setFont(fuente);
+        } catch (FontFormatException | IOException error) {
+            throw new RuntimeException(error);
+        }
 
         formulario.getBotonVolver().addActionListener(e -> ventana.mostrar(new PanelPortada(ventana)));
 

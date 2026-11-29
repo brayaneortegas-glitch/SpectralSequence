@@ -8,6 +8,7 @@ import java.util.Set;
 public class ControladorEntrada extends KeyAdapter {
     private final ControladorJuego juego;
     private final Set<Integer> pulsadas = new HashSet<>();
+    private int direccionMando;
 
     public ControladorEntrada(ControladorJuego juego) {
         this.juego = juego;
@@ -34,14 +35,23 @@ public class ControladorEntrada extends KeyAdapter {
 
     public void soltarTeclas() {
         pulsadas.clear();
-        juego.enviarOrden(() -> juego.mover(0));
+        actualizarDireccion();
     }
 
     private void actualizarDireccion() {
-        int direccion = 0;
-        if (pulsadas.contains(KeyEvent.VK_A) || pulsadas.contains(KeyEvent.VK_LEFT)) direccion--;
-        if (pulsadas.contains(KeyEvent.VK_D) || pulsadas.contains(KeyEvent.VK_RIGHT)) direccion++;
-        int ordenDireccion = direccion;
-        juego.enviarOrden(() -> juego.mover(ordenDireccion));
+        int direccionTeclado = 0;
+        if (pulsadas.contains(KeyEvent.VK_A) || pulsadas.contains(KeyEvent.VK_LEFT)) direccionTeclado--;
+        if (pulsadas.contains(KeyEvent.VK_D) || pulsadas.contains(KeyEvent.VK_RIGHT)) direccionTeclado++;
+        int direccion = Math.clamp(direccionTeclado + direccionMando, -1, 1);
+        juego.enviarOrden(() -> juego.mover(direccion));
+    }
+
+    public void actualizarDireccionMando(int direccion) {
+        if (direccionMando == direccion) {
+            return;
+        }
+
+        direccionMando = direccion;
+        actualizarDireccion();
     }
 }

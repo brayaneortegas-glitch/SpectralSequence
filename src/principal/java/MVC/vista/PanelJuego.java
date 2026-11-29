@@ -3,6 +3,7 @@ package MVC.vista;
 import MVC.controlador.CicloJuego;
 import MVC.controlador.ControladorEntrada;
 import MVC.controlador.ControladorJuego;
+import MVC.controlador.ControladorMando;
 import MVC.modelo.entidades.*;
 import MVC.modelo.mundo.*;
 import MVC.modelo.objetos.ObjetoRecogible;
@@ -17,6 +18,7 @@ import java.io.IOException;
 public class PanelJuego extends JPanel {
     private final ControladorJuego controlador;
     private final CicloJuego ciclo;
+    private final ControladorMando mando;
     private final VentanaPrincipal ventana;
     private final Image cielo = imagen("nivel/fondo/Fondo_capa_cielo.png");
     private final Image catedral = imagen("nivel/fondo/Fondo_capa_catedral.png");
@@ -63,6 +65,7 @@ public class PanelJuego extends JPanel {
         setFocusable(true);
         ControladorEntrada entrada = new ControladorEntrada(controlador);
         addKeyListener(entrada);
+        mando = new ControladorMando(controlador, entrada, this);
         addFocusListener(new FocusAdapter() {
             @Override
             public void focusLost(FocusEvent evento) {
@@ -96,10 +99,12 @@ public class PanelJuego extends JPanel {
     public void addNotify() {
         super.addNotify();
         ciclo.iniciar();
+        mando.iniciar();
     }
 
     @Override
     public void removeNotify() {
+        mando.detener();
         ciclo.detener();
         super.removeNotify();
     }

@@ -104,7 +104,7 @@ public class Nivel {
         enemigos.add(new Arghon(5, 1, 2.0, 3560, yArghon, ANCHO_ARGHON, ALTO_ARGHON, destinos));
 
 
-        objetos.add(new ObjetoRecogible(576, 500, 32, 32, 1, ObjetoRecogible.Tipo.VIDA));
+        //objetos.add(new ObjetoRecogible(576, 500, 32, 32, 1, ObjetoRecogible.Tipo.VIDA));
         objetos.add(new ObjetoRecogible(3100, 500, 32, 32, 2, ObjetoRecogible.Tipo.VIDA));
     }
 
@@ -200,7 +200,6 @@ public class Nivel {
         Rectangle2D ian = jugador.obtenerLimites();
         Point2D.Double mejor = null;
         double menorDistancia = Double.POSITIVE_INFINITY;
-        // Probar varios espacios a ambos lados por si ya hay otro Spectrum cerca.
         for (int intento = 0; intento < 3; intento++) {
             double separacion = 100 + intento * (anchoSpectrum + 4);
             double[] posicionesX = {ian.getMaxX() + separacion, ian.getMinX() - separacion - anchoSpectrum};
@@ -285,7 +284,6 @@ public class Nivel {
         }
         Rectangle2D arena = new Rectangle2D.Double(INICIO_ARENA_ARGHON, 0,
                 FIN_ARENA_ARGHON - INICIO_ARENA_ARGHON, SUELO_ARENA_ARGHON);
-        // Ian debe cruzar por completo la entrada, no basta con acercarse al jefe.
         return arena.contains(jugador.obtenerLimites());
     }
 

@@ -3,6 +3,8 @@ package MVC.vista;
 
 import javax.swing.*;
 import java.awt.*;
+import java.io.IOException;
+import java.io.InputStream;
 
 public class Indicadores {
 
@@ -13,10 +15,18 @@ public class Indicadores {
     private Image marcoJefeIra;
     private Image rellenoJefe;
     private Image rellenoJefeIra;
+    private Font fuenteTexto = new Font("Monospaced", Font.BOLD, 20);
 
 
 
     public Indicadores(){
+
+        try (InputStream archivo = getClass().getResourceAsStream("/fuente/PixeloidMono.ttf")) {
+            if (archivo == null) throw new IOException("No se encontró PixeloidMono.ttf");
+            fuenteTexto = Font.createFont(Font.TRUETYPE_FONT, archivo).deriveFont(20f);
+        } catch (FontFormatException | IOException error) {
+            System.err.println("No se pudo cargar la fuente: " + error.getMessage());
+        }
 
         for (int i = 0; i < 8; i++){
 
@@ -61,7 +71,7 @@ public class Indicadores {
         String textoTiempo = String.format("%02d:%02d", segundos /60, segundos % 60);
 
         g.setColor(Color.WHITE);
-        g.setFont(new Font("Monospaced", Font.BOLD, 16));
+        g.setFont(fuenteTexto);
         g.drawString(textoPuntos, 700, 24);
         g.drawString(textoTiempo, 700, 44);
 
