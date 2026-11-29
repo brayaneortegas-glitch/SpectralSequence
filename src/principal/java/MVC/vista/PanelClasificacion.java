@@ -29,6 +29,8 @@ public class PanelClasificacion extends JPanel {
 
         timer.start();
 
+
+
         setPreferredSize(new Dimension(800, 600));
         setLayout(null);
 
@@ -37,7 +39,13 @@ public class PanelClasificacion extends JPanel {
         panelFormulario.setBounds(206, 256, 388, 265);
         add(panelFormulario);
 
-        formulario.getBotonVolver().addActionListener(e -> ventana.mostrar(new PanelPortada(ventana)));
+        formulario.getBotonVolver().addActionListener(e -> {
+
+            timer.stop();
+            ventana.mostrar(new PanelPortada(ventana));
+
+
+        });
 
 
     }
@@ -57,6 +65,7 @@ public class PanelClasificacion extends JPanel {
 
 
     }
+
 
 
 
