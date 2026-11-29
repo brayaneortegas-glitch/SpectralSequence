@@ -6,6 +6,7 @@ import java.awt.*;
 public class PanelPausa extends JPanel {
 
     private Image capa;
+    private JButton botonContinuar;
 
     public PanelPausa(VentanaPrincipal ventana) {
 
@@ -13,6 +14,7 @@ public class PanelPausa extends JPanel {
 
         setPreferredSize(new Dimension(800, 600));
         setLayout(null);
+        setOpaque(false);
 
         FormularioPausa Formulario = new FormularioPausa();
         JPanel panelPrincipal = Formulario.getPanelPrincipal();
@@ -20,8 +22,17 @@ public class PanelPausa extends JPanel {
         add(panelPrincipal);
 
         Formulario.getBotonVolverInicio().addActionListener(e -> ventana.mostrar(new PanelPortada(ventana)));
-        Formulario.getBotonInstrucciones().addActionListener(e -> ventana.mostrar(new PanelInstrucciones(ventana)));
+        Formulario.getBotonInstrucciones().setVisible(false);
+        botonContinuar = Formulario.getBotonContinuar();
+        Formulario.getBotonPuntoControl().setVisible(false);
+        Formulario.getBotonReiniciar().setVisible(false);
 
+
+    }
+
+    public JButton getBotonContinuar(){
+
+        return botonContinuar;
 
     }
 
