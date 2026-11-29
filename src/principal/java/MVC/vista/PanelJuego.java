@@ -35,6 +35,10 @@ public class PanelJuego extends JPanel {
     private final  Image ianSalto = imagen("animaciones/ian-juego/Ian_salto.png");
     private final Image poderSalto = imagen("animaciones/ian-juego/Ian_salto_poder.png");
     private double ianYAnterior;
+    private final Image ianDisparar = imagen("animaciones/ian-juego/Ian_disparar.png");
+    private final Image poderDisparar = imagen("animaciones/ian-juego/Ian_disparar_poder.png");
+    private final Image ianDano = imagen("animaciones/ian-juego/Ian_dano.png");
+    private final Image poderDano = imagen("animaciones/ian-juego/Ian_dano_poder.png");
     private final Image nube1 = imagen("nivel/fondo/Nube_1.png");
     private final Image nube2 = imagen("nivel/fondo/Nube_2.png");
     private final Image nube3 = imagen("nivel/fondo/Nube_3.png");
@@ -203,6 +207,29 @@ public class PanelJuego extends JPanel {
             hojaIan = poderSalto;
 
 
+        }
+
+        if (jugador.estaDisparando()){
+
+            hojaIan = ianDisparar;
+
+
+        }
+
+        if (jugador.estaDisparando() && jugador.isPoderActivo()){
+
+            hojaIan = poderDisparar;
+
+        }
+
+        if (jugador.estaHerido()){
+
+            hojaIan = ianDano;
+        }
+
+        if (jugador.estaHerido() && jugador.isPoderActivo()){
+
+            hojaIan = poderDano;
         }
 
         dibujarAnclado(mundo, jugador, hojaIan, 80, 28, 62,1,  cuadro, jugador.getDireccion() < 0);
