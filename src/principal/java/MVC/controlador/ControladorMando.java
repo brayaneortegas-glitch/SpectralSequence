@@ -1,5 +1,6 @@
 package MVC.controlador;
 
+import com.studiohartman.jamepad.Configuration;
 import com.studiohartman.jamepad.ControllerManager;
 import com.studiohartman.jamepad.ControllerState;
 
@@ -34,7 +35,8 @@ public class ControladorMando {
         if (mandos != null) return;
 
         try {
-            ControllerManager gestor = new ControllerManager();
+            ControllerManager gestor = new ControllerManager(
+                    new Configuration(), "/bd_mando/gamecontrollerdb.txt");
             gestor.initSDLGamepad();
             mandos = gestor;
             temporizador.start();
