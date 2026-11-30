@@ -31,10 +31,11 @@ public class PanelVictoria extends PanelResultado {
 
         formulario = new FormularioVictoria();
         JPanel panelFormulario = formulario.getPanelPrincipal();
-        panelFormulario.setBounds(244, 204, 338, 278);
+        panelFormulario.setBounds(244, 204, 338, 328);
         add(panelFormulario);
 
         formulario.getBotonVolverInicio().addActionListener(e -> ventana.mostrar(new PanelPortada(ventana)));
+        formulario.getBotonHistorial().addActionListener(e -> ventana.mostrarHistorial());
 
     }
 

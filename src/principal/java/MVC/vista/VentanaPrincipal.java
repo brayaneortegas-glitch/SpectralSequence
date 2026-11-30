@@ -79,6 +79,28 @@ public class VentanaPrincipal extends JFrame {
 
     }
 
+    public void mostrarHistorial(){
+
+        GestorPartidas gestor = new GestorPartidas();
+
+        try {
+            gestor.cargar();
+        }catch (IOException error){
+
+            System.out.println("No se puede cargar el historial");
+
+        }
+
+        mostrar(new PanelHistorial(this, gestor.getHistorial()));
+
+
+
+
+
+
+
+    }
+
     public static PanelResultado crearPanelResultado(VentanaPrincipal ventana, RegistroPartida resultado,
                                                      List<RegistroPartida> mejores) {
         PanelResultado panel;

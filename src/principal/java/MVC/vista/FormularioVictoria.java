@@ -22,7 +22,7 @@ public class FormularioVictoria {
     private JPanel panelBoton;
     private JButton botonVolverInicio;
     private JPanel panelContenido;
-
+    private JButton botonHistorial;
 
 
     public FormularioVictoria(){
@@ -55,6 +55,12 @@ public class FormularioVictoria {
 
     public JButton getBotonVolverInicio() {
         return botonVolverInicio;
+    }
+
+    public JButton getBotonHistorial(){
+
+        return botonHistorial;
+
     }
 
     public void setDatos(String nombre, String resultado, String puntaje, String tiempo){

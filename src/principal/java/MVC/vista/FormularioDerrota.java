@@ -21,6 +21,7 @@ public class FormularioDerrota {
     private JLabel tiempo3;
     private JPanel panelBoton;
     private JButton botonVolverInicio;
+    private JButton botonHistorial;
 
 
     public FormularioDerrota() {
@@ -45,6 +46,10 @@ public class FormularioDerrota {
 
     public JButton getBotonVolverInicio() {
         return botonVolverInicio;
+    }
+
+    public JButton getBotonHistorial() {
+        return botonHistorial;
     }
 
     public void setDatos(String nombre, String resultado, String puntaje, String tiempo){
