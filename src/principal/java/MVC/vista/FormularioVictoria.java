@@ -86,11 +86,6 @@ public class FormularioVictoria {
      * Botón para regresar a la portada.
      */
     private JButton botonVolverInicio;
-
-    /**Botón para abrir la pantalla con el historial completo de partidas. */
-    private JButton botonHistorial;
-
-
     /**
      * Panel de contenido del formulario.
      */
@@ -137,15 +132,6 @@ public class FormularioVictoria {
      */
     public JButton getBotonVolverInicio() {
         return botonVolverInicio;
-    }
-
-    /**
-     * @return el botón Ver Historial
-     */
-    public JButton getBotonHistorial(){
-
-        return botonHistorial;
-
     }
 
     /**

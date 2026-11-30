@@ -266,7 +266,7 @@
               <text value=""/>
             </properties>
           </component>
-          <grid id="eec38" binding="panelBoton" layout-manager="GridLayoutManager" row-count="2" column-count="1" same-size-horizontally="false" same-size-vertically="false" hgap="-1" vgap="0">
+          <grid id="eec38" binding="panelBoton" layout-manager="GridLayoutManager" row-count="1" column-count="1" same-size-horizontally="false" same-size-vertically="false" hgap="-1" vgap="0">
             <margin top="0" left="16" bottom="0" right="0"/>
             <constraints>
               <grid row="4" column="0" row-span="1" col-span="1" vsize-policy="3" hsize-policy="3" anchor="0" fill="3" indent="0" use-parent-layout="false">
@@ -289,18 +289,6 @@
                 <properties>
                   <icon value="imagenes/menu/FIN_PARTIDA/botones/boton_VOLVER_AL_INICIO_normal.png"/>
                   <text value=""/>
-                </properties>
-              </component>
-              <component id="a189a" class="javax.swing.JButton" binding="botonHistorial">
-                <constraints>
-                  <grid row="1" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false">
-                    <minimum-size width="280" height="40"/>
-                    <preferred-size width="280" height="40"/>
-                    <maximum-size width="280" height="40"/>
-                  </grid>
-                </constraints>
-                <properties>
-                  <text value="Ver Historial"/>
                 </properties>
               </component>
             </children>

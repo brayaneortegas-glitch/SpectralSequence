@@ -87,9 +87,6 @@ public class FormularioDerrota {
      */
     private JButton botonVolverInicio;
 
-    /** Boton para abrir la pantalla con el historial completo de partidas. */
-    private JButton botonHistorial;
-
 
     /**
      * Hace transparentes los paneles y deja el botón sin borde, relleno ni marco de foco.
@@ -122,14 +119,6 @@ public class FormularioDerrota {
      */
     public JButton getBotonVolverInicio() {
         return botonVolverInicio;
-    }
-
-    /**
-     * @return el boton Ver Historial
-     */
-    public JButton getBotonHistorial(){
-
-        return botonHistorial;
     }
 
     /**
