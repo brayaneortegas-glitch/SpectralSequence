@@ -2,29 +2,100 @@ package MVC.vista;
 
 import javax.swing.*;
 
+/**
+ * Formulario de la pantalla de victoria, creado con el diseñador de IntelliJ
+ * ({@code FormularioVictoria.form}).
+ *
+ * <p>Está dividido en varios paneles: {@code panelDatos} (jugador, resultado, puntaje y tiempo),
+ * {@code panelClasificacion} (3 filas de nombre/puntos/tiempo), {@code panelBoton} (botón de volver)
+ * y {@code panelContenido}. El constructor hace transparentes todos los paneles y quita el aspecto
+ * de botón al botón.
+ *
+ * <p><b>Capa MVC:</b> Vista.
+ */
 public class FormularioVictoria {
+    /**
+     * Panel que contiene a todos los demás.
+     */
     private JPanel panelPrincipal;
+    /**
+     * Panel con los datos de la partida (jugador, resultado, puntaje y tiempo).
+     */
     private JPanel panelDatos;
+    /**
+     * Etiqueta con el nombre del jugador.
+     */
     private JLabel valorJugador;
+    /**
+     * Etiqueta con la palabra del resultado ("VICTORIA").
+     */
     private JLabel valorResultado;
+    /**
+     * Etiqueta con el puntaje de la partida.
+     */
     private JLabel valorPuntaje;
+    /**
+     * Etiqueta con el tiempo de la partida (mm:ss).
+     */
     private JLabel valorTiempo;
+    /**
+     * Panel con las 3 filas de la clasificación.
+     */
     private JPanel panelClasificacion;
+    /**
+     * Nombre de la fila 1 de la clasificación.
+     */
     private JLabel nombre1;
+    /**
+     * Nombre de la fila 2 de la clasificación.
+     */
     private JLabel nombre2;
+    /**
+     * Nombre de la fila 3 de la clasificación.
+     */
     private JLabel nombre3;
+    /**
+     * Puntaje de la fila 1.
+     */
     private JLabel puntos1;
+    /**
+     * Puntaje de la fila 2.
+     */
     private JLabel puntos2;
+    /**
+     * Puntaje de la fila 3.
+     */
     private JLabel puntos3;
+    /**
+     * Tiempo de la fila 1.
+     */
     private JLabel tiempo1;
+    /**
+     * Tiempo de la fila 2.
+     */
     private JLabel tiempo2;
+    /**
+     * Tiempo de la fila 3.
+     */
     private JLabel tiempo3;
+    /**
+     * Panel que contiene el botón de volver al inicio.
+     */
     private JPanel panelBoton;
+    /**
+     * Botón para regresar a la portada.
+     */
     private JButton botonVolverInicio;
+    /**
+     * Panel de contenido del formulario.
+     */
     private JPanel panelContenido;
 
 
 
+    /**
+     * Hace transparentes los cinco paneles y deja el botón sin borde, relleno ni marco de foco.
+     */
     public FormularioVictoria(){
 
         panelPrincipal.setOpaque(false);
@@ -47,16 +118,30 @@ public class FormularioVictoria {
 
     }
 
+    /**
+     * @return el panel que contiene todo el formulario
+     */
     public JPanel getPanelPrincipal(){
 
         return panelPrincipal;
 
     }
 
+    /**
+     * @return el botón Volver al inicio
+     */
     public JButton getBotonVolverInicio() {
         return botonVolverInicio;
     }
 
+    /**
+     * Escribe en las etiquetas los datos de la partida.
+     *
+     * @param nombre    nombre del jugador
+     * @param resultado palabra del resultado ("VICTORIA")
+     * @param puntaje   puntaje ya convertido a texto
+     * @param tiempo    tiempo ya convertido a texto (mm:ss)
+     */
     public void setDatos(String nombre, String resultado, String puntaje, String tiempo){
 
         valorJugador.setText(nombre);
@@ -66,6 +151,15 @@ public class FormularioVictoria {
 
     }
 
+    /**
+     * Escribe los textos de una fila de la clasificación según su número. Si la fila no es 1, 2 ni 3
+     * no hace nada.
+     *
+     * @param fila   número de la fila (1, 2 o 3)
+     * @param nombre nombre del jugador
+     * @param puntos puntaje ya convertido a texto
+     * @param tiempo tiempo ya convertido a texto (mm:ss)
+     */
     public void setFilaClasificacion(int fila, String nombre, String puntos, String tiempo){
 
         if (fila == 1){
