@@ -130,6 +130,30 @@ public class VentanaPrincipal extends JFrame {
     }
 
     /**
+     * Abre la pantalla con el historial completo de partidas, la más reciente primero.
+     * Si no se puede leer el archivo, muestra la tabla vacía.
+     */
+    public void mostrarHistorial(){
+
+
+        GestorPartidas gestor = new GestorPartidas();
+
+        try {
+            gestor.cargar();
+        }catch (IOException error){
+
+            System.out.println("No se pudo cargar el historial");
+
+
+        }
+
+        mostrar(new PanelHistorial(this, gestor.getHistorial()));
+
+
+
+    }
+
+    /**
      * Fábrica de pantallas de resultado: según {@code resultado.victoria()} crea una {@link PanelVictoria}
      * o una {@link PanelDerrota}, le pasa los datos de la partida y llena las 3 filas de clasificación
      * (limpiando las que no tengan registro).
