@@ -1,6 +1,10 @@
 package MVC.vista;
 
 import javax.swing.*;
+import java.awt.Font;
+import java.awt.FontFormatException;
+import java.io.IOException;
+import java.io.InputStream;
 
 /**
  * Formulario de la pantalla de victoria, creado con el diseñador de IntelliJ
@@ -113,6 +117,25 @@ public class FormularioVictoria {
         botonVolverInicio.setBorderPainted(false);
         botonVolverInicio.setContentAreaFilled(false);
         botonVolverInicio.setFocusPainted(false);
+
+        try (InputStream archivo = getClass().getResourceAsStream("/fuente/PixeloidMono.ttf")) {
+            Font fuente = Font.createFont(Font.TRUETYPE_FONT, archivo).deriveFont(16f);
+            valorJugador.setFont(fuente);
+            valorResultado.setFont(fuente);
+            valorPuntaje.setFont(fuente);
+            valorTiempo.setFont(fuente);
+            nombre1.setFont(fuente);
+            puntos1.setFont(fuente);
+            tiempo1.setFont(fuente);
+            nombre2.setFont(fuente);
+            puntos2.setFont(fuente);
+            tiempo2.setFont(fuente);
+            nombre3.setFont(fuente);
+            puntos3.setFont(fuente);
+            tiempo3.setFont(fuente);
+        } catch (FontFormatException | IOException error) {
+            throw new RuntimeException(error);
+        }
 
     }
 
