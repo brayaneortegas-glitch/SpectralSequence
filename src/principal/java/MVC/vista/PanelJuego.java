@@ -364,61 +364,8 @@ public class PanelJuego extends JPanel {
             }
         }
         for (Enemigo enemigo : nivel.obtenerEnemigos()) {
-            if (enemigo.estaVivo()) {
-                boolean esJefe = enemigo instanceof Arghon;
-
-                if (esJefe){
-
-                    Arghon arghon = (Arghon) enemigo;
-                    Image hojaJefe = jefe;
-
-                    if (arghon.obtenerFase() == Arghon.Fase.FURIA){
-
-                        hojaJefe = jefeFuria;
-                    }
-
-                    dibujarAnclado(mundo, enemigo, hojaJefe,128,64, 116, 2, cuadro, false);
-
-                }else {
-
-                    Espectro espectroActual = (Espectro) enemigo;
-                    Image hojaEspectro = espectro;
-                    if (espectroActual.obtenerEstado() == Espectro.Estado.RENACIDO){
-
-                        hojaEspectro = espectroRenacido;
-
-                    }
-                    boolean renacido = espectroActual.obtenerEstado() == Espectro.Estado.RENACIDO;
-
-                    if (espectroActual.estaAtacando()){
-
-                        hojaEspectro = espectroAtaque;
-                    }
-
-                    if (espectroActual.estaAtacando() && renacido){
-
-                        hojaEspectro = espectroAtaqueRenacido;
-                    }
-
-                    if (espectroActual.estaHerido()){
-
-                        hojaEspectro = espectroDano;
-
-                    }
-
-                    if (espectroActual.estaHerido() && renacido){
-
-                        hojaEspectro = espectroDanoRenacido;
-                    }
-
-                    dibujarAnclado(mundo, enemigo, hojaEspectro, 48,24,46,2, cuadro, enemigo.obtenerDireccion() > 0);
-
-                }
-            }
+            if (enemigo.estaVivo()) dibujarEnemigo(mundo, enemigo);
         }
-        //for (Proyectil bala : nivel.obtenerProyectiles()) rectangulo(mundo, bala,
-               // bala.obtenerOrigen() == Proyectil.Origen.JUGADOR ? Color.YELLOW : Color.ORANGE);
-
         for (Proyectil bala : nivel.obtenerProyectiles()){
 
             if (bala.obtenerOrigen() == Proyectil.Origen.ENEMIGO){
@@ -433,58 +380,7 @@ public class PanelJuego extends JPanel {
 
         }
 
-        boolean seMueve = jugador.obtenerX() != ianXAnterior;
-
-        Image hojaIan = ianReposo;
-        if (seMueve){
-
-            hojaIan = ian;
-
-        }
-        if (jugador.tienePoderActivo()){
-
-            hojaIan = poderReposo;
-
-        }
-        if (jugador.tienePoderActivo() && seMueve){
-
-            hojaIan = poder;
-        }
-
-        boolean enAire = jugador.obtenerY() != ianYAnterior;
-
-        if (enAire){
-
-            hojaIan = ianSalto;
-        }
-        if (enAire && jugador.tienePoderActivo()){
-
-            hojaIan = poderSalto;
-
-        }
-
-        if (jugador.estaDisparando()){
-
-            hojaIan = ianDisparar;
-
-        }
-
-        if (jugador.estaDisparando() && jugador.tienePoderActivo()){
-
-            hojaIan = poderDisparar;
-
-        }
-
-        if (jugador.estaHerido()){
-
-            hojaIan = ianDano;
-        }
-
-        if (jugador.estaHerido() && jugador.tienePoderActivo()){
-
-            hojaIan = poderDano;
-        }
-
+        Image hojaIan = elegirImagenJugador(jugador);
         dibujarAnclado(mundo, jugador, hojaIan, 80, 28, 62,1,  cuadro, jugador.obtenerDireccion() < 0);
         ianXAnterior = jugador.obtenerX();
         ianYAnterior = jugador.obtenerY();
@@ -492,13 +388,7 @@ public class PanelJuego extends JPanel {
         mundo.dispose();
         dibujarCeniza(g);
 
-        g.setColor(Color.BLACK);
-        //g.fillRect(0, 0, getWidth(), 32);
         g.setColor(Color.WHITE);
-        //g.drawString(partida.obtenerNombreJugador() + "     Vidas: " + partida.obtenerVidas() + "     Salud: " + jugador.obtenerSalud()
-       //         + "     Puntos: " + partida.obtenerPuntaje() + "     Tiempo: " + partida.obtenerSegundosJugados()
-         //       + " s     Poder: " + jugador.obtenerCargaPoder() + "/7", 14, 21);
-
         indicadores.dibujar(g,jugador.obtenerSalud(), jugador.obtenerCargaPoder(), partida.obtenerVidas());
         indicadores.dibujarTexto(g, partida.obtenerPuntaje(), partida.obtenerSegundosJugados());
 
@@ -518,6 +408,47 @@ public class PanelJuego extends JPanel {
         }
 
         pausa.setVisible(partida.estaPausada());
+    }
+
+    /**
+     * Dibuja al jefe o al espectro con su animación actual.
+     * @param mundo superficie de dibujo desplazada por la cámara
+     * @param enemigo enemigo vivo que se va a representar
+     */
+    private void dibujarEnemigo(Graphics mundo, Enemigo enemigo) {
+        if (enemigo instanceof Arghon) {
+            Arghon arghon = (Arghon) enemigo;
+            Image hoja = jefe;
+            if (arghon.obtenerFase() == Arghon.Fase.FURIA) hoja = jefeFuria;
+            dibujarAnclado(mundo, arghon, hoja, 128, 64, 116, 2, cuadro, false);
+            return;
+        }
+
+        Espectro actual = (Espectro) enemigo;
+        boolean renacido = actual.obtenerEstado() == Espectro.Estado.RENACIDO;
+        Image hoja;
+        if (actual.estaHerido()) {
+            hoja = renacido ? espectroDanoRenacido : espectroDano;
+        } else if (actual.estaAtacando()) {
+            hoja = renacido ? espectroAtaqueRenacido : espectroAtaque;
+        } else {
+            hoja = renacido ? espectroRenacido : espectro;
+        }
+        dibujarAnclado(mundo, actual, hoja, 48, 24, 46, 2, cuadro, actual.obtenerDireccion() > 0);
+    }
+
+    /**
+     * Elige la animación de Ian. Una herida tiene prioridad sobre disparar, saltar o caminar.
+     * @param jugador personaje que se dibuja
+     * @return hoja de animación normal o con el poder activo
+     */
+    private Image elegirImagenJugador(Jugador jugador) {
+        boolean conPoder = jugador.tienePoderActivo();
+        if (jugador.estaHerido()) return conPoder ? poderDano : ianDano;
+        if (jugador.estaDisparando()) return conPoder ? poderDisparar : ianDisparar;
+        if (jugador.obtenerY() != ianYAnterior) return conPoder ? poderSalto : ianSalto;
+        if (jugador.obtenerX() != ianXAnterior) return conPoder ? poder : ian;
+        return conPoder ? poderReposo : ianReposo;
     }
 
     /**

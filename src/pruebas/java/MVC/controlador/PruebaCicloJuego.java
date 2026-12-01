@@ -1,5 +1,6 @@
 package MVC.controlador;
 
+import MVC.modelo.entidades.Arghon;
 import MVC.modelo.entidades.Enemigo;
 import MVC.modelo.mundo.Nivel;
 import MVC.modelo.objetos.ObjetoRecogible;
@@ -102,13 +103,12 @@ public class PruebaCicloJuego {
 
             ControladorJuego tercera = comenzar(archivo);
             Nivel finalNivel = tercera.obtenerNivel();
-            var jefe = finalNivel.obtenerArghon();
+            Arghon jefe = finalNivel.obtenerArghon();
             tercera.enviarOrden(() -> finalNivel.obtenerJugador().establecerPosicion(jefe.obtenerX(),
                     jefe.obtenerLimitesImpacto().getMaxY() - finalNivel.obtenerJugador().obtenerAlto()));
             esperar(finalNivel, jefe::estaEnCombate, "Entrar al combate final");
             tercera.enviarOrden(() -> jefe.recibirDanio(jefe.obtenerSalud()));
-            esperar(finalNivel, () -> finalNivel.obtenerObjetosRecogibles().stream()
-                    .anyMatch(objeto -> objeto.obtenerTipo() == ObjetoRecogible.Tipo.EXODO), "Aparece el éxodo");
+            esperar(finalNivel, () -> contieneExodo(finalNivel), "Aparece el éxodo");
             tercera.enviarOrden(() -> {
                 for (ObjetoRecogible objeto : finalNivel.obtenerObjetosRecogibles()) {
                     if (objeto.obtenerTipo() == ObjetoRecogible.Tipo.EXODO) {
@@ -125,6 +125,18 @@ public class PruebaCicloJuego {
             SwingUtilities.invokeAndWait(pantalla::removeNotify);
             Files.deleteIfExists(archivo);
         }
+    }
+
+    /**
+     * Busca el objeto que deja el jefe al caer.
+     * @param nivel escenario en el que se busca
+     * @return verdadero si ya apareció el Éxodo
+     */
+    private static boolean contieneExodo(Nivel nivel) {
+        for (ObjetoRecogible objeto : nivel.obtenerObjetosRecogibles()) {
+            if (objeto.obtenerTipo() == ObjetoRecogible.Tipo.EXODO) return true;
+        }
+        return false;
     }
 
     /**

@@ -1,5 +1,8 @@
 package MVC.controlador;
 
+import java.awt.geom.Rectangle2D;
+import MVC.modelo.mundo.PuntoControl;
+import MVC.modelo.mundo.Trampa;
 import MVC.modelo.entidades.Arghon;
 import MVC.modelo.entidades.Proyectil;
 import MVC.modelo.entidades.Espectro;
@@ -30,7 +33,7 @@ public class PruebaControladorJuego {
         comprobarPuntosControlYDerrota();
         comprobarImpactos();
         comprobarVidaExtra();
-        comprobarVictoriaYRanking();
+        comprobarVictoriaYClasificacion();
         System.out.println("OK: tiempo, pausa, salud, vidas, puntos de control, Spectrum, impactos, victoria y clasificación.");
     }
 
@@ -78,7 +81,7 @@ public class PruebaControladorJuego {
         controlador.actualizar(0.5);
         comprobar(partida.obtenerSegundosJugados() == 1, "Conservar fracciones de segundo");
         comprobar(nivel.obtenerJugador().obtenerLimites().getMaxY() == nivel.obtenerPlataformas().get(0).obtenerY(), "El jugador sigue sobre el piso");
-        var jugador = nivel.obtenerJugador().obtenerLimitesImpacto();
+        Rectangle2D jugador = nivel.obtenerJugador().obtenerLimitesImpacto();
         nivel.agregarProyectil(new Proyectil(jugador.getCenterX(), jugador.getCenterY(), 1, 0, 0, 1, Proyectil.Origen.ENEMIGO));
         controlador.actualizar(0.01);
         comprobar(nivel.obtenerJugador().obtenerSalud() == 6 && partida.obtenerVidas() == 3,
@@ -99,11 +102,11 @@ public class PruebaControladorJuego {
         Nivel nivel = controlador.obtenerNivel();
         Espectro espectro = (Espectro) nivel.obtenerEnemigos().get(0);
         espectro.recibirDanio(5);
-        var punto = nivel.obtenerPuntosControl().get(1);
+        PuntoControl punto = nivel.obtenerPuntosControl().get(1);
         nivel.obtenerJugador().establecerPosicion(punto.obtenerX(), punto.obtenerY());
         controlador.actualizar(0.01);
-        comprobar(partida.obtenerPuntoControlActual() == punto.obtenerNumero(), "Activar checkpoint por contacto");
-        var trampa = nivel.obtenerTrampas().get(0);
+        comprobar(partida.obtenerPuntoControlActual() == punto.obtenerNumero(), "Activar punto de control por contacto");
+        Trampa trampa = nivel.obtenerTrampas().get(0);
         nivel.obtenerJugador().establecerPosicion(trampa.obtenerLimites().getCenterX(), trampa.obtenerY());
         controlador.actualizar(0.01);
         comprobar(partida.obtenerVidas() == 2 && nivel.obtenerJugador().obtenerSalud() == 7,
@@ -135,12 +138,12 @@ public class PruebaControladorJuego {
         controlador.iniciar();
         Nivel nivel = controlador.obtenerNivel();
         Espectro espectro = (Espectro) nivel.obtenerEnemigos().get(0);
-        var blanco = espectro.obtenerLimitesImpacto();
+        Rectangle2D blanco = espectro.obtenerLimitesImpacto();
         nivel.agregarProyectil(new Proyectil(blanco.getCenterX(), blanco.getCenterY(), 1, 0, 0, 5, Proyectil.Origen.JUGADOR));
         controlador.actualizar(0.01);
         comprobar(espectro.obtenerSalud() == 7, "Aplicar impacto al enemigo");
         comprobar(nivel.obtenerJugador().obtenerCargaPoder() == 1, "Cargar poder solo con impacto valido");
-        var suelo = nivel.obtenerPlataformas().get(0).obtenerLimites();
+        Rectangle2D suelo = nivel.obtenerPlataformas().get(0).obtenerLimites();
         nivel.agregarProyectil(new Proyectil(suelo.getCenterX(), suelo.getCenterY(), 1, 0, 0, 5, Proyectil.Origen.JUGADOR));
         controlador.actualizar(0.01);
         comprobar(nivel.obtenerProyectiles().isEmpty(), "Destruir proyectil contra el piso");
@@ -156,7 +159,7 @@ public class PruebaControladorJuego {
         ControladorJuego controlador = new ControladorJuego(partida, crearGestor());
         controlador.iniciar();
         Nivel nivel = controlador.obtenerNivel();
-        var trampa = nivel.obtenerTrampas().get(0);
+        Trampa trampa = nivel.obtenerTrampas().get(0);
         nivel.obtenerJugador().establecerPosicion(trampa.obtenerLimites().getCenterX(), trampa.obtenerY());
         controlador.actualizar(0.01);
         comprobar(partida.obtenerVidas() == 2, "Perder una vida antes de recoger el objeto");
@@ -172,7 +175,7 @@ public class PruebaControladorJuego {
      *
      * @throws Exception si falla la preparación o la ejecución de la prueba
      */
-    private static void comprobarVictoriaYRanking() throws Exception {
+    private static void comprobarVictoriaYClasificacion() throws Exception {
         Partida partida = new Partida("Brayan");
         GestorPartidas gestor = crearGestor();
         ControladorJuego controlador = new ControladorJuego(partida, gestor);

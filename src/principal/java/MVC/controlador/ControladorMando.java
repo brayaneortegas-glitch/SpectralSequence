@@ -129,15 +129,15 @@ public class ControladorMando {
      *
      * @param a estado actual del botón de salto
      * @param lb estado actual del botón de poder
-     * @param start estado actual del botón de pausa
+     * @param inicio estado actual del botón de pausa
      * @param rt estado actual del gatillo de disparo
      */
     private void recordarBotones(
-            boolean a, boolean lb, boolean start, boolean rt) {
+            boolean a, boolean lb, boolean inicio, boolean rt) {
 
         aAnterior = a;
         lbAnterior = lb;
-        inicioAnterior = start;
+        inicioAnterior = inicio;
         rtAnterior = rt;
     }
 
