@@ -57,3 +57,17 @@ Los formularios dependen del procesamiento de los archivos `.form`; el `pom.xml`
 | Disparar | `J` |
 | Activar el poder cargado | `K` |
 | Pausar o continuar | `Esc` |
+
+## Documentación del código
+
+Para generar la referencia de las clases del juego y sus pruebas, ejecuta estos comandos desde la raíz del proyecto con Java 21 y Maven.
+
+```sh
+mvn test-compile dependency:build-classpath -Dmdep.outputFile=target/dependencias.txt
+find src -name '*.java' > target/fuentes-javadoc.txt
+javadoc -quiet -private -Werror -encoding UTF-8 \
+  -classpath "target/classes:$(cat target/dependencias.txt)" \
+  -d target/javadoc @target/fuentes-javadoc.txt
+```
+
+Abre `target/javadoc/index.html` en el navegador. Busca una clase por nombre o entra a su paquete para consultar sus atributos, métodos y parámetros.
