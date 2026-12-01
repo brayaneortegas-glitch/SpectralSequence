@@ -24,7 +24,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/idea"
           curl --fail --location --retry 2 --silent --show-error https://download.jetbrains.com/idea/ideaIC-2024.3.tar.gz |
-            tar -xz -C "$RUNNER_TEMP/idea" --strip-components=1 --wildcards '*/lib/*.jar' '*/plugins/java/lib/*.jar'
+            tar -xz -C "$RUNNER_TEMP/idea" --strip-components=1 --wildcards --no-wildcards-match-slash '*/lib/*.jar' '*/plugins/java/lib/*.jar'
           ant -f .github/formularios.xml -Didea="$RUNNER_TEMP/idea"
       - name: Probar la lógica y la navegación de las pantallas
         run: |
