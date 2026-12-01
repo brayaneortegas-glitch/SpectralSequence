@@ -249,9 +249,9 @@
       <component id="286ee" class="javax.swing.JLabel">
         <constraints>
           <grid row="3" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false">
-            <minimum-size width="1" height="24"/>
-            <preferred-size width="1" height="24"/>
-            <maximum-size width="1" height="24"/>
+            <minimum-size width="1" height="2"/>
+            <preferred-size width="1" height="2"/>
+            <maximum-size width="1" height="2"/>
           </grid>
         </constraints>
         <properties>
@@ -259,12 +259,12 @@
         </properties>
       </component>
       <grid id="b3c31" binding="panelBoton" layout-manager="GridLayoutManager" row-count="2" column-count="1" same-size-horizontally="false" same-size-vertically="false" hgap="-1" vgap="0">
-        <margin top="0" left="16" bottom="0" right="0"/>
+        <margin top="0" left="16" bottom="0" right="42"/>
         <constraints>
           <grid row="4" column="0" row-span="1" col-span="1" vsize-policy="3" hsize-policy="3" anchor="0" fill="3" indent="0" use-parent-layout="false">
-            <minimum-size width="338" height="90"/>
-            <preferred-size width="338" height="90"/>
-            <maximum-size width="338" height="90"/>
+            <minimum-size width="338" height="74"/>
+            <preferred-size width="338" height="74"/>
+            <maximum-size width="338" height="74"/>
           </grid>
         </constraints>
         <properties/>
@@ -285,10 +285,10 @@
           </component>
           <component id="a6672" class="javax.swing.JButton" binding="botonHistorial">
             <constraints>
-              <grid row="1" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false">
-                <minimum-size width="280" height="40"/>
-                <preferred-size width="280" height="40"/>
-                <maximum-size width="280" height="40"/>
+              <grid row="1" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="0" indent="0" use-parent-layout="false">
+                <minimum-size width="240" height="32"/>
+                <preferred-size width="240" height="32"/>
+                <maximum-size width="240" height="32"/>
               </grid>
             </constraints>
             <properties>
