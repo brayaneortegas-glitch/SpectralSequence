@@ -36,6 +36,16 @@ public class PruebaFinPartida {
                     if (gestor.getHistorial().size() != 2) {
                         throw new AssertionError("El historial debe contener dos partidas");
                     }
+                    PanelHistorial panel = new PanelHistorial(null, gestor.getHistorial());
+                    JTable tabla = buscarTabla(panel);
+                    if (tabla == null || tabla.getRowCount() != 2
+                            || !"Luis".equals(tabla.getValueAt(0, 0))
+                            || !"DERROTA".equals(tabla.getValueAt(0, 3))
+                            || !"Yahir".equals(tabla.getValueAt(1, 0))
+                            || !"VICTORIA".equals(tabla.getValueAt(1, 3))
+                            || tabla.isCellEditable(0, 0)) {
+                        throw new AssertionError("El historial debe mostrar los resultados del más reciente al más antiguo");
+                    }
                 } catch (IOException error) {
                     throw new IllegalStateException(error);
                 }
@@ -124,6 +134,17 @@ public class PruebaFinPartida {
                 leerEtiquetas(hijo, etiquetas);
             }
         }
+    }
+
+    private static JTable buscarTabla(Container panel) {
+        for (Component componente : panel.getComponents()) {
+            if (componente instanceof JTable tabla) return tabla;
+            if (componente instanceof Container hijo) {
+                JTable tabla = buscarTabla(hijo);
+                if (tabla != null) return tabla;
+            }
+        }
+        return null;
     }
 
     private static void leerBotones(Container panel, List<JButton> botones) {
