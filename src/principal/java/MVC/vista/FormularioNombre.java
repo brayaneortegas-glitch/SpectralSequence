@@ -48,6 +48,7 @@ public class FormularioNombre {
     }
 
     /**
+     * Devuelve el panel que contiene el formulario.
      * @return el panel que contiene el formulario
      */
     public JPanel obtenerPanelPrincipal() {
@@ -57,6 +58,7 @@ public class FormularioNombre {
     }
 
     /**
+     * Devuelve el campo de texto del nombre.
      * @return el campo de texto del nombre
      */
     public JTextField obtenerCampoNombre() {
@@ -66,6 +68,7 @@ public class FormularioNombre {
     }
 
     /**
+     * Devuelve el botón Comenzar.
      * @return el botón Comenzar
      */
     public JButton obtenerBotonComenzar() {
@@ -75,6 +78,7 @@ public class FormularioNombre {
     }
 
     /**
+     * Devuelve el botón Volver.
      * @return el botón Volver
      */
     public JButton obtenerBotonVolver() {

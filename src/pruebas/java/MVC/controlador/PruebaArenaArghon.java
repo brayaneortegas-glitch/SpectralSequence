@@ -10,7 +10,18 @@ import MVC.modelo.partida.Partida;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
+/** Comprueba el inicio del combate, los destinos del jefe y el reinicio de la arena. */
 public class PruebaArenaArghon {
+    /** Prepara la clase de ejecución. */
+    public PruebaArenaArghon() {
+    }
+
+    /**
+     * Comprueba el inicio del combate, los destinos del jefe y el reinicio de la arena.
+     *
+     * @param argumentos opciones de ejecución de la aplicación o prueba
+     * @throws Exception si falla la preparación o la ejecución de la prueba
+     */
     public static void main(String[] argumentos) throws Exception {
         Path historial = Files.createTempFile("arena-arghon-", ".csv");
         try {
@@ -28,6 +39,11 @@ public class PruebaArenaArghon {
         }
     }
 
+    /**
+     * Comprueba los destinos de Arghon respecto a las plataformas.
+     *
+     * @param nivel escenario que se va a comprobar
+     */
     private static void comprobarPosiciones(Nivel nivel) {
         Arghon jefe = nivel.obtenerArghon();
         double inicioX = jefe.obtenerX();
@@ -60,6 +76,13 @@ public class PruebaArenaArghon {
         jefe.reiniciarCombate();
     }
 
+    /**
+     * Busca la plataforma correspondiente a la posición horizontal de la prueba.
+     *
+     * @param nivel escenario que se va a comprobar
+     * @param x coordenada en el nivel, en píxeles
+     * @return plataforma encontrada
+     */
     private static Plataforma buscarPlataforma(Nivel nivel, double x) {
         for (Plataforma plataforma : nivel.obtenerPlataformas()) {
             if (plataforma.obtenerX() == x) {
@@ -69,6 +92,12 @@ public class PruebaArenaArghon {
         throw new AssertionError("No existe la plataforma de arena en x=" + x);
     }
 
+    /**
+     * Comprueba que el jefe inicia el combate cuando Ian entra en la arena.
+     *
+     * @param juego controlador de la sesión activa
+     * @throws Exception si falla la preparación o la ejecución de la prueba
+     */
     private static void comprobarEntrada(ControladorJuego juego) throws Exception {
         Nivel nivel = juego.obtenerNivel();
         Jugador ian = nivel.obtenerJugador();
@@ -91,6 +120,12 @@ public class PruebaArenaArghon {
         comprobar(!nivel.obtenerProyectiles().isEmpty(), "Arghon debe atacar despues de la espera inicial");
     }
 
+    /**
+     * Comprueba el estado de la arena después de reiniciar.
+     *
+     * @param juego controlador de la sesión activa
+     * @throws Exception si falla la preparación o la ejecución de la prueba
+     */
     private static void comprobarReinicio(ControladorJuego juego) throws Exception {
         Nivel nivel = juego.obtenerNivel();
         nivel.reiniciarPuntoControl(0);
@@ -105,6 +140,11 @@ public class PruebaArenaArghon {
                 "Una nueva carga del nivel deja al jefe esperando en la arena final");
     }
 
+    /**
+     * Verifica que el jugador respeta los límites del nivel.
+     *
+     * @param nivel escenario que se va a comprobar
+     */
     private static void comprobarLimites(Nivel nivel) {
         Jugador ian = nivel.obtenerJugador();
         ian.establecerPosicion(3968 - ian.obtenerAncho(), 536 - ian.obtenerAlto());
@@ -120,6 +160,12 @@ public class PruebaArenaArghon {
         comprobar(!nivel.jugadorEstaEnArenaArghon(), "Un jugador muerto no inicia el combate");
     }
 
+    /**
+     * Detiene la prueba con un mensaje cuando falla la condición.
+     *
+     * @param condicion resultado o condición que se debe cumplir
+     * @param mensaje detalle que muestra la prueba en caso de fallo
+     */
     private static void comprobar(boolean condicion, String mensaje) {
         if (!condicion) throw new AssertionError(mensaje);
     }

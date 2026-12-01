@@ -16,6 +16,10 @@ import java.util.List;
  * @author Brayan Estiven Ortega Soto
  */
 public class GestorColisiones {
+    /** Prepara la detección de contactos. */
+    public GestorColisiones() {
+    }
+
     /**
      * Resuelve los solapamientos del jugador con las plataformas mediante ajustes de apoyo o posición horizontal.
      *

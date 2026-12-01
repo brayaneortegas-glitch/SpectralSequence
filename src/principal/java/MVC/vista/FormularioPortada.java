@@ -60,6 +60,7 @@ public class FormularioPortada {
     }
 
     /**
+     * Devuelve el panel que contiene los botones.
      * @return el panel que contiene los botones
      */
     public JPanel obtenerPanelPrincipal() {
@@ -69,6 +70,7 @@ public class FormularioPortada {
     }
 
     /**
+     * Devuelve el botón Nueva partida.
      * @return el botón Nueva partida
      */
     public JButton obtenerBotonNueva() {
@@ -77,6 +79,7 @@ public class FormularioPortada {
     }
 
     /**
+     * Devuelve el botón Instrucciones.
      * @return el botón Instrucciones
      */
     public JButton obtenerBotonInstrucciones() {
@@ -86,6 +89,7 @@ public class FormularioPortada {
     }
 
     /**
+     * Devuelve el botón Salir.
      * @return el botón Salir
      */
     public JButton obtenerBotonSalir() {
@@ -95,6 +99,7 @@ public class FormularioPortada {
     }
 
     /**
+     * Devuelve el botón Clasificación.
      * @return el botón Clasificación
      */
     public JButton obtenerBotonClasificacion() {

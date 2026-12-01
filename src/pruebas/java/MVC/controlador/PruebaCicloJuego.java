@@ -19,10 +19,23 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.function.BooleanSupplier;
 
+/** Comprueba el movimiento, la pausa y el cierre del hilo al salir o terminar. */
 public class PruebaCicloJuego {
+    /** Prepara la clase de ejecución. */
+    public PruebaCicloJuego() {
+    }
+
+    /** Contenedor donde se muestran los componentes de la pantalla. */
     private static final JPanel pantalla = new JPanel();
+    /** Contenedor donde se muestran los componentes de la pantalla. */
     private static PanelJuego panel;
 
+    /**
+     * Comprueba el movimiento, la pausa y el cierre del hilo al salir o terminar.
+     *
+     * @param argumentos opciones de ejecución de la aplicación o prueba
+     * @throws Exception si falla la preparación o la ejecución de la prueba
+     */
     public static void main(String[] argumentos) throws Exception {
         Path archivo = Files.createTempFile("ciclo-", ".csv");
         try {
@@ -114,6 +127,13 @@ public class PruebaCicloJuego {
         }
     }
 
+    /**
+     * Prepara el panel y el controlador para probar una sesión.
+     *
+     * @param archivo ubicación del archivo de historial
+     * @return controlador de la nueva sesión
+     * @throws Exception si falla la preparación o la ejecución de la prueba
+     */
     private static ControladorJuego comenzar(Path archivo) throws Exception {
         ControladorJuego juego = new ControladorJuego(new Partida(), new GestorPartidas(archivo));
         juego.iniciar();
@@ -131,17 +151,36 @@ public class PruebaCicloJuego {
         return juego;
     }
 
+    /**
+     * Cambia el panel activo dentro de la prueba.
+     *
+     * @param siguiente siguiente
+     */
     private static void mostrar(JPanel siguiente) {
         pantalla.removeAll();
         pantalla.add(siguiente);
     }
 
+    /**
+     * Envía la orden de pausa y espera el estado solicitado.
+     *
+     * @param juego controlador de la sesión activa
+     * @param pausada indica si debe detenerse el tiempo de juego
+     * @throws Exception si falla la preparación o la ejecución de la prueba
+     */
     private static void cambiarPausa(ControladorJuego juego, boolean pausada) throws Exception {
         tecla(KeyEvent.VK_ESCAPE, true);
         tecla(KeyEvent.VK_ESCAPE, false);
         esperar(juego.obtenerNivel(), () -> juego.obtenerPartida().estaPausada() == pausada, "Cambiar pausa");
     }
 
+    /**
+     * Simula pulsar o soltar una tecla del juego.
+     *
+     * @param codigo codigo
+     * @param pulsada pulsada
+     * @throws Exception si falla la preparación o la ejecución de la prueba
+     */
     private static void tecla(int codigo, boolean pulsada) throws Exception {
         SwingUtilities.invokeAndWait(() -> {
             int tipo = pulsada ? KeyEvent.KEY_PRESSED : KeyEvent.KEY_RELEASED;
@@ -151,6 +190,12 @@ public class PruebaCicloJuego {
         });
     }
 
+    /**
+     * Espera hasta que aparezca el tipo de panel indicado.
+     *
+     * @param tipo tipo esperado por esta operación
+     * @throws Exception si falla la preparación o la ejecución de la prueba
+     */
     private static void esperarPantalla(Class<?> tipo) throws Exception {
         boolean[] visible = {false};
         long limite = System.nanoTime() + 4_000_000_000L;
@@ -162,6 +207,14 @@ public class PruebaCicloJuego {
         throw new AssertionError("Falta la pantalla " + tipo.getSimpleName());
     }
 
+    /**
+     * Espera la condición durante un plazo limitado antes de fallar.
+     *
+     * @param nivel escenario que se va a comprobar
+     * @param condicion resultado o condición que se debe cumplir
+     * @param mensaje detalle que muestra la prueba en caso de fallo
+     * @throws Exception si falla la preparación o la ejecución de la prueba
+     */
     private static void esperar(Nivel nivel, BooleanSupplier condicion, String mensaje) throws Exception {
         long limite = System.nanoTime() + 4_000_000_000L;
         do {
@@ -173,6 +226,12 @@ public class PruebaCicloJuego {
         throw new AssertionError(mensaje);
     }
 
+    /**
+     * Detiene la prueba con un mensaje cuando falla la condición.
+     *
+     * @param condicion resultado o condición que se debe cumplir
+     * @param mensaje detalle que muestra la prueba en caso de fallo
+     */
     private static void comprobar(boolean condicion, String mensaje) {
         if (!condicion) throw new AssertionError(mensaje);
     }

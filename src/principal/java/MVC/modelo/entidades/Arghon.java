@@ -23,29 +23,53 @@ public class Arghon extends Enemigo {
         FURIA
     }
 
+    /** Velocidad de los proyectiles del jefe durante la fase de furia. */
     private double furiaVelocidad = 600.0;
+    /** Velocidad del proyectil, en píxeles por segundo. */
     private double velocidadProyectil = 300.0;
+    /** Número de proyectiles que contiene una fila del ataque del jefe. */
     private int cantidadProyectilesLluvia = 7;
+    /** Separacion lluvia en el escenario, en píxeles. */
     private double separacionLluvia = 65.0;
+    /** Distancia en píxeles por encima del jugador donde comienza la lluvia. */
     private double alturaLluvia = 300.0;
+    /** Distancia mínima en píxeles entre la lluvia y el borde del nivel. */
     private double margenBordeLluvia = 16.0;
+    /** Desplazamiento relativo del área de impacto dentro del dibujo. */
     private double impactoX = 42.0 / 128;
+    /** Desplazamiento relativo del área de impacto dentro del dibujo. */
     private double impactoY = 32.0 / 128;
+    /** Proporción del dibujo que ocupa el área de impacto. */
     private double impactoAncho = 48.0 / 128;
+    /** Proporción del dibujo que ocupa el área de impacto. */
     private double impactoAlto = 84.0 / 128;
+    /** Fase que determina el patrón de ataque de Arghon. */
     private Fase fase;
+    /** Indica si el jugador ya activó la pelea con Arghon. */
     private boolean combateActivo;
+    /** Índice del próximo destino del jefe en la arena. */
     private int siguienteDestino;
+    /** Tiempo teletransporte, en segundos. */
     private double tiempoTeletransporte;
+    /** Filas de proyectiles que faltan en el ataque actual. */
     private int filasPendientes;
+    /** Espera fila, en segundos. */
     private double esperaFila;
+    /** Coordenada inicial de la fila de proyectiles del jefe. */
     private double lluviaX;
+    /** Coordenada inicial de la fila de proyectiles del jefe. */
     private double lluviaY;
+    /** Velocidad lluvia, en píxeles por segundo. */
     private double velocidadLluvia;
+    /** Intervalo teletransporte, en segundos. */
     private double intervaloTeletransporte = 6.0;
+    /** Intervalo fila, en segundos. */
     private double intervaloFila = 0.28;
+    /** Coordenada inicial que se recupera al reiniciar el enemigo. */
     private final double xOrigen;
+    /** Coordenada inicial que se recupera al reiniciar el enemigo. */
     private final double yOrigen;
+    /** Posiciones de las plataformas que Arghon visita durante el combate. */
     private final List<Point2D.Double> destinosTeletransporte;
 
     /**

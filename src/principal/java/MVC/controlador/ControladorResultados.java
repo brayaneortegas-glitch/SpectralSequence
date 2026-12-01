@@ -7,6 +7,11 @@ import java.util.List;
 
 /** Consulta los resultados guardados para las pantallas de historial y clasificación. */
 public class ControladorResultados {
+    /** Prepara las consultas del historial. */
+    public ControladorResultados() {
+    }
+
+    /** Encargado de leer y guardar los resultados de las partidas. */
     private final GestorPartidas gestor = new GestorPartidas();
 
     /** Lee todas las partidas en el orden en que se guardaron.

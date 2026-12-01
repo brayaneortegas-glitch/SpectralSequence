@@ -15,15 +15,25 @@ public class Proyectil extends Entidad {
         ENEMIGO
     }
 
+    /** Ancho jugador en el escenario, en píxeles. */
     private static final int ANCHO_JUGADOR = 8;
+    /** Alto jugador en el escenario, en píxeles. */
     private static final int ALTO_JUGADOR = 3;
+    /** Tamanio enemigo en el escenario, en píxeles. */
     private static final int TAMANIO_ENEMIGO = 8;
+    /** Puntos de daño que causa un impacto. */
     private final int danio;
+    /** Velocidad, en píxeles por segundo. */
     private final double velocidad;
+    /** Identifica quién disparó el proyectil. */
     private final Origen origen;
+    /** Permite atravesar el suelo y las plataformas durante el vuelo. */
     private final boolean atraviesaPlataformas;
+    /** Direccion x. */
     private final double direccionX;
+    /** Direccion y. */
     private final double direccionY;
+    /** Indica si el proyectil sigue en el nivel. */
     private boolean activo;
 
     /**

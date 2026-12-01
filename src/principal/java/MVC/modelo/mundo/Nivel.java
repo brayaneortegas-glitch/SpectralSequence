@@ -19,24 +19,47 @@ import java.util.List;
  * @author Brayan Estiven Ortega Soto
  */
 public class Nivel {
+    /** Prepara el escenario antes de cargar sus entidades. */
+    public Nivel() {
+    }
+
+    /** Ancho espectro en el escenario, en píxeles. */
     private int anchoEspectro = 70;
+    /** Alto espectro en el escenario, en píxeles. */
     private int altoEspectro = 100;
+    /** Ancho arghon en el escenario, en píxeles. */
     private int anchoArghon = 160;
+    /** Alto arghon en el escenario, en píxeles. */
     private int altoArghon = 200;
+    /** Ancho ian en el escenario, en píxeles. */
     private int anchoIan = 32;
+    /** Alto ian en el escenario, en píxeles. */
     private int altoIan = 50;
+    /** Límite horizontal de la arena del jefe, en píxeles. */
     private int inicioArenaArghon = 3232;
+    /** Límite horizontal de la arena del jefe, en píxeles. */
     private int finArenaArghon = 3968;
+    /** Altura del suelo de la arena, en píxeles. */
     private int sueloArenaArghon = 536;
+    /** Personaje controlado durante el recorrido. */
     private Jugador jugador;
+    /** Enemigos presentes en el nivel. */
     private final List<Enemigo> enemigos = new ArrayList<>();
+    /** Disparos que el nivel debe actualizar. */
     private final List<Proyectil> proyectiles = new ArrayList<>();
+    /** Superficies sobre las que pueden apoyarse los personajes. */
     private final List<Plataforma> plataformas = new ArrayList<>();
+    /** Obstáculos que pueden causar la muerte del jugador. */
     private final List<Trampa> trampas = new ArrayList<>();
+    /** Lugares del nivel en los que se puede reaparecer. */
     private final List<PuntoControl> puntosControl = new ArrayList<>();
+    /** Recompensas que se pueden recoger en el escenario. */
     private final List<ObjetoRecogible> objetos = new ArrayList<>();
+    /** Ancho en el escenario, en píxeles. */
     private final int ancho = 4000;
+    /** Alto en el escenario, en píxeles. */
     private final int alto = 600;
+    /** Evita crear más de un Éxodo al derrotar al jefe. */
     private boolean exodoCreado;
 
     /**

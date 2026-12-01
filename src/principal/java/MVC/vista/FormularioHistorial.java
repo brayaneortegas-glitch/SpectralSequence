@@ -6,15 +6,24 @@ import java.awt.*;
 import java.io.IOException;
 import java.io.InputStream;
 
+/** Configura la tabla y el botón de regreso de la pantalla de historial. */
 public class FormularioHistorial {
+    /** Color utilizado para dibujar la tabla de resultados. */
     private static final Color FONDO = new Color(24, 17, 23);
+    /** Color utilizado para dibujar la tabla de resultados. */
     private static final Color BORDE = new Color(124, 77, 57);
+    /** Color utilizado para dibujar la tabla de resultados. */
     private static final Color ORO = new Color(246, 205, 139);
+    /** Contenedor donde se muestran los componentes de la pantalla. */
     private JPanel panelPrincipal;
+    /** Contenedor con desplazamiento para el historial. */
     private JScrollPane desplazamiento;
+    /** Tabla de los resultados guardados. */
     private JTable tablaHistorial;
+    /** Boton volver. */
     private JButton botonVolver;
 
+    /** Configura la tabla y el botón de regreso. */
     public FormularioHistorial() {
         panelPrincipal.setOpaque(false);
         Font fuente = new Font(Font.MONOSPACED, Font.PLAIN, 15);
@@ -59,6 +68,7 @@ public class FormularioHistorial {
         botonVolver.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
     }
 
+    /** Sustituye la tabla por un mensaje cuando todavía no hay partidas. */
     public void mostrarHistorialVacio() {
         JLabel mensaje = new JLabel("Todavía no hay partidas registradas.", SwingConstants.CENTER);
         mensaje.setFont(tablaHistorial.getFont());
@@ -66,14 +76,29 @@ public class FormularioHistorial {
         desplazamiento.setViewportView(mensaje);
     }
 
+    /**
+     * Devuelve el panel principal del formulario.
+     *
+     * @return el panel principal del formulario
+     */
     public JPanel obtenerPanelPrincipal() {
         return panelPrincipal;
     }
 
+    /**
+     * Devuelve la tabla de resultados.
+     *
+     * @return la tabla de resultados
+     */
     public JTable obtenerTablaHistorial() {
         return tablaHistorial;
     }
 
+    /**
+     * Devuelve el botón para volver.
+     *
+     * @return el botón para volver
+     */
     public JButton obtenerBotonVolver() {
         return botonVolver;
     }

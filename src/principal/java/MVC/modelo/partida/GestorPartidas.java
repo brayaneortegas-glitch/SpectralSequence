@@ -8,18 +8,32 @@ import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
 
+/** Lee y guarda el historial en CSV y calcula las tres mejores victorias. */
 public class GestorPartidas {
+    /** Ubicación del archivo de resultados. */
     private final Path ruta;
+    /** Resultados leídos en el mismo orden que las filas del archivo. */
     private List<RegistroPartida> historial = new ArrayList<>();
 
+    /** Usa historial.csv en el directorio de ejecución. */
     public GestorPartidas() {
         this(Path.of("historial.csv"));
     }
 
+    /**
+     * Usa la ruta indicada para guardar las partidas.
+     *
+     * @param ruta ubicación del archivo de historial
+     */
     public GestorPartidas(Path ruta) {
         this.ruta = ruta.toAbsolutePath();
     }
 
+    /**
+     * Lee todas las filas del archivo antes de reemplazar el historial en memoria.
+     *
+     * @throws IOException si falla el acceso al historial
+     */
     public void cargar() throws IOException {
         List<RegistroPartida> leidos = new ArrayList<>();
         if (!Files.notExists(ruta)) {
@@ -34,6 +48,12 @@ public class GestorPartidas {
         historial = leidos;
     }
 
+    /**
+     * Guarda el resultado sin duplicarlo y reemplaza el archivo mediante una copia temporal.
+     *
+     * @param registro resultado que se va a guardar
+     * @throws IOException si falla el acceso al historial
+     */
     public void guardar(RegistroPartida registro) throws IOException {
         cargar();
         List<String> filas = new ArrayList<>();
@@ -57,10 +77,20 @@ public class GestorPartidas {
         historial.add(registro);
     }
 
+    /**
+     * Devuelve una copia de los resultados en orden de registro.
+     *
+     * @return historial
+     */
     public List<RegistroPartida> obtenerHistorial() {
         return List.copyOf(historial);
     }
 
+    /**
+     * Devuelve hasta tres victorias ordenadas por puntos y, en caso de empate, por menor tiempo.
+     *
+     * @return hasta tres victorias ordenadas por puntos y, en caso de empate, por menor tiempo
+     */
     public List<RegistroPartida> obtenerTresMejores() {
         List<RegistroPartida> mejores = new ArrayList<>();
         for (RegistroPartida candidato : historial) {

@@ -17,7 +17,18 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
+/** Comprueba la persistencia y las pantallas de victoria y derrota. */
 public class PruebaFinPartida {
+    /** Prepara la clase de ejecución. */
+    public PruebaFinPartida() {
+    }
+
+    /**
+     * Comprueba la persistencia y las pantallas de victoria y derrota.
+     *
+     * @param argumentos opciones de ejecución de la aplicación o prueba
+     * @throws Exception si falla la preparación o la ejecución de la prueba
+     */
     public static void main(String[] argumentos) throws Exception {
         boolean automatico = argumentos.length > 0 && argumentos[0].equals("--automatico");
         Path historial = Files.createTempFile("prueba-fin-partida-", ".csv");
@@ -56,6 +67,15 @@ public class PruebaFinPartida {
         }
     }
 
+    /**
+     * Simula un resultado y comprueba sus datos y botones.
+     *
+     * @param gestor gestor que conserva los resultados
+     * @param victoria indica si se ganó la partida
+     * @param ventana ventana que presenta las pantallas
+     * @param automatico indica si se omiten los avisos para el usuario
+     * @throws IOException si falla el acceso al historial
+     */
     private static void probar(GestorPartidas gestor, boolean victoria, VentanaPrincipal ventana, boolean automatico) throws IOException {
         String nombre = victoria ? "Yahir" : "Luis";
         Partida partida = new Partida(nombre);
@@ -126,6 +146,12 @@ public class PruebaFinPartida {
         }
     }
 
+    /**
+     * Recorre los componentes del formulario y reúne los textos visibles.
+     *
+     * @param panel panel que se va a actualizar o recorrer
+     * @param etiquetas etiquetas
+     */
     private static void leerEtiquetas(Container panel, List<String> etiquetas) {
         for (Component componente : panel.getComponents()) {
             if (componente instanceof JLabel etiqueta) {
@@ -136,6 +162,12 @@ public class PruebaFinPartida {
         }
     }
 
+    /**
+     * Localiza la tabla dentro de los paneles del historial.
+     *
+     * @param panel panel que se va a actualizar o recorrer
+     * @return tabla encontrada o nulo
+     */
     private static JTable buscarTabla(Container panel) {
         for (Component componente : panel.getComponents()) {
             if (componente instanceof JTable tabla) return tabla;
@@ -147,6 +179,12 @@ public class PruebaFinPartida {
         return null;
     }
 
+    /**
+     * Recorre el formulario y reúne sus botones.
+     *
+     * @param panel panel que se va a actualizar o recorrer
+     * @param botones botones
+     */
     private static void leerBotones(Container panel, List<JButton> botones) {
         for (Component componente : panel.getComponents()) {
             if (componente instanceof JButton boton) {
@@ -157,6 +195,13 @@ public class PruebaFinPartida {
         }
     }
 
+    /**
+     * Busca el único botón que muestra el texto indicado.
+     *
+     * @param botones botones
+     * @param texto texto
+     * @return botón encontrado
+     */
     private static JButton buscarBoton(List<JButton> botones, String texto) {
         JButton encontrado = null;
         for (JButton boton : botones) {

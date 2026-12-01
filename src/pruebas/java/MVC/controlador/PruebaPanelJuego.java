@@ -11,7 +11,18 @@ import java.awt.image.BufferedImage;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
+/** Prueba el dibujo del nivel y las órdenes de teclado en el panel. */
 public class PruebaPanelJuego {
+    /** Prepara la clase de ejecución. */
+    public PruebaPanelJuego() {
+    }
+
+    /**
+     * Prueba el dibujo del nivel y las órdenes de teclado en el panel.
+     *
+     * @param argumentos opciones de ejecución de la aplicación o prueba
+     * @throws Exception si falla la preparación o la ejecución de la prueba
+     */
     public static void main(String[] argumentos) throws Exception {
         Path historial = Files.createTempFile("panel-juego-", ".csv");
         try {
@@ -42,6 +53,13 @@ public class PruebaPanelJuego {
         }
     }
 
+    /**
+     * Simula una pulsación del teclado en el panel.
+     *
+     * @param panel panel que se va a actualizar o recorrer
+     * @param teclado teclado
+     * @param tecla tecla
+     */
     private static void pulsar(PanelJuego panel, KeyListener teclado, int tecla) {
         teclado.keyPressed(new KeyEvent(panel, KeyEvent.KEY_PRESSED, 0, 0, tecla, KeyEvent.CHAR_UNDEFINED));
     }

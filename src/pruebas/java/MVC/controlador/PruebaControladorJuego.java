@@ -13,7 +13,18 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDateTime;
 
+/** Verifica el tiempo, las colisiones, las vidas y la puntuación del recorrido. */
 public class PruebaControladorJuego {
+    /** Prepara la clase de ejecución. */
+    public PruebaControladorJuego() {
+    }
+
+    /**
+     * Verifica el tiempo, las colisiones, las vidas y la puntuación del recorrido.
+     *
+     * @param argumentos opciones de ejecución de la aplicación o prueba
+     * @throws Exception si falla la preparación o la ejecución de la prueba
+     */
     public static void main(String[] argumentos) throws Exception {
         comprobarTiempoYSalud();
         comprobarPuntosControlYDerrota();
@@ -23,17 +34,34 @@ public class PruebaControladorJuego {
         System.out.println("OK: tiempo, pausa, salud, vidas, puntos de control, Spectrum, impactos, victoria y clasificación.");
     }
 
+    /**
+     * Detiene la prueba con un mensaje cuando falla la condición.
+     *
+     * @param condicion resultado o condición que se debe cumplir
+     * @param mensaje detalle que muestra la prueba en caso de fallo
+     */
     private static void comprobar(boolean condicion, String mensaje) {
         if (!condicion) {
             throw new AssertionError(mensaje);
         }
     }
 
+    /**
+     * Prepara un historial temporal para que la prueba no altere las partidas reales.
+     *
+     * @return gestor de pruebas
+     * @throws Exception si falla la preparación o la ejecución de la prueba
+     */
     private static GestorPartidas crearGestor() throws Exception {
         Path carpeta = Files.createTempDirectory("spectral-controlador-");
         return new GestorPartidas(carpeta.resolve("historial.csv"));
     }
 
+    /**
+     * Comprueba el avance del reloj, la pausa y los cambios de salud.
+     *
+     * @throws Exception si falla la preparación o la ejecución de la prueba
+     */
     private static void comprobarTiempoYSalud() throws Exception {
         Partida partida = new Partida();
         ControladorJuego controlador = new ControladorJuego(partida, crearGestor());
@@ -58,6 +86,11 @@ public class PruebaControladorJuego {
         comprobar(nivel.obtenerProyectiles().isEmpty(), "Eliminar la bala consumida");
     }
 
+    /**
+     * Comprueba la reaparición, el descuento de vidas y la derrota.
+     *
+     * @throws Exception si falla la preparación o la ejecución de la prueba
+     */
     private static void comprobarPuntosControlYDerrota() throws Exception {
         Partida partida = new Partida();
         GestorPartidas gestor = crearGestor();
@@ -91,6 +124,11 @@ public class PruebaControladorJuego {
         comprobar(gestor.obtenerHistorial().size() == 1, "Guardar la derrota una sola vez");
     }
 
+    /**
+     * Comprueba la detección y los efectos de los impactos de proyectiles.
+     *
+     * @throws Exception si falla la preparación o la ejecución de la prueba
+     */
     private static void comprobarImpactos() throws Exception {
         Partida partida = new Partida();
         ControladorJuego controlador = new ControladorJuego(partida, crearGestor());
@@ -108,6 +146,11 @@ public class PruebaControladorJuego {
         comprobar(nivel.obtenerProyectiles().isEmpty(), "Destruir proyectil contra el piso");
     }
 
+    /**
+     * Comprueba cuándo una vida adicional puede recogerse.
+     *
+     * @throws Exception si falla la preparación o la ejecución de la prueba
+     */
     private static void comprobarVidaExtra() throws Exception {
         Partida partida = new Partida();
         ControladorJuego controlador = new ControladorJuego(partida, crearGestor());
@@ -124,6 +167,11 @@ public class PruebaControladorJuego {
         comprobar(!nivel.obtenerObjetosRecogibles().get(0).estaDisponible(), "Consumir la vida extra");
     }
 
+    /**
+     * Comprueba la victoria y el orden de los mejores resultados.
+     *
+     * @throws Exception si falla la preparación o la ejecución de la prueba
+     */
     private static void comprobarVictoriaYRanking() throws Exception {
         Partida partida = new Partida("Brayan");
         GestorPartidas gestor = crearGestor();

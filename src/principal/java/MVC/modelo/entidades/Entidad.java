@@ -9,9 +9,13 @@ import java.awt.geom.Rectangle2D;
  * @author Brayan Estiven Ortega Soto
  */
 public abstract class Entidad {
+    /** Coordenada de la entidad en el escenario, en píxeles. */
     private double x;
+    /** Coordenada de la entidad en el escenario, en píxeles. */
     private double y;
+    /** Ancho en el escenario, en píxeles. */
     private int ancho;
+    /** Alto en el escenario, en píxeles. */
     private int alto;
 
     /**

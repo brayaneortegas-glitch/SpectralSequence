@@ -5,11 +5,20 @@ import java.awt.event.KeyEvent;
 import java.util.HashSet;
 import java.util.Set;
 
+/** Traduce el teclado y la dirección del mando en órdenes para el jugador. */
 public class ControladorEntrada extends KeyAdapter {
+    /** Coordina las acciones de la partida actual. */
     private final ControladorJuego juego;
+    /** Códigos de las teclas que siguen presionadas. */
     private final Set<Integer> pulsadas = new HashSet<>();
+    /** Dirección horizontal indicada por el mando. */
     private int direccionMando;
 
+    /**
+     * Conecta los controles con la sesión activa.
+     *
+     * @param juego controlador de la sesión activa
+     */
     public ControladorEntrada(ControladorJuego juego) {
         this.juego = juego;
     }
@@ -33,11 +42,13 @@ public class ControladorEntrada extends KeyAdapter {
         actualizarDireccion();
     }
 
+    /** Borra las teclas retenidas y actualiza el movimiento del jugador. */
     public void soltarTeclas() {
         pulsadas.clear();
         actualizarDireccion();
     }
 
+    /** Combina las teclas y el mando para determinar la dirección horizontal. */
     private void actualizarDireccion() {
         int direccionTeclado = 0;
         if (pulsadas.contains(KeyEvent.VK_A) || pulsadas.contains(KeyEvent.VK_LEFT)) direccionTeclado--;
@@ -46,6 +57,11 @@ public class ControladorEntrada extends KeyAdapter {
         juego.enviarOrden(() -> juego.mover(direccion));
     }
 
+    /**
+     * Registra la posición horizontal recibida del mando.
+     *
+     * @param direccion menos uno para izquierda, cero para detenerse y uno para derecha
+     */
     public void actualizarDireccionMando(int direccion) {
         if (direccionMando == direccion) {
             return;

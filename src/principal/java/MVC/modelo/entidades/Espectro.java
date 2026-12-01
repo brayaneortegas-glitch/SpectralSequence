@@ -24,26 +24,45 @@ public class Espectro extends Enemigo {
         ELIMINADO
     }
 
+    /** Factor aplicado a la velocidad del espectro cuando renace. */
     private double multiplicadorVelocidad = 1.4;
+    /** Espera mínima antes de renacer, en segundos. */
     private double tiempoParaRenacer = 5.0;
+    /** Separacion enemigos en el escenario, en píxeles. */
     private double separacionEnemigos = 4.0;
+    /** Margen numérico para comparar posiciones. */
     private double toleranciaDistancia = 0.000001;
+    /** Desplazamiento relativo del área de impacto dentro del dibujo. */
     private double impactoX = 12.0 / 48;
+    /** Desplazamiento relativo del área de impacto dentro del dibujo. */
     private double impactoY = 2.0 / 48;
+    /** Proporción del dibujo que ocupa el área de impacto. */
     private double impactoAncho = 20.0 / 48;
+    /** Proporción del dibujo que ocupa el área de impacto. */
     private double impactoAlto = 42.0 / 48;
 
+    /** Duración del ataque, en segundos. */
     private double duracionAtaque = 0.30;
+    /** Duración de la animación de daño, en segundos. */
     private double duracionHerida = 0.25;
+    /** Ataque restante, en segundos. */
     private double ataqueRestante;
+    /** Herida restante, en segundos. */
     private double heridaRestante;
 
+    /** Etapa de vida del espectro. */
     private Estado estado = Estado.NORMAL;
+    /** Rango deteccion en el escenario, en píxeles. */
     private final double rangoDeteccion;
+    /** Rango ataque en el escenario, en píxeles. */
     private final double rangoAtaque;
+    /** Velocidad renacido, en píxeles por segundo. */
     private final double velocidadRenacido;
+    /** Segundos para renacer, en segundos. */
     private double segundosParaRenacer;
+    /** Coordenada inicial que se recupera al reiniciar el enemigo. */
     private final double xOrigen;
+    /** Coordenada inicial que se recupera al reiniciar el enemigo. */
     private final double yOrigen;
 
     /**

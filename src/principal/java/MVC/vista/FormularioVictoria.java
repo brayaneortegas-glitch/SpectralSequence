@@ -117,6 +117,7 @@ public class FormularioVictoria {
     }
 
     /**
+     * Devuelve el panel que contiene todo el formulario.
      * @return el panel que contiene todo el formulario
      */
     public JPanel obtenerPanelPrincipal(){
@@ -126,6 +127,7 @@ public class FormularioVictoria {
     }
 
     /**
+     * Devuelve el botón Volver al inicio.
      * @return el botón Volver al inicio
      */
     public JButton obtenerBotonVolverInicio() {
@@ -133,6 +135,7 @@ public class FormularioVictoria {
     }
 
     /**
+     * Devuelve el botón Ver Historial.
      * @return el botón Ver Historial
      */
     public JButton obtenerBotonHistorial(){

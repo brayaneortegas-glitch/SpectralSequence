@@ -6,18 +6,30 @@ import javax.swing.SwingUtilities;
 import javax.swing.Timer;
 import java.io.IOException;
 
+/** Actualiza el nivel en un hilo y usa un temporizador de Swing para solicitar el dibujo. */
 public class CicloJuego {
+    /** Coordina las acciones de la partida actual. */
     private final ControladorJuego controlador;
+    /** Contenedor donde se muestran los componentes de la pantalla. */
     private final PanelJuego panel;
+    /** Temporizador de Swing que solicita redibujar el panel de juego. */
     private final Timer refresco;
+    /** Hilo que actualiza el nivel mientras la partida está activa. */
     private Thread hilo;
 
+    /**
+     * Prepara el refresco de la vista sin arrancar el hilo.
+     *
+     * @param controlador controlador de la sesión activa
+     * @param panel panel que se va a actualizar o recorrer
+     */
     public CicloJuego(ControladorJuego controlador, PanelJuego panel) {
         this.controlador = controlador;
         this.panel = panel;
         refresco = new Timer(16, evento -> panel.repaint());
     }
 
+    /** Arranca el hilo de lógica y el refresco si todavía están detenidos. */
     public void iniciar() {
         synchronized (controlador.obtenerNivel()) {
             if (hilo != null) return;
@@ -27,6 +39,7 @@ public class CicloJuego {
         refresco.start();
     }
 
+    /** Detiene el refresco e interrumpe el hilo que actualiza el nivel. */
     public void detener() {
         refresco.stop();
         synchronized (controlador.obtenerNivel()) {
@@ -35,6 +48,7 @@ public class CicloJuego {
         }
     }
 
+    /** Mide el tiempo entre actualizaciones y avisa a la vista al terminar. */
     private void ejecutar() {
         Thread actual = Thread.currentThread();
         long anterior = System.nanoTime();
@@ -58,6 +72,12 @@ public class CicloJuego {
         }
     }
 
+    /**
+     * Presenta el resultado en Swing y permite reintentar el guardado.
+     *
+     * @param terminado hilo que detectó el fin de la partida
+     * @param error fallo de guardado, si lo hubo
+     */
     private void mostrarResultado(Thread terminado, IOException error) {
         if (hilo != terminado) return;
         refresco.stop();

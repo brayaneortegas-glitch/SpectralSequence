@@ -9,9 +9,13 @@ import java.awt.geom.Rectangle2D;
  * @author Brayan Estiven Ortega Soto
  */
 public abstract class Personaje extends Entidad {
+    /** Salud actual. */
     private int saludActual;
+    /** Salud maxima. */
     private int saludMaxima;
+    /** Velocidad, en píxeles por segundo. */
     private double velocidad;
+    /** Orientación horizontal del personaje. */
     private int direccion;
 
     /**

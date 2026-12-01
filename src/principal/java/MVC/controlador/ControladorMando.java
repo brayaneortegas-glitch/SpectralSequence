@@ -14,19 +14,30 @@ import java.awt.*;
  * @author Brayan Estiven Ortega Soto
  */
 public class ControladorMando {
+    /** Desplazamiento mínimo de la palanca para iniciar movimiento. */
     private float rangoMuerto = 0.25f;
+    /** Valor mínimo del gatillo derecho que cuenta como disparo. */
     private float rangoRt = 0.5f;
 
+    /** Coordina las acciones de la partida actual. */
     private final ControladorJuego controladorJuego;
+    /** Combina las órdenes de movimiento del teclado y del mando. */
     private final ControladorEntrada controladorEntrada;
+    /** Componente que debe tener el foco para aceptar las órdenes del mando. */
     private final JComponent componente;
+    /** Temporizador que consulta el estado del mando. */
     private final Timer temporizador;
 
+    /** Conexión con los mandos reconocidos por Jamepad. */
     private ControllerManager mandos;
 
+    /** Estado del botón A en la consulta anterior. */
     private boolean aAnterior;
+    /** Estado del botón superior izquierdo en la consulta anterior. */
     private boolean lbAnterior;
+    /** Estado del botón de inicio en la consulta anterior. */
     private boolean inicioAnterior;
+    /** Estado del gatillo derecho en la consulta anterior. */
     private boolean rtAnterior;
 
     /**

@@ -9,9 +9,13 @@ import MVC.modelo.mundo.Nivel;
  * @author Brayan Estiven Ortega Soto
  */
 public abstract class Enemigo extends Personaje {
+    /** Identificador de la entidad dentro del nivel. */
     private int id;
+    /** Puntos de daño que causa un impacto. */
     private int danio;
+    /** Espera ataque, en segundos. */
     private double esperaAtaque;
+    /** Tiempo ataque restante, en segundos. */
     private double tiempoAtaqueRestante;
 
     /**

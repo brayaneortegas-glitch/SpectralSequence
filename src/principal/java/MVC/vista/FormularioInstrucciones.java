@@ -52,6 +52,7 @@ public class FormularioInstrucciones {
     }
 
     /**
+     * Devuelve el panel que contiene los botones.
      * @return el panel que contiene los botones
      */
     public JPanel obtenerPanelPrincipal() {
@@ -61,6 +62,7 @@ public class FormularioInstrucciones {
     }
 
     /**
+     * Devuelve el botón Volver.
      * @return el botón Volver
      */
     public JButton obtenerBotonVolver() {
@@ -69,6 +71,7 @@ public class FormularioInstrucciones {
     }
 
     /**
+     * Devuelve el botón Anterior.
      * @return el botón Anterior
      */
     public JButton obtenerBotonAnterior() {
@@ -78,6 +81,7 @@ public class FormularioInstrucciones {
     }
 
     /**
+     * Devuelve el botón Siguiente.
      * @return el botón Siguiente
      */
     public JButton obtenerBotonSiguiente() {

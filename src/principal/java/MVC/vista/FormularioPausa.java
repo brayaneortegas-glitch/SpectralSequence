@@ -74,6 +74,7 @@ public class FormularioPausa {
     }
 
     /**
+     * Devuelve el panel que contiene todo el menú de pausa.
      * @return el panel que contiene todo el menú de pausa
      */
     public JPanel obtenerPanelPrincipal() {
@@ -81,6 +82,7 @@ public class FormularioPausa {
     }
 
     /**
+     * Devuelve el botón de punto de control.
      * @return el botón de punto de control
      */
     public JButton obtenerBotonPuntoControl() {
@@ -88,6 +90,7 @@ public class FormularioPausa {
     }
 
     /**
+     * Devuelve el botón de instrucciones.
      * @return el botón de instrucciones
      */
     public JButton obtenerBotonInstrucciones() {
@@ -95,6 +98,7 @@ public class FormularioPausa {
     }
 
     /**
+     * Devuelve el botón de reiniciar.
      * @return el botón de reiniciar
      */
     public JButton obtenerBotonReiniciar() {
@@ -102,6 +106,7 @@ public class FormularioPausa {
     }
 
     /**
+     * Devuelve el botón de volver al inicio.
      * @return el botón de volver al inicio
      */
     public JButton obtenerBotonVolverInicio() {
@@ -109,6 +114,7 @@ public class FormularioPausa {
     }
 
     /**
+     * Devuelve el botón de continuar.
      * @return el botón de continuar
      */
     public JButton obtenerBotonContinuar() {

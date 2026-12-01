@@ -9,33 +9,59 @@ import java.awt.geom.Rectangle2D;
  * @author Brayan Estiven Ortega Soto
  */
 public class Jugador extends Personaje {
+    /** Margen numérico para comparar tiempos muy pequeños. */
     private double toleranciaTiempo = 0.000000001;
+    /** Velocidad vertical inicial del salto en píxeles por segundo. */
     private double salto = -460;
+    /** Aceleración vertical del jugador en píxeles por segundo al cuadrado. */
     private double caidaG = 980.0;
+    /** Impactos necesarios para cargar el poder por completo. */
     private int cargaMax = 7;
+    /** Duración total del poder al activarlo. */
     private double tiempoPoder = 5.0;
+    /** Duración de la protección tras recibir daño, en segundos. */
     private double duracionInvulnerabilidad = 1.5;
+    /** Fracción de la altura del jugador a la que nace el disparo. */
     private double alturaPistola = 0.45;
+    /** Velocidad del proyectil, en píxeles por segundo. */
     private double velocidadProyectil = 500;
+    /** Desplazamiento relativo del área de impacto dentro del dibujo. */
     private double impactoX = 14.0 / 80;
+    /** Desplazamiento relativo del área de impacto dentro del dibujo. */
     private double impactoY = 8.0 / 72;
+    /** Proporción del dibujo que ocupa el área de impacto. */
     private double impactoAncho = 26.0 / 80;
+    /** Proporción del dibujo que ocupa el área de impacto. */
     private double impactoAlto = 54.0 / 72;
+    /** Duración de la animación del disparo, en segundos. */
     private double duracionAnimacionDisparo = 0.20;
 
+    /** Velocidad vertical, en píxeles por segundo. */
     private double velocidadY;
+    /** Tiempo que falta para permitir otro disparo, en segundos. */
     private double esperaDisparo;
+    /** Aturdimiento restante, en segundos. */
     private double aturdimientoRestante;
+    /** Tiempo mínimo entre dos disparos, en segundos. */
     private double intervaloDisparo = 0.20;
+    /** Duración del aturdimiento tras un impacto, en segundos. */
     private double duracionAturdimiento = 0.30;
 
+    /** Indica si el jugador puede iniciar un salto desde una superficie. */
     private boolean enSuelo;
+    /** Puntos de daño de un disparo sin poder. */
     private int danioBase;
+    /** Impactos válidos acumulados por el jugador. */
     private int cargaPoder;
+    /** Indica si el jugador está usando el daño aumentado. */
     private boolean poderActivo;
+    /** Tiempo que le queda al poder activo. */
     private double segundosPoder;
+    /** Invulnerabilidad restante, en segundos. */
     private double invulnerabilidadRestante;
+    /** Tiempo disparo restante, en segundos. */
     private double tiempoDisparoRestante;
+    /** Indica si el jugador se está desplazando horizontalmente. */
     private boolean caminando;
 
     /**

@@ -11,8 +11,11 @@ import java.awt.geom.Point2D;
  * @author Brayan Estiven Ortega Soto
  */
 public class PuntoControl extends Entidad {
+    /** Número que identifica el punto de control. */
     private final int numero;
+    /** Coordenada del lugar donde reaparece el jugador. */
     private final double xReaparicion;
+    /** Coordenada del lugar donde reaparece el jugador. */
     private final double yReaparicion;
 
     /**

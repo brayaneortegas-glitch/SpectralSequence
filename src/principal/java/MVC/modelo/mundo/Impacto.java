@@ -10,7 +10,9 @@ import MVC.modelo.entidades.Proyectil;
  * @author Brayan Estiven Ortega Soto
  */
 public class Impacto {
+    /** Proyectil que interviene en el impacto. */
     private final Proyectil proyectil;
+    /** Personaje alcanzado por el proyectil. */
     private final Personaje objetivo;
 
     /**

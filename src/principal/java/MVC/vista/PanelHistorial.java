@@ -7,11 +7,19 @@ import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.util.List;
 
+/** Muestra las partidas guardadas desde la más reciente hasta la más antigua. */
 public class PanelHistorial extends JPanel {
 
+    /** Imagen del escenario usada detrás del historial. */
     private final Image fondo = new ImageIcon(getClass().getResource(
             "/imagenes/nivel/Nivel_fondo.png")).getImage();
 
+    /**
+     * Construye la tabla a partir de los resultados guardados.
+     *
+     * @param ventana ventana que presenta las pantallas
+     * @param registros partidas que se deben mostrar
+     */
     public PanelHistorial(VentanaPrincipal ventana, List<RegistroPartida> registros){
 
         setPreferredSize(new Dimension(800,600));
