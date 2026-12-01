@@ -1,0 +1,14 @@
+<project name="Formularios de Swing" basedir=".." default="compilar">
+    <target name="compilar">
+        <taskdef name="javac2" classname="com.intellij.ant.Javac2">
+            <classpath>
+                <fileset dir="${idea}/lib" includes="*.jar"/>
+                <fileset dir="${idea}/plugins/java/lib" includes="*.jar"/>
+            </classpath>
+        </taskdef>
+        <javac2 srcdir="src/principal/java" destdir="target/classes"
+                includes="**/*.form" instrumentNotNull="false" includeantruntime="false">
+            <classpath location="${idea}/lib/forms_rt.jar"/>
+        </javac2>
+    </target>
+</project>
