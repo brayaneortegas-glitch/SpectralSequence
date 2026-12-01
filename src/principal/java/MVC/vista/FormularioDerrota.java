@@ -9,7 +9,7 @@ import javax.swing.*;
  * para volver al inicio. El constructor deja los paneles transparentes y el botón sin aspecto de botón.
  *
  * <p>Diferencia con {@link FormularioVictoria}: el método de las filas se llama
- * {@link #ponerFilaClasificacion} y no {@code setFilaClasificacion}.
+ * {@link #ponerFilaClasificacion} y no {@code establecerFilaClasificacion}.
  *
  * <p><b>Capa MVC:</b> Vista.
  */
@@ -90,7 +90,6 @@ public class FormularioDerrota {
     /** Boton para abrir la pantalla con el historial completo de partidas. */
     private JButton botonHistorial;
 
-
     /**
      * Hace transparentes los paneles y deja el botón sin borde, relleno ni marco de foco.
      */
@@ -111,23 +110,26 @@ public class FormularioDerrota {
     }
 
     /**
+     * Devuelve el panel que contiene todo el formulario.
      * @return el panel que contiene todo el formulario
      */
-    public JPanel getPanelPrincipal() {
+    public JPanel obtenerPanelPrincipal() {
         return panelPrincipal;
     }
 
     /**
+     * Devuelve el botón Volver al inicio.
      * @return el botón Volver al inicio
      */
-    public JButton getBotonVolverInicio() {
+    public JButton obtenerBotonVolverInicio() {
         return botonVolverInicio;
     }
 
     /**
+     * Devuelve el boton Ver Historial.
      * @return el boton Ver Historial
      */
-    public JButton getBotonHistorial(){
+    public JButton obtenerBotonHistorial(){
 
         return botonHistorial;
     }
@@ -140,7 +142,7 @@ public class FormularioDerrota {
      * @param puntaje   puntaje ya convertido a texto
      * @param tiempo    tiempo ya convertido a texto (mm:ss)
      */
-    public void setDatos(String nombre, String resultado, String puntaje, String tiempo){
+    public void establecerDatos(String nombre, String resultado, String puntaje, String tiempo){
 
         valorJugador.setText(nombre);
         valorResultado.setText(resultado);
@@ -166,8 +168,6 @@ public class FormularioDerrota {
             puntos1.setText(puntos);
             tiempo1.setText(tiempo);
 
-
-
         }else if (fila == 2){
 
             nombre2.setText(nombre);
@@ -182,11 +182,6 @@ public class FormularioDerrota {
 
         }
 
-
     }
-
-
-
-
 
 }

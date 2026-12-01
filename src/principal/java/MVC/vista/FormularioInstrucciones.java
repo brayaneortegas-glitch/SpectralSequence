@@ -49,43 +49,44 @@ public class FormularioInstrucciones {
         botonSiguiente.setContentAreaFilled(false);
         botonSiguiente.setFocusPainted(false);
 
-
     }
 
     /**
+     * Devuelve el panel que contiene los botones.
      * @return el panel que contiene los botones
      */
-    public JPanel getPanelPrincipal() {
+    public JPanel obtenerPanelPrincipal() {
 
         return panelPrincipal;
 
-
     }
 
     /**
+     * Devuelve el botón Volver.
      * @return el botón Volver
      */
-    public JButton getBotonVolver() {
+    public JButton obtenerBotonVolver() {
 
         return botonVolver;
     }
 
     /**
+     * Devuelve el botón Anterior.
      * @return el botón Anterior
      */
-    public JButton getBotonAnterior() {
+    public JButton obtenerBotonAnterior() {
 
         return botonAnterior;
 
     }
 
     /**
+     * Devuelve el botón Siguiente.
      * @return el botón Siguiente
      */
-    public JButton getBotonSiguiente() {
+    public JButton obtenerBotonSiguiente() {
 
         return botonSiguiente;
-
 
     }
 

@@ -57,56 +57,55 @@ public class FormularioPortada {
         botonSalir.setContentAreaFilled(false);
         botonSalir.setFocusPainted(false);
 
-
     }
 
     /**
+     * Devuelve el panel que contiene los botones.
      * @return el panel que contiene los botones
      */
-    public JPanel getPanelPrincipal() {
+    public JPanel obtenerPanelPrincipal() {
 
         return panelPrincipal;
 
-
     }
 
     /**
+     * Devuelve el botón Nueva partida.
      * @return el botón Nueva partida
      */
-    public JButton getBotonNueva() {
+    public JButton obtenerBotonNueva() {
 
         return botonNueva;
     }
 
     /**
+     * Devuelve el botón Instrucciones.
      * @return el botón Instrucciones
      */
-    public JButton getBotonInstrucciones() {
+    public JButton obtenerBotonInstrucciones() {
 
         return botonInstrucciones;
 
     }
 
     /**
+     * Devuelve el botón Salir.
      * @return el botón Salir
      */
-    public JButton getBotonSalir() {
+    public JButton obtenerBotonSalir() {
 
         return botonSalir;
-
 
     }
 
     /**
+     * Devuelve el botón Clasificación.
      * @return el botón Clasificación
      */
-    public JButton getBotonClasificacion() {
+    public JButton obtenerBotonClasificacion() {
 
         return botonClasificacion;
     }
 
-
 }
-
-
 

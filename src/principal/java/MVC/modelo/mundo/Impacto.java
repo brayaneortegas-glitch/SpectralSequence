@@ -10,7 +10,9 @@ import MVC.modelo.entidades.Proyectil;
  * @author Brayan Estiven Ortega Soto
  */
 public class Impacto {
+    /** Proyectil que interviene en el impacto. */
     private final Proyectil proyectil;
+    /** Personaje alcanzado por el proyectil. */
     private final Personaje objetivo;
 
     /**
@@ -29,7 +31,7 @@ public class Impacto {
      *
      * @return el proyectil asociado al impacto
      */
-    public Proyectil getProyectil() {
+    public Proyectil obtenerProyectil() {
         return proyectil;
     }
 
@@ -38,7 +40,7 @@ public class Impacto {
      *
      * @return el personaje alcanzado
      */
-    public Personaje getObjetivo() {
+    public Personaje obtenerObjetivo() {
         return objetivo;
     }
 }

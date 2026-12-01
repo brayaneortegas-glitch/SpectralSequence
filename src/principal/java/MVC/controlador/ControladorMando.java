@@ -14,19 +14,30 @@ import java.awt.*;
  * @author Brayan Estiven Ortega Soto
  */
 public class ControladorMando {
-    private static final float RANGO_MUERTO = 0.25f;
-    private static final float RANGO_RT = 0.5f;
+    /** Desplazamiento mínimo de la palanca para iniciar movimiento. */
+    private float rangoMuerto = 0.25f;
+    /** Valor mínimo del gatillo derecho que cuenta como disparo. */
+    private float rangoRt = 0.5f;
 
+    /** Coordina las acciones de la partida actual. */
     private final ControladorJuego controladorJuego;
+    /** Combina las órdenes de movimiento del teclado y del mando. */
     private final ControladorEntrada controladorEntrada;
+    /** Componente que debe tener el foco para aceptar las órdenes del mando. */
     private final JComponent componente;
+    /** Temporizador que consulta el estado del mando. */
     private final Timer temporizador;
 
+    /** Conexión con los mandos reconocidos por Jamepad. */
     private ControllerManager mandos;
 
+    /** Estado del botón A en la consulta anterior. */
     private boolean aAnterior;
+    /** Estado del botón superior izquierdo en la consulta anterior. */
     private boolean lbAnterior;
-    private boolean startAnterior;
+    /** Estado del botón de inicio en la consulta anterior. */
+    private boolean inicioAnterior;
+    /** Estado del gatillo derecho en la consulta anterior. */
     private boolean rtAnterior;
 
     /**
@@ -53,7 +64,7 @@ public class ControladorMando {
 
         try {
             ControllerManager gestor = new ControllerManager(
-                    new Configuration(), "/bd_mando/gamecontrollerdb.txt");
+                    new Configuration(), "/mandos/asignaciones.txt");
             gestor.initSDLGamepad();
             mandos = gestor;
             temporizador.start();
@@ -77,7 +88,7 @@ public class ControladorMando {
             return;
         }
 
-        boolean rt = estado.rightTrigger > RANGO_RT;
+        boolean rt = estado.rightTrigger > rangoRt;
 
         if (ventana == null || !ventana.isFocused()) {
             controladorEntrada.actualizarDireccionMando(0);
@@ -86,10 +97,10 @@ public class ControladorMando {
         }
 
         boolean izquierda = estado.dpadLeft
-                || estado.leftStickX < -RANGO_MUERTO;
+                || estado.leftStickX < -rangoMuerto;
 
         boolean derecha = estado.dpadRight
-                || estado.leftStickX > RANGO_MUERTO;
+                || estado.leftStickX > rangoMuerto;
 
         int direccion = (derecha ? 1 : 0) - (izquierda ? 1 : 0);
         controladorEntrada.actualizarDireccionMando(direccion);
@@ -106,7 +117,7 @@ public class ControladorMando {
             controladorJuego.enviarOrden(controladorJuego::activarPoder);
         }
 
-        if (estado.start && !startAnterior) {
+        if (estado.start && !inicioAnterior) {
             controladorJuego.enviarOrden(controladorJuego::alternarPausa);
         }
 
@@ -118,15 +129,15 @@ public class ControladorMando {
      *
      * @param a estado actual del botón de salto
      * @param lb estado actual del botón de poder
-     * @param start estado actual del botón de pausa
+     * @param inicio estado actual del botón de pausa
      * @param rt estado actual del gatillo de disparo
      */
     private void recordarBotones(
-            boolean a, boolean lb, boolean start, boolean rt) {
+            boolean a, boolean lb, boolean inicio, boolean rt) {
 
         aAnterior = a;
         lbAnterior = lb;
-        startAnterior = start;
+        inicioAnterior = inicio;
         rtAnterior = rt;
     }
 

@@ -1,16 +1,13 @@
 package MVC.modelo.mundo;
 
-
 import MVC.modelo.entidades.Enemigo;
 import MVC.modelo.entidades.Jugador;
 import MVC.modelo.entidades.Proyectil;
 import MVC.modelo.objetos.ObjetoRecogible;
 
-
 import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
 import java.util.List;
-
 
 /**
  * Detecta contactos entre los elementos del nivel y ajusta al jugador frente a las plataformas.
@@ -19,19 +16,23 @@ import java.util.List;
  * @author Brayan Estiven Ortega Soto
  */
 public class GestorColisiones {
+    /** Prepara la detección de contactos. */
+    public GestorColisiones() {
+    }
+
     /**
      * Resuelve los solapamientos del jugador con las plataformas mediante ajustes de apoyo o posición horizontal.
      *
      * @param nivel nivel que contiene los elementos del juego
      */
     public void validarMundo(Nivel nivel) {
-        Jugador jugador = nivel.getJugador();
+        Jugador jugador = nivel.obtenerJugador();
         if (jugador == null || jugador.estaMuerto()) {
             return;
         }
         Rectangle2D limitesJugador = jugador.obtenerLimites();
 
-        for (Plataforma plataforma : nivel.getPlataformas()) {
+        for (Plataforma plataforma : nivel.obtenerPlataformas()) {
             Rectangle2D limitesPlat = plataforma.obtenerLimites();
             if (!limitesJugador.intersects(limitesPlat)) {
                 continue;
@@ -49,7 +50,7 @@ public class GestorColisiones {
                 }
             } else {
                 if (solapeIzq <= solapeDer) {
-                    jugador.ajustarHorizontal(limitesPlat.getMinX() - jugador.getAncho());
+                    jugador.ajustarHorizontal(limitesPlat.getMinX() - jugador.obtenerAncho());
                 } else {
                     jugador.ajustarHorizontal(limitesPlat.getMaxX());
                 }
@@ -58,7 +59,6 @@ public class GestorColisiones {
         }
     }
 
-
     /**
      * Comprueba si un jugador vivo toca alguna trampa.
      *
@@ -66,18 +66,17 @@ public class GestorColisiones {
      * @return {@code true} si sus límites intersectan una trampa
      */
     public boolean tocaPinchos(Nivel nivel) {
-        Jugador jugador = nivel.getJugador();
+        Jugador jugador = nivel.obtenerJugador();
         if (jugador == null || jugador.estaMuerto()) {
             return false;
         }
-        for (Trampa trampa : nivel.getTrampas()) {
+        for (Trampa trampa : nivel.obtenerTrampas()) {
             if (jugador.obtenerLimites().intersects(trampa.obtenerLimites())) {
                 return true;
             }
         }
         return false;
     }
-
 
     /**
      * Detecta los objetivos alcanzados por los proyectiles activos sin aplicarles daño.
@@ -88,28 +87,26 @@ public class GestorColisiones {
      */
     public List<Impacto> detectarImpactos(Nivel nivel) {
         List<Impacto> impactos = new ArrayList<>();
-        for (Proyectil proyectil : nivel.getProyectiles()) {
+        for (Proyectil proyectil : nivel.obtenerProyectiles()) {
             if (!proyectil.estaActivo()) {
                 continue;
             }
-
 
             if (!proyectil.atraviesaPlataformas() && tocaPlataforma(proyectil, nivel)) {
                 proyectil.destruir();
                 continue;
             }
 
-
             Rectangle2D limites = proyectil.obtenerLimites();
-            if (proyectil.getOrigen() == Proyectil.Origen.JUGADOR) {
-                for (Enemigo enemigo : nivel.getEnemigos()) {
+            if (proyectil.obtenerOrigen() == Proyectil.Origen.JUGADOR) {
+                for (Enemigo enemigo : nivel.obtenerEnemigos()) {
                     if (enemigo.estaVivo() && limites.intersects(enemigo.obtenerLimitesImpacto())) {
                         impactos.add(new Impacto(proyectil, enemigo));
                         break;
                     }
                 }
             } else {
-                Jugador jugador = nivel.getJugador();
+                Jugador jugador = nivel.obtenerJugador();
                 if (jugador != null && jugador.estaVivo()
                         && limites.intersects(jugador.obtenerLimitesImpacto())) {
                     impactos.add(new Impacto(proyectil, jugador));
@@ -119,7 +116,6 @@ public class GestorColisiones {
         return impactos;
     }
 
-
     /**
      * Comprueba el contacto de un proyectil con las plataformas.
      *
@@ -128,14 +124,13 @@ public class GestorColisiones {
      * @return {@code true} si intersecta alguna plataforma
      */
     private boolean tocaPlataforma(Proyectil proyectil, Nivel nivel) {
-        for (Plataforma plataforma : nivel.getPlataformas()) {
+        for (Plataforma plataforma : nivel.obtenerPlataformas()) {
             if (proyectil.obtenerLimites().intersects(plataforma.obtenerLimites())) {
                 return true;
             }
         }
         return false;
     }
-
 
     /**
      * Busca el punto de control de mayor número que toca el jugador vivo.
@@ -144,20 +139,19 @@ public class GestorColisiones {
      * @return el número detectado, o -1 si no hay contacto
      */
     public int detectarPuntoControl(Nivel nivel) {
-        Jugador jugador = nivel.getJugador();
+        Jugador jugador = nivel.obtenerJugador();
         if (jugador == null || jugador.estaMuerto()) {
             return -1;
         }
         int numeroDetectado = -1;
-        for (PuntoControl puntoControl : nivel.getPuntosControl()) {
+        for (PuntoControl puntoControl : nivel.obtenerPuntosControl()) {
             if (jugador.obtenerLimites().intersects(puntoControl.obtenerLimites())
-                    && puntoControl.getNumero() > numeroDetectado) {
-                numeroDetectado = puntoControl.getNumero();
+                    && puntoControl.obtenerNumero() > numeroDetectado) {
+                numeroDetectado = puntoControl.obtenerNumero();
             }
         }
         return numeroDetectado;
     }
-
 
     /**
      * Busca los objetos disponibles que toca un jugador vivo, sin recogerlos.
@@ -167,11 +161,11 @@ public class GestorColisiones {
      */
     public List<ObjetoRecogible> detectarObjetos(Nivel nivel) {
         List<ObjetoRecogible> encontrados = new ArrayList<>();
-        Jugador jugador = nivel.getJugador();
+        Jugador jugador = nivel.obtenerJugador();
         if (jugador == null || jugador.estaMuerto()) {
             return encontrados;
         }
-        for (ObjetoRecogible objeto : nivel.getObjetoRecogibles()) {
+        for (ObjetoRecogible objeto : nivel.obtenerObjetosRecogibles()) {
             if (objeto.estaDisponible()
                     && jugador.obtenerLimites().intersects(objeto.obtenerLimites())) {
                 encontrados.add(objeto);

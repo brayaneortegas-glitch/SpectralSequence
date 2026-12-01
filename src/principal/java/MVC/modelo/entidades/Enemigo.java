@@ -9,9 +9,13 @@ import MVC.modelo.mundo.Nivel;
  * @author Brayan Estiven Ortega Soto
  */
 public abstract class Enemigo extends Personaje {
+    /** Identificador de la entidad dentro del nivel. */
     private int id;
+    /** Puntos de daño que causa un impacto. */
     private int danio;
+    /** Espera ataque, en segundos. */
     private double esperaAtaque;
+    /** Tiempo ataque restante, en segundos. */
     private double tiempoAtaqueRestante;
 
     /**
@@ -41,7 +45,7 @@ public abstract class Enemigo extends Personaje {
      *
      * @return el identificador del enemigo
      */
-    public int getId() {
+    public int obtenerIdentificador() {
         return id;
     }
 
@@ -50,7 +54,7 @@ public abstract class Enemigo extends Personaje {
      *
      * @return el daño de cada ataque
      */
-    public int getDanio() {
+    public int obtenerDanio() {
         return danio;
     }
 
@@ -59,7 +63,7 @@ public abstract class Enemigo extends Personaje {
      *
      * @return el intervalo entre ataques en segundos
      */
-    public double getCooldownAtaque() {
+    public double obtenerEsperaAtaque() {
         return esperaAtaque;
     }
 
@@ -75,18 +79,18 @@ public abstract class Enemigo extends Personaje {
     /**
      * Restablece la espera completa antes del siguiente ataque.
      */
-    protected void reiniciarCooldown() {
+    protected void reiniciarEspera() {
         this.tiempoAtaqueRestante = esperaAtaque;
     }
 
     /**
      * Descuenta el tiempo transcurrido de la espera del ataque.
      *
-     * @param dt tiempo transcurrido en segundos
+     * @param segundosTranscurridos tiempo transcurrido en segundos
      */
-    public void actualizarCooldown(double dt) {
+    public void actualizarEspera(double segundosTranscurridos) {
         if (tiempoAtaqueRestante > 0.0) {
-            tiempoAtaqueRestante -= dt;
+            tiempoAtaqueRestante -= segundosTranscurridos;
         }
     }
 
@@ -101,10 +105,10 @@ public abstract class Enemigo extends Personaje {
     /**
      * Define la actualización del enemigo dentro del nivel.
      *
-     * @param dt tiempo transcurrido en segundos
+     * @param segundosTranscurridos tiempo transcurrido en segundos
      * @param jugador jugador con el que interactúa el enemigo o el escenario
      * @param nivel nivel que contiene los elementos del juego
      */
-    public abstract void actualizar(double dt, Jugador jugador, Nivel nivel);
+    public abstract void actualizar(double segundosTranscurridos, Jugador jugador, Nivel nivel);
 
 }

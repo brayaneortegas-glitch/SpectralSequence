@@ -28,7 +28,6 @@ public class PanelInstrucciones extends JPanel {
      */
     private int pagina = 0;
 
-
     /**
      * Carga las dos imágenes, fija el tamaño 800x600, coloca el menú en (80, 524) con tamaño 640x40
      * y asigna a cada botón lo que debe hacer (cambiar de página o volver a la portada).
@@ -44,30 +43,29 @@ public class PanelInstrucciones extends JPanel {
         setLayout(null);
 
         FormularioInstrucciones formulario = new FormularioInstrucciones();
-        JPanel panelFormulario = formulario.getPanelPrincipal();
+        JPanel panelFormulario = formulario.obtenerPanelPrincipal();
         panelFormulario.setBounds(80, 524, 640, 40);
         add(panelFormulario);
 
-        formulario.getBotonAnterior().setVisible(false);
+        formulario.obtenerBotonAnterior().setVisible(false);
 
-        formulario.getBotonVolver().addActionListener(e -> ventana.mostrar(new PanelPortada(ventana)));
+        formulario.obtenerBotonVolver().addActionListener(e -> ventana.mostrar(new PanelPortada(ventana)));
 
-        formulario.getBotonSiguiente().addActionListener(e -> {
+        formulario.obtenerBotonSiguiente().addActionListener(e -> {
 
             pagina = 1;
-            formulario.getBotonSiguiente().setVisible(false);
-            formulario.getBotonAnterior().setVisible(true);
+            formulario.obtenerBotonSiguiente().setVisible(false);
+            formulario.obtenerBotonAnterior().setVisible(true);
             repaint();
         });
 
-        formulario.getBotonAnterior().addActionListener(e -> {
+        formulario.obtenerBotonAnterior().addActionListener(e -> {
 
             pagina = 0;
-            formulario.getBotonSiguiente().setVisible(true);
-            formulario.getBotonAnterior().setVisible(false);
+            formulario.obtenerBotonSiguiente().setVisible(true);
+            formulario.obtenerBotonAnterior().setVisible(false);
             repaint();
         });
-
 
     }
 
@@ -81,6 +79,5 @@ public class PanelInstrucciones extends JPanel {
         super.paintComponent(g);
         g.drawImage(fondos[pagina], 0, 0, this);
     }
-
 
 }

@@ -8,7 +8,7 @@
 
 ## Introducción
 
-SpectralSequence es un juego de plataformas y acción en 2D, desarrollado en Java. El jugador controla a Ian Cherki, un sobreviviente de la guerra contra la raza de los nekrix, que recorrerá un mundo lleno de obstáculos y luchará contra los enemigos Spectrum hasta enfrentarse a Arghon, el emperador.
+SpectralSequence es un juego de plataformas y acción en 2D, desarrollado en Java. El jugador controla a Ian Cherki, un sobreviviente de la guerra contra la raza de los nekrix, que recorrerá un mundo lleno de obstáculos y luchará contra los enemigos Espectro hasta enfrentarse a Arghon, el emperador.
 
 Su misión es devolver la luz y la esperanza al mundo. Para lograrlo, deberá vencer a Arghon y recoger el Éxodo que el emperador dejará tras su derrota.
 
@@ -16,7 +16,7 @@ Su misión es devolver la luz y la esperanza al mundo. Para lograrlo, deberá ve
 
 - La partida comienza con tres vidas. Los puntos de control permiten reaparecer durante el recorrido; al quedarse sin vidas, la partida termina en derrota.
 - Ian puede moverse, saltar y disparar. Al acumular siete impactos válidos puede activar un poder que duplica el daño de sus disparos durante cinco segundos.
-- Los Spectrum detectan al jugador por proximidad, lo persiguen y atacan cuando está cerca. Tras su primera muerte esperan al menos cinco segundos y buscan una posición disponible para renacer con un 40 % más de velocidad. La segunda muerte los elimina definitivamente. Esta lógica está implementada en [Spectrum.java](src/principal/java/MVC/modelo/entidades/Spectrum.java).
+- Los Espectro detectan al jugador por proximidad, lo persiguen y atacan cuando está cerca. Tras su primera muerte esperan al menos cinco segundos y buscan una posición disponible para renacer con un 40 % más de velocidad. La segunda muerte los elimina definitivamente. Esta lógica está implementada en [Espectro.java](src/principal/java/MVC/modelo/entidades/Espectro.java).
 - El juego incluye pausa, música, efectos de sonido, historial y una clasificación con las tres mejores victorias, ordenadas por puntaje y, en caso de empate, por menor tiempo.
 - Los resultados se guardan en `historial.csv`, en el directorio desde el que se ejecuta la aplicación.
 
@@ -57,3 +57,17 @@ Los formularios dependen del procesamiento de los archivos `.form`; el `pom.xml`
 | Disparar | `J` |
 | Activar el poder cargado | `K` |
 | Pausar o continuar | `Esc` |
+
+## Documentación del código
+
+Para generar la referencia de las clases del juego y sus pruebas, ejecuta estos comandos desde la raíz del proyecto con Java 21 y Maven.
+
+```sh
+mvn test-compile dependency:build-classpath -Dmdep.outputFile=target/dependencias.txt
+find src -name '*.java' > target/fuentes-javadoc.txt
+javadoc -quiet -private -Werror -encoding UTF-8 \
+  -classpath "target/classes:$(cat target/dependencias.txt)" \
+  -d target/javadoc @target/fuentes-javadoc.txt
+```
+
+Abre `target/javadoc/index.html` en el navegador. Busca una clase por nombre o entra a su paquete para consultar sus atributos, métodos y parámetros.

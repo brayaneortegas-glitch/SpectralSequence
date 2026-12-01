@@ -22,6 +22,16 @@ import java.io.InputStream;
  * <p><b>Capa MVC:</b> Vista.
  */
 public abstract class PanelResultado extends JPanel {
+    /** Prepara el panel común de resultados. */
+    protected PanelResultado() {
+    }
+
+    /**
+     * Aplica al botón de historial la textura del botón de regreso.
+     *
+     * @param historial botón que abre los registros
+     * @param volver botón cuya textura se toma como referencia
+     */
     protected void darEstiloHistorial(JButton historial, JButton volver) {
         // Conserva las esquinas del botón original y repite su textura sin las letras.
         Image original = ((ImageIcon) volver.getIcon()).getImage();
@@ -60,7 +70,7 @@ public abstract class PanelResultado extends JPanel {
      */
     public abstract void mostrarResultado(String nombre, int puntaje, int segundos);
     /**
-     * Escribe una fila de la tabla de clasificación (ranking) en la pantalla.
+     * Escribe una fila de la tabla de clasificación (clasificación) en la pantalla.
      *
      * @param fila     número de la fila que se va a llenar (posición en el ranking)
      * @param nombre   nombre del jugador de esa fila

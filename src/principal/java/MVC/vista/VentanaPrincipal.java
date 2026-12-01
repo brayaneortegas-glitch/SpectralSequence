@@ -2,7 +2,7 @@ package MVC.vista;
 
 import MVC.controlador.ControladorJuego;
 import MVC.controlador.GestorAudio;
-import MVC.modelo.partida.GestorPartidas;
+import MVC.controlador.ControladorResultados;
 import MVC.modelo.partida.RegistroPartida;
 
 import javax.swing.*;
@@ -27,9 +27,12 @@ import java.util.List;
  * </ul>
  *
  * <p><b>Capa MVC:</b> Vista. Se comunica con el controlador ({@link ControladorJuego},
- * {@link GestorAudio}) y con el modelo ({@link GestorPartidas}, {@link RegistroPartida}).
+ * {@link GestorAudio}) y con el modelo ({@link ControladorResultados}, {@link RegistroPartida}).
  */
 public class VentanaPrincipal extends JFrame {
+    /** Consulta los datos que se muestran al abrir el historial o la clasificación. */
+    private final ControladorResultados resultados = new ControladorResultados();
+
     /**
      * Gestor de música y efectos de sonido. Es {@code final}: se crea una sola vez y no se reemplaza.
      */
@@ -40,10 +43,9 @@ public class VentanaPrincipal extends JFrame {
      *
      * @return el gestor de audio de la ventana
      */
-    public GestorAudio getAudio() {
+    public GestorAudio obtenerAudio() {
         return audio;
     }
-
 
     /**
      * Construye la ventana: pone el título, hace que al cerrar se termine el programa
@@ -95,11 +97,10 @@ public class VentanaPrincipal extends JFrame {
     public void mostrarClasificacion() {
 
         PanelClasificacion panel = new PanelClasificacion(this);
-        GestorPartidas gestor = new GestorPartidas();
+
 
         try {
-            gestor.cargar();
-            List<RegistroPartida> mejores = gestor.obtenerTresMejores();
+            List<RegistroPartida> mejores = resultados.cargarClasificacion();
             for (int fila = 1; fila <= 3; fila++) {
 
                 if (fila <= mejores.size()) {
@@ -107,13 +108,11 @@ public class VentanaPrincipal extends JFrame {
                     RegistroPartida registro = mejores.get(fila - 1);
                     panel.mostrarFilaClasificacion(fila, registro.nombre(), registro.puntaje(), registro.segundos());
 
-
                 } else {
 
                     panel.limpiarFilaClasificacion(fila);
 
                 }
-
 
             }
         } catch (IOException error) {
@@ -126,7 +125,6 @@ public class VentanaPrincipal extends JFrame {
         }
         mostrar(panel);
 
-
     }
 
     /**
@@ -135,22 +133,14 @@ public class VentanaPrincipal extends JFrame {
      */
     public void mostrarHistorial(){
 
-
-        GestorPartidas gestor = new GestorPartidas();
-
+        List<RegistroPartida> registros;
         try {
-            gestor.cargar();
-        }catch (IOException error){
-
+            registros = resultados.cargarHistorial();
+        } catch (IOException error) {
             System.out.println("No se pudo cargar el historial");
-
-
+            registros = List.of();
         }
-
-        mostrar(new PanelHistorial(this, gestor.getHistorial()));
-
-
-
+        mostrar(new PanelHistorial(this, registros));
     }
 
     /**

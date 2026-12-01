@@ -34,7 +34,7 @@ public class PanelPortada extends JPanel {
     /**
      * Temporizador de Swing ({@code javax.swing.Timer}) que cambia el cuadro cada 160 ms.
      */
-    private Timer timer;
+    private Timer temporizador;
     /**
      * Logo de la universidad ({@code Logo_UAM.png}), dibujado en la esquina superior izquierda.
      */
@@ -52,7 +52,7 @@ public class PanelPortada extends JPanel {
             fondos[i] = new ImageIcon(getClass().getResource("/imagenes/menu/PORTADA/Portada_Oscura_fondo_" + (i + 1) + ".png")).getImage();
         }
 
-        timer = new Timer(160, e -> {
+        temporizador = new Timer(160, e -> {
 
             indice = (indice + 1) % fondos.length;
 
@@ -60,20 +60,18 @@ public class PanelPortada extends JPanel {
 
         });
 
-
         setPreferredSize(new Dimension(800, 600));
         setLayout(null);
 
         FormularioPortada formulario = new FormularioPortada();
-        JPanel panelFormulario = formulario.getPanelPrincipal();
+        JPanel panelFormulario = formulario.obtenerPanelPrincipal();
         panelFormulario.setBounds(32, 364, 736, 96);
         add(panelFormulario);
 
-        formulario.getBotonNueva().addActionListener(e -> ventana.mostrar(new PanelNombre(ventana)));
-        formulario.getBotonInstrucciones().addActionListener(e -> ventana.mostrar(new PanelInstrucciones(ventana)));
-        formulario.getBotonSalir().addActionListener(e -> System.exit(0));
-        formulario.getBotonClasificacion().addActionListener(e -> ventana.mostrarClasificacion());
-
+        formulario.obtenerBotonNueva().addActionListener(e -> ventana.mostrar(new PanelNombre(ventana)));
+        formulario.obtenerBotonInstrucciones().addActionListener(e -> ventana.mostrar(new PanelInstrucciones(ventana)));
+        formulario.obtenerBotonSalir().addActionListener(e -> System.exit(0));
+        formulario.obtenerBotonClasificacion().addActionListener(e -> ventana.mostrarClasificacion());
 
     }
 
@@ -83,7 +81,7 @@ public class PanelPortada extends JPanel {
     @Override
     public void addNotify() {
         super.addNotify();
-        timer.start();
+        temporizador.start();
     }
 
     /**
@@ -92,7 +90,7 @@ public class PanelPortada extends JPanel {
      */
     @Override
     public void removeNotify() {
-        timer.stop();
+        temporizador.stop();
         super.removeNotify();
     }
 
@@ -112,8 +110,6 @@ public class PanelPortada extends JPanel {
         g.fillRect(14, 14, 90, 94);
         g.drawImage(logo, 21, 20, 77, 80, this);
 
-
     }
-
 
 }

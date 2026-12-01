@@ -15,17 +15,26 @@ public class Proyectil extends Entidad {
         ENEMIGO
     }
 
+    /** Ancho jugador en el escenario, en píxeles. */
     private static final int ANCHO_JUGADOR = 8;
+    /** Alto jugador en el escenario, en píxeles. */
     private static final int ALTO_JUGADOR = 3;
+    /** Tamanio enemigo en el escenario, en píxeles. */
     private static final int TAMANIO_ENEMIGO = 8;
+    /** Puntos de daño que causa un impacto. */
     private final int danio;
+    /** Velocidad, en píxeles por segundo. */
     private final double velocidad;
+    /** Identifica quién disparó el proyectil. */
     private final Origen origen;
+    /** Permite atravesar el suelo y las plataformas durante el vuelo. */
     private final boolean atraviesaPlataformas;
+    /** Direccion x. */
     private final double direccionX;
+    /** Direccion y. */
     private final double direccionY;
+    /** Indica si el proyectil sigue en el nivel. */
     private boolean activo;
-
 
     /**
      * Crea un proyectil activo y normaliza su dirección.
@@ -74,7 +83,7 @@ public class Proyectil extends Entidad {
      *
      * @return la componente horizontal normalizada de la dirección
      */
-    public double getDireccionX() {
+    public double obtenerDireccionX() {
         return direccionX;
     }
 
@@ -109,14 +118,14 @@ public class Proyectil extends Entidad {
     /**
      * Desplaza el proyectil según su dirección y velocidad si sigue activo.
      *
-     * @param dt tiempo transcurrido en segundos
+     * @param segundosTranscurridos tiempo transcurrido en segundos
      */
-    public void actualizar(double dt) {
+    public void actualizar(double segundosTranscurridos) {
         if (!activo) {
             return;
         }
-        double nuevaX = getX() + direccionX * velocidad * dt;
-        double nuevaY = getY() + direccionY * velocidad * dt;
+        double nuevaX = obtenerX() + direccionX * velocidad * segundosTranscurridos;
+        double nuevaY = obtenerY() + direccionY * velocidad * segundosTranscurridos;
         establecerPosicion(nuevaX, nuevaY);
 
     }
@@ -155,7 +164,7 @@ public class Proyectil extends Entidad {
      *
      * @return el bando que emitió el disparo
      */
-    public Origen getOrigen() {
+    public Origen obtenerOrigen() {
         return origen;
     }
 

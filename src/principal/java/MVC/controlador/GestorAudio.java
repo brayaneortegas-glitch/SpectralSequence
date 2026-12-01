@@ -26,15 +26,24 @@ import java.util.concurrent.Executors;
  * @author Brayan Estiven Ortega Soto
  */
 public class GestorAudio implements AutoCloseable {
+    /** Prepara la cola de reproducción de la sesión. */
+    public GestorAudio() {
+    }
+
     
+    /** Hilo auxiliar que reproduce los sonidos en el orden solicitado. */
     private final ExecutorService tareas = Executors.newSingleThreadExecutor(tarea -> {
         Thread hilo = new Thread(tarea, "audio");
         hilo.setDaemon(true);
         return hilo;
     });
+    /** Sonidos decodificados que pueden volver a reproducirse. */
     private final Map<String, Clip> clips = new HashMap<>();
+    /** Nombres de sonidos cuya carga falló durante la sesión. */
     private final Set<String> fallidos = new HashSet<>();
+    /** Nombre de la pista elegida para la pantalla actual. */
     private String musicaActual;
+    /** Indica si la actualización o reproducción está en pausa. */
     private boolean pausada;
 
     /**

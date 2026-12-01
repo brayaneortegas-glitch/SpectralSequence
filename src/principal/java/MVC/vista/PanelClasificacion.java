@@ -4,7 +4,7 @@ import javax.swing.*;
 import java.awt.*;
 
 /**
- * Pantalla de la <b>tabla de clasificación</b> (ranking) que se abre desde la portada.
+ * Pantalla de la <b>tabla de clasificación</b> (clasificación) que se abre desde la portada.
  *
  * <p>Dibuja un fondo animado de 4 cuadros ({@code Clasificacion_fondo_1..4.png}) con un {@link Timer} de
  * 160 ms, y encima el menú de {@link FormularioClasificacion}, que tiene 3 filas (nombre, puntos y tiempo)
@@ -12,7 +12,7 @@ import java.awt.*;
  *
  * <p><b>Detalle importante:</b> aunque tiene los mismos métodos que {@link PanelResultado}, esta clase
  * extiende directamente de {@link JPanel}. Además, a diferencia de {@link PanelPortada}, su temporizador
- * se inicia en el constructor ({@code timer.start()}) y se detiene al pulsar <i>Volver</i>, no con
+ * se inicia en el constructor ({@code temporizador.start()}) y se detiene al pulsar <i>Volver</i>, no con
  * {@code addNotify}/{@code removeNotify}.
  *
  * <p><b>Capa MVC:</b> Vista. Los datos del ranking los pide {@link VentanaPrincipal#mostrarClasificacion()}.
@@ -30,12 +30,11 @@ public class PanelClasificacion extends JPanel {
     /**
      * Temporizador que cambia el cuadro del fondo cada 160 ms.
      */
-    private Timer timer;
+    private Timer temporizador;
     /**
      * Formulario con las 3 filas de la tabla y el botón Volver.
      */
     private FormularioClasificacion formulario;
-
 
     /**
      * Carga los 4 fondos, crea e inicia el temporizador, coloca el formulario en (206, 256) con tamaño
@@ -51,7 +50,7 @@ public class PanelClasificacion extends JPanel {
 
         }
 
-        timer = new Timer(160, e -> {
+        temporizador = new Timer(160, e -> {
 
             indice = (indice + 1) % fondos.length;
 
@@ -59,26 +58,22 @@ public class PanelClasificacion extends JPanel {
 
         });
 
-        timer.start();
-
-
+        temporizador.start();
 
         setPreferredSize(new Dimension(800, 600));
         setLayout(null);
 
         formulario = new FormularioClasificacion();
-        JPanel panelFormulario = formulario.getPanelPrincipal();
+        JPanel panelFormulario = formulario.obtenerPanelPrincipal();
         panelFormulario.setBounds(206, 256, 388, 265);
         add(panelFormulario);
 
-        formulario.getBotonVolver().addActionListener(e -> {
+        formulario.obtenerBotonVolver().addActionListener(e -> {
 
-            timer.stop();
+            temporizador.stop();
             ventana.mostrar(new PanelPortada(ventana));
 
-
         });
-
 
     }
 
@@ -111,17 +106,7 @@ public class PanelClasificacion extends JPanel {
 
         formulario.ponerFilaClasificacion(fila, "", "","");
 
-
     }
-
-
-
-
-
-
-
-
-
 
     /**
      * Dibuja el cuadro actual del fondo desde la esquina (0, 0).
@@ -135,6 +120,5 @@ public class PanelClasificacion extends JPanel {
         g.drawImage(fondos[indice], 0, 0, this);
 
     }
-
 
 }

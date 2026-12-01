@@ -4,7 +4,7 @@ import MVC.modelo.entidades.Arghon;
 import MVC.modelo.entidades.Enemigo;
 import MVC.modelo.entidades.Jugador;
 import MVC.modelo.entidades.Proyectil;
-import MVC.modelo.entidades.Spectrum;
+import MVC.modelo.entidades.Espectro;
 import MVC.modelo.objetos.ObjetoRecogible;
 
 import java.awt.geom.Point2D;
@@ -19,26 +19,48 @@ import java.util.List;
  * @author Brayan Estiven Ortega Soto
  */
 public class Nivel {
-    private static final int ANCHO_SPECTRUM = 70;
-    private static final int ALTO_SPECTRUM = 100;
-    private static final int ANCHO_ARGHON = 160;
-    private static final int ALTO_ARGHON = 200;
-    private static final int ANCHO_IAN = 32;
-    private static final int ALTO_IAN = 50;
-    private static final int INICIO_ARENA_ARGHON = 3232;
-    private static final int FIN_ARENA_ARGHON = 3968;
-    private static final int SUELO_ARENA_ARGHON = 536;
-    private Jugador jugador;
-    private final List<Enemigo> enemigos = new ArrayList<>();
-    private final List<Proyectil> proyectiles = new ArrayList<>();
-    private final List<Plataforma> plataformas = new ArrayList<>();
-    private final List<Trampa> trampas = new ArrayList<>();
-    private final List<PuntoControl> puntosControl = new ArrayList<>();
-    private final List<ObjetoRecogible> objetos = new ArrayList<>();
-    private final int ancho = 4000;
-    private final int alto = 600;
-    private boolean exodoCreado;
+    /** Prepara el escenario antes de cargar sus entidades. */
+    public Nivel() {
+    }
 
+    /** Ancho espectro en el escenario, en píxeles. */
+    private int anchoEspectro = 70;
+    /** Alto espectro en el escenario, en píxeles. */
+    private int altoEspectro = 100;
+    /** Ancho arghon en el escenario, en píxeles. */
+    private int anchoArghon = 160;
+    /** Alto arghon en el escenario, en píxeles. */
+    private int altoArghon = 200;
+    /** Ancho ian en el escenario, en píxeles. */
+    private int anchoIan = 32;
+    /** Alto ian en el escenario, en píxeles. */
+    private int altoIan = 50;
+    /** Límite horizontal de la arena del jefe, en píxeles. */
+    private int inicioArenaArghon = 3232;
+    /** Límite horizontal de la arena del jefe, en píxeles. */
+    private int finArenaArghon = 3968;
+    /** Altura del suelo de la arena, en píxeles. */
+    private int sueloArenaArghon = 536;
+    /** Personaje controlado durante el recorrido. */
+    private Jugador jugador;
+    /** Enemigos presentes en el nivel. */
+    private final List<Enemigo> enemigos = new ArrayList<>();
+    /** Disparos que el nivel debe actualizar. */
+    private final List<Proyectil> proyectiles = new ArrayList<>();
+    /** Superficies sobre las que pueden apoyarse los personajes. */
+    private final List<Plataforma> plataformas = new ArrayList<>();
+    /** Obstáculos que pueden causar la muerte del jugador. */
+    private final List<Trampa> trampas = new ArrayList<>();
+    /** Lugares del nivel en los que se puede reaparecer. */
+    private final List<PuntoControl> puntosControl = new ArrayList<>();
+    /** Recompensas que se pueden recoger en el escenario. */
+    private final List<ObjetoRecogible> objetos = new ArrayList<>();
+    /** Ancho en el escenario, en píxeles. */
+    private final int ancho = 4000;
+    /** Alto en el escenario, en píxeles. */
+    private final int alto = 600;
+    /** Evita crear más de un Éxodo al derrotar al jefe. */
+    private boolean exodoCreado;
 
     /**
      * Reconstruye el escenario y crea al jugador, los enemigos, las plataformas, las trampas y los objetos iniciales.
@@ -62,7 +84,6 @@ public class Nivel {
         trampas.add(new Trampa(737, 590, 96, 5));
         trampas.add(new Trampa(1312, 590, 704, 5));
         trampas.add(new Trampa(2880, 590, 64, 5));
-
 
         // Plataformas elevadas
         plataformas.add(new Plataforma(160, 440, 192, 16));
@@ -91,27 +112,25 @@ public class Nivel {
         plataformas.add(new Plataforma(3200, 0, 32, 440));
         plataformas.add(new Plataforma(3968, 0, 32, 536));
 
+        puntosControl.add(new PuntoControl(64, 472, 32, 64, 0, 64, 536 - altoIan));
+        puntosControl.add(new PuntoControl(3100, 472, 32, 64, 1, 3100, 472 - altoIan));
 
-        puntosControl.add(new PuntoControl(64, 472, 32, 64, 0, 64, 536 - ALTO_IAN));
-        puntosControl.add(new PuntoControl(3100, 472, 32, 64, 1, 3100, 472 - ALTO_IAN));
+        Point2D.Double inicio = obtenerPosicionPuntosControl(0);
+        jugador = new Jugador(inicio.x, inicio.y, anchoIan, altoIan);
 
-        Point2D.Double inicio = getPosicionPuntosControl(0);
-        jugador = new Jugador(inicio.x, inicio.y, ANCHO_IAN, ALTO_IAN);
-
-        enemigos.add(new Spectrum(1, 1, 1.2, 576, 536 - ALTO_SPECTRUM, ANCHO_SPECTRUM, ALTO_SPECTRUM, 100.0, 300.0, 15.0));
-        enemigos.add(new Spectrum(2, 1, 1.2, 960, 536 - ALTO_SPECTRUM, ANCHO_SPECTRUM, ALTO_SPECTRUM, 100.0, 300.0, 15.0));
-        enemigos.add(new Spectrum(3, 1, 1.2, 2240, 440 - ALTO_SPECTRUM, ANCHO_SPECTRUM, ALTO_SPECTRUM, 100.0, 300.0, 15.0));
-        enemigos.add(new Spectrum(4, 1, 1.2, 2496, 344 - ALTO_SPECTRUM, ANCHO_SPECTRUM, ALTO_SPECTRUM, 100.0, 300.0, 15.0));
+        enemigos.add(new Espectro(1, 1, 1.2, 576, 536 - altoEspectro, anchoEspectro, altoEspectro, 100.0, 300.0, 15.0));
+        enemigos.add(new Espectro(2, 1, 1.2, 960, 536 - altoEspectro, anchoEspectro, altoEspectro, 100.0, 300.0, 15.0));
+        enemigos.add(new Espectro(3, 1, 1.2, 2240, 440 - altoEspectro, anchoEspectro, altoEspectro, 100.0, 300.0, 15.0));
+        enemigos.add(new Espectro(4, 1, 1.2, 2496, 344 - altoEspectro, anchoEspectro, altoEspectro, 100.0, 300.0, 15.0));
 
         List<Point2D.Double> destinos = new ArrayList<>();
-        double piesArghon = ALTO_ARGHON * 116.0 / 128.0;
-        double yArghon = SUELO_ARENA_ARGHON - piesArghon;
-        destinos.add(new Point2D.Double(izquierda.getX() + (izquierda.getAncho() - ANCHO_ARGHON) / 2.0, izquierda.getY() - piesArghon));
-        destinos.add(new Point2D.Double(derecha.getX() + (derecha.getAncho() - ANCHO_ARGHON) / 2.0, derecha.getY() - piesArghon));
-        destinos.add(new Point2D.Double(centro.getX() + (centro.getAncho() - ANCHO_ARGHON) / 2.0, centro.getY() - piesArghon));
+        double piesArghon = altoArghon * 116.0 / 128.0;
+        double yArghon = sueloArenaArghon - piesArghon;
+        destinos.add(new Point2D.Double(izquierda.obtenerX() + (izquierda.obtenerAncho() - anchoArghon) / 2.0, izquierda.obtenerY() - piesArghon));
+        destinos.add(new Point2D.Double(derecha.obtenerX() + (derecha.obtenerAncho() - anchoArghon) / 2.0, derecha.obtenerY() - piesArghon));
+        destinos.add(new Point2D.Double(centro.obtenerX() + (centro.obtenerAncho() - anchoArghon) / 2.0, centro.obtenerY() - piesArghon));
 
-        enemigos.add(new Arghon(5, 1, 2.0, 3560, yArghon, ANCHO_ARGHON, ALTO_ARGHON, destinos));
-
+        enemigos.add(new Arghon(5, 1, 2.0, 3560, yArghon, anchoArghon, altoArghon, destinos));
 
         //objetos.add(new ObjetoRecogible(576, 500, 32, 32, 1, ObjetoRecogible.Tipo.VIDA));
         objetos.add(new ObjetoRecogible(3100, 500, 32, 32, 2, ObjetoRecogible.Tipo.VIDA));
@@ -121,27 +140,27 @@ public class Nivel {
      * Actualiza los personajes y proyectiles, desactiva los disparos fuera del mapa y crea Éxodo al derrotar a Arghon.
      * Requiere haber cargado el nivel.
      *
-     * @param dt tiempo transcurrido en segundos
+     * @param segundosTranscurridos tiempo transcurrido en segundos
      */
-    public void actualizar(double dt) {
-        jugador.actualizar(dt);
+    public void actualizar(double segundosTranscurridos) {
+        jugador.actualizar(segundosTranscurridos);
         for (Enemigo enemigo : enemigos) {
-            enemigo.actualizar(dt, jugador, this);
+            enemigo.actualizar(segundosTranscurridos, jugador, this);
         }
         for (Proyectil proyectil : proyectiles) {
-            proyectil.actualizar(dt);
-            if (proyectil.getX() + proyectil.getAncho() <= 0 ||
-                    proyectil.getX() >= ancho ||
-                    proyectil.getY() + proyectil.getAlto() <= 0 ||
-                    proyectil.getY() >= alto) {
+            proyectil.actualizar(segundosTranscurridos);
+            if (proyectil.obtenerX() + proyectil.obtenerAncho() <= 0 ||
+                    proyectil.obtenerX() >= ancho ||
+                    proyectil.obtenerY() + proyectil.obtenerAlto() <= 0 ||
+                    proyectil.obtenerY() >= alto) {
                 proyectil.destruir();
             }
         }
 
-        Arghon arghon = getArghon();
+        Arghon arghon = obtenerArghon();
         if (!exodoCreado && arghon != null && arghon.estaDerrotado()) {
-            double x = arghon.getX() + arghon.getAncho() / 2.0 - 16;
-            double y = plataformas.get(0).getY() - 32;
+            double x = arghon.obtenerX() + arghon.obtenerAncho() / 2.0 - 16;
+            double y = plataformas.get(0).obtenerY() - 32;
             objetos.add(new ObjetoRecogible(x, y, 32, 32, 3, ObjetoRecogible.Tipo.EXODO));
             exodoCreado = true;
         }
@@ -155,13 +174,13 @@ public class Nivel {
      * @return {@code true} si el objeto pertenece al nivel, está disponible y toca al jugador
      */
     public boolean recogerExodo(ObjetoRecogible objeto) {
-        if (objeto.getTipo() != ObjetoRecogible.Tipo.EXODO) {
+        if (objeto.obtenerTipo() != ObjetoRecogible.Tipo.EXODO) {
             return false;
         }
         if (!objetos.contains(objeto) || !objeto.estaDisponible()) {
             return false;
         }
-        Arghon arghon = getArghon();
+        Arghon arghon = obtenerArghon();
         if (arghon == null || !arghon.estaDerrotado() || jugador.estaMuerto()) {
             return false;
         }
@@ -190,13 +209,13 @@ public class Nivel {
 
     /**
      * Hace reaparecer al jugador y elimina los disparos y Éxodo.
-     * Reinicia a Arghon y restablece la posición de los Spectrum no eliminados.
+     * Reinicia a Arghon y restablece la posición de los Espectro no eliminados.
      *
      * @param numero número que identifica el punto de control
      * @throws IllegalArgumentException si el punto de control no existe
      */
     public void reiniciarPuntoControl(int numero) {
-        Point2D.Double posicion = getPosicionPuntosControl(numero);
+        Point2D.Double posicion = obtenerPosicionPuntosControl(numero);
         if (posicion == null) {
             throw new IllegalArgumentException("No existe el punto de control " + numero);
         }
@@ -206,14 +225,14 @@ public class Nivel {
             if (enemigo instanceof Arghon) {
                 Arghon arghon = (Arghon) enemigo;
                 arghon.reiniciarCombate();
-            } else if (enemigo instanceof Spectrum) {
-                Spectrum spectrum = (Spectrum) enemigo;
-                spectrum.restablecerTrasMuerteIan();
+            } else if (enemigo instanceof Espectro) {
+                Espectro espectro = (Espectro) enemigo;
+                espectro.restablecerTrasMuerteIan();
             }
         }
 
         for (int i = objetos.size() - 1; i >= 0; i--) {
-            if (objetos.get(i).getTipo() == ObjetoRecogible.Tipo.EXODO) {
+            if (objetos.get(i).obtenerTipo() == ObjetoRecogible.Tipo.EXODO) {
                 objetos.remove(i);
             }
         }
@@ -226,9 +245,9 @@ public class Nivel {
      * @param numero número que identifica el punto de control
      * @return una nueva posición, o {@code null} si el número no existe
      */
-    private Point2D.Double getPosicionPuntosControl(int numero) {
+    private Point2D.Double obtenerPosicionPuntosControl(int numero) {
         for (PuntoControl puntoControl : puntosControl) {
-            if (puntoControl.getNumero() == numero) {
+            if (puntoControl.obtenerNumero() == numero) {
                 return puntoControl.obtenerPosicionReaparicion();
             }
         }
@@ -236,38 +255,38 @@ public class Nivel {
     }
 
     /**
-     * Busca una posición de reaparición para Spectrum cerca del jugador.
+     * Busca una posición de reaparición para Espectro cerca del jugador.
      *
      * @param jugador jugador con el que interactúa el enemigo o el escenario
-     * @param spectrum enemigo cuyas dimensiones se usan para buscar la posición
+     * @param espectro enemigo cuyas dimensiones se usan para buscar la posición
      * @return la posición segura más cercana entre las candidatas, o {@code null} si no existe
      */
-    public Point2D.Double buscarPosicion(Jugador jugador, Spectrum spectrum) {
-        return buscarPosicionSegura(jugador, spectrum.getAncho(), spectrum.getAlto());
+    public Point2D.Double buscarPosicion(Jugador jugador, Espectro espectro) {
+        return buscarPosicionSegura(jugador, espectro.obtenerAncho(), espectro.obtenerAlto());
     }
 
     /**
      * Evalúa posiciones sobre plataformas a ambos lados del jugador y elige la candidata libre más cercana.
      *
      * @param jugador jugador con el que interactúa el enemigo o el escenario
-     * @param anchoSpectrum ancho del enemigo en píxeles
-     * @param altoSpectrum altura del enemigo en píxeles
+     * @param anchoEspectro ancho del enemigo en píxeles
+     * @param altoEspectro altura del enemigo en píxeles
      * @return la posición elegida, o {@code null} si ninguna es válida
      */
-    private Point2D.Double buscarPosicionSegura(Jugador jugador, int anchoSpectrum, int altoSpectrum) {
+    private Point2D.Double buscarPosicionSegura(Jugador jugador, int anchoEspectro, int altoEspectro) {
         Rectangle2D ian = jugador.obtenerLimites();
         Point2D.Double mejor = null;
         double menorDistancia = Double.POSITIVE_INFINITY;
         for (int intento = 0; intento < 3; intento++) {
-            double separacion = 100 + intento * (anchoSpectrum + 4);
-            double[] posicionesX = {ian.getMaxX() + separacion, ian.getMinX() - separacion - anchoSpectrum};
+            double separacion = 100 + intento * (anchoEspectro + 4);
+            double[] posicionesX = {ian.getMaxX() + separacion, ian.getMinX() - separacion - anchoEspectro};
             for (double x : posicionesX) {
                 for (Plataforma plataforma : plataformas) {
-                    if (x < plataforma.getX() || x + anchoSpectrum > plataforma.getX() + plataforma.getAncho()) {
+                    if (x < plataforma.obtenerX() || x + anchoEspectro > plataforma.obtenerX() + plataforma.obtenerAncho()) {
                         continue;
                     }
-                    double y = plataforma.getY() - altoSpectrum;
-                    Rectangle2D area = new Rectangle2D.Double(x, y, anchoSpectrum, altoSpectrum);
+                    double y = plataforma.obtenerY() - altoEspectro;
+                    Rectangle2D area = new Rectangle2D.Double(x, y, anchoEspectro, altoEspectro);
                     if (!esZonaLibre(area, jugador)) {
                         continue;
                     }
@@ -306,8 +325,8 @@ public class Nivel {
             }
         }
         for (Enemigo enemigo : enemigos) {
-            Rectangle2D margenEnemigo = new Rectangle2D.Double(enemigo.getX() - 4, enemigo.getY() - 4,
-                    enemigo.getAncho() + 8, enemigo.getAlto() + 8);
+            Rectangle2D margenEnemigo = new Rectangle2D.Double(enemigo.obtenerX() - 4, enemigo.obtenerY() - 4,
+                    enemigo.obtenerAncho() + 8, enemigo.obtenerAlto() + 8);
             if (enemigo.estaVivo() && area.intersects(margenEnemigo)) {
                 return false;
             }
@@ -320,7 +339,7 @@ public class Nivel {
      *
      * @return el jugador del nivel, o {@code null} si aún no se ha cargado
      */
-    public Jugador getJugador() {
+    public Jugador obtenerJugador() {
         return jugador;
     }
 
@@ -329,7 +348,7 @@ public class Nivel {
      *
      * @return la lista interna modificable de enemigos
      */
-    public List<Enemigo> getEnemigos() {
+    public List<Enemigo> obtenerEnemigos() {
         return enemigos;
     }
 
@@ -338,7 +357,7 @@ public class Nivel {
      *
      * @return la lista interna modificable de plataformas
      */
-    public List<Plataforma> getPlataformas() {
+    public List<Plataforma> obtenerPlataformas() {
         return plataformas;
     }
 
@@ -347,7 +366,7 @@ public class Nivel {
      *
      * @return la lista interna modificable de trampas
      */
-    public List<Trampa> getTrampas() {
+    public List<Trampa> obtenerTrampas() {
         return trampas;
     }
 
@@ -356,7 +375,7 @@ public class Nivel {
      *
      * @return la lista interna modificable de proyectiles
      */
-    public List<Proyectil> getProyectiles() {
+    public List<Proyectil> obtenerProyectiles() {
         return proyectiles;
     }
 
@@ -365,7 +384,7 @@ public class Nivel {
      *
      * @return la lista interna modificable de puntos de control
      */
-    public List<PuntoControl> getPuntosControl() {
+    public List<PuntoControl> obtenerPuntosControl() {
         return puntosControl;
     }
 
@@ -374,7 +393,7 @@ public class Nivel {
      *
      * @return la lista interna modificable de objetos recogibles
      */
-    public List<ObjetoRecogible> getObjetoRecogibles() {
+    public List<ObjetoRecogible> obtenerObjetosRecogibles() {
         return objetos;
     }
 
@@ -387,8 +406,8 @@ public class Nivel {
         if (jugador == null || jugador.estaMuerto()) {
             return false;
         }
-        Rectangle2D arena = new Rectangle2D.Double(INICIO_ARENA_ARGHON, 0,
-                FIN_ARENA_ARGHON - INICIO_ARENA_ARGHON, SUELO_ARENA_ARGHON);
+        Rectangle2D arena = new Rectangle2D.Double(inicioArenaArghon, 0,
+                finArenaArghon - inicioArenaArghon, sueloArenaArghon);
         return arena.contains(jugador.obtenerLimites());
     }
 
@@ -397,7 +416,7 @@ public class Nivel {
      *
      * @return Arghon, o {@code null} si no está en la colección
      */
-    public Arghon getArghon() {
+    public Arghon obtenerArghon() {
         for (Enemigo enemigo : enemigos) {
             if (enemigo instanceof Arghon) {
                 return (Arghon) enemigo;
@@ -411,7 +430,7 @@ public class Nivel {
      *
      * @return el ancho en píxeles
      */
-    public int getAncho() {
+    public int obtenerAncho() {
         return ancho;
     }
 
@@ -420,7 +439,7 @@ public class Nivel {
      *
      * @return la altura en píxeles
      */
-    public int getAlto() {
+    public int obtenerAlto() {
         return alto;
     }
 }

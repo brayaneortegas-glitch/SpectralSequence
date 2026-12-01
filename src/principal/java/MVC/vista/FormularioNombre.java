@@ -30,7 +30,6 @@ public class FormularioNombre {
      */
     private JButton botonVolver;
 
-
     /**
      * Hace transparente el panel, quita el borde al campo, fija el color del cursor y deja los botones sin aspecto de botón.
      */
@@ -49,42 +48,43 @@ public class FormularioNombre {
     }
 
     /**
+     * Devuelve el panel que contiene el formulario.
      * @return el panel que contiene el formulario
      */
-    public JPanel getPanelPrincipal() {
+    public JPanel obtenerPanelPrincipal() {
 
         return panelPrincipal;
 
     }
 
     /**
+     * Devuelve el campo de texto del nombre.
      * @return el campo de texto del nombre
      */
-    public JTextField getCampoNombre() {
+    public JTextField obtenerCampoNombre() {
 
         return campoNombre;
 
-
     }
 
     /**
+     * Devuelve el botón Comenzar.
      * @return el botón Comenzar
      */
-    public JButton getBotonComenzar() {
+    public JButton obtenerBotonComenzar() {
 
         return botonComenzar;
 
-
     }
 
     /**
+     * Devuelve el botón Volver.
      * @return el botón Volver
      */
-    public JButton getBotonVolver() {
+    public JButton obtenerBotonVolver() {
 
         return botonVolver;
 
     }
-
 
 }

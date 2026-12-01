@@ -7,11 +7,19 @@ import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.util.List;
 
+/** Muestra las partidas guardadas desde la más reciente hasta la más antigua. */
 public class PanelHistorial extends JPanel {
 
+    /** Imagen del escenario usada detrás del historial. */
     private final Image fondo = new ImageIcon(getClass().getResource(
             "/imagenes/nivel/Nivel_fondo.png")).getImage();
 
+    /**
+     * Construye la tabla a partir de los resultados guardados.
+     *
+     * @param ventana ventana que presenta las pantallas
+     * @param registros partidas que se deben mostrar
+     */
     public PanelHistorial(VentanaPrincipal ventana, List<RegistroPartida> registros){
 
         setPreferredSize(new Dimension(800,600));
@@ -19,9 +27,9 @@ public class PanelHistorial extends JPanel {
         setLayout(null);
 
         FormularioHistorial formulario = new FormularioHistorial();
-        JPanel panelFormulario = formulario.getPanelPrincipal();
+        JPanel panelFormulario = formulario.obtenerPanelPrincipal();
         JLabel titulo = new JLabel("Historial de partidas", SwingConstants.CENTER);
-        titulo.setFont(formulario.getTablaHistorial().getFont().deriveFont(Font.BOLD, 32f));
+        titulo.setFont(formulario.obtenerTablaHistorial().getFont().deriveFont(Font.BOLD, 32f));
         titulo.setForeground(new Color(255, 220, 153));
         titulo.setBounds(0, 50, 800, 60);
         add(titulo);
@@ -36,11 +44,11 @@ public class PanelHistorial extends JPanel {
                 return false;
             }
         };
-        formulario.getTablaHistorial().setModel(modelo);
+        formulario.obtenerTablaHistorial().setModel(modelo);
 
         if (registros.isEmpty()) formulario.mostrarHistorialVacio();
 
-        formulario.getBotonVolver().addActionListener(e -> ventana.mostrar(new PanelPortada(ventana)));
+        formulario.obtenerBotonVolver().addActionListener(e -> ventana.mostrar(new PanelPortada(ventana)));
 
         for (RegistroPartida registro : registros){
 

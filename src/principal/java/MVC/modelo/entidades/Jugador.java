@@ -9,36 +9,59 @@ import java.awt.geom.Rectangle2D;
  * @author Brayan Estiven Ortega Soto
  */
 public class Jugador extends Personaje {
-    private static final int SALUD_BASE = 7;
-    private static final double TOLERANCIA_TIEMPO = 0.000000001;
-    private static final double VELOCIDAD_BASE = 220.0;
-    private static final double SALTO = -460;
-    private static final double CAIDA_G = 980.0;
-    private static final int DANIO_BASE = 1;
-    private static final int CARGA_MAX = 7;
-    private static final double TIEMPO_PODER = 5.0;
-    private static final double COOLDOWN_INVULNERABILIDAD = 1.5;
-    private static final double ALTURA_PISTOLA = 0.45;
-    private static final double VELOCIDAD_PROYECTIL = 500;
-    private static final double IMPACTO_X = 14.0 / 80;
-    private static final double IMPACTO_Y = 8.0 / 72;
-    private static final double IMPACTO_ANCHO = 26.0 / 80;
-    private static final double IMPACTO_ALTO = 54.0 / 72;
-    private static final double DURACION_ANIMACION_DISPARO = 0.20;
+    /** Margen numérico para comparar tiempos muy pequeños. */
+    private double toleranciaTiempo = 0.000000001;
+    /** Velocidad vertical inicial del salto en píxeles por segundo. */
+    private double salto = -460;
+    /** Aceleración vertical del jugador en píxeles por segundo al cuadrado. */
+    private double caidaG = 980.0;
+    /** Impactos necesarios para cargar el poder por completo. */
+    private int cargaMax = 7;
+    /** Duración total del poder al activarlo. */
+    private double tiempoPoder = 5.0;
+    /** Duración de la protección tras recibir daño, en segundos. */
+    private double duracionInvulnerabilidad = 1.5;
+    /** Fracción de la altura del jugador a la que nace el disparo. */
+    private double alturaPistola = 0.45;
+    /** Velocidad del proyectil, en píxeles por segundo. */
+    private double velocidadProyectil = 500;
+    /** Desplazamiento relativo del área de impacto dentro del dibujo. */
+    private double impactoX = 14.0 / 80;
+    /** Desplazamiento relativo del área de impacto dentro del dibujo. */
+    private double impactoY = 8.0 / 72;
+    /** Proporción del dibujo que ocupa el área de impacto. */
+    private double impactoAncho = 26.0 / 80;
+    /** Proporción del dibujo que ocupa el área de impacto. */
+    private double impactoAlto = 54.0 / 72;
+    /** Duración de la animación del disparo, en segundos. */
+    private double duracionAnimacionDisparo = 0.20;
 
+    /** Velocidad vertical, en píxeles por segundo. */
     private double velocidadY;
-    private double cooldownDisparo;
+    /** Tiempo que falta para permitir otro disparo, en segundos. */
+    private double esperaDisparo;
+    /** Aturdimiento restante, en segundos. */
     private double aturdimientoRestante;
-    private static final double COOLDOWN_DISPARO = 0.20;
-    private static final double DURACION_ATURDIMIENTO = 0.30;
+    /** Tiempo mínimo entre dos disparos, en segundos. */
+    private double intervaloDisparo = 0.20;
+    /** Duración del aturdimiento tras un impacto, en segundos. */
+    private double duracionAturdimiento = 0.30;
 
+    /** Indica si el jugador puede iniciar un salto desde una superficie. */
     private boolean enSuelo;
+    /** Puntos de daño de un disparo sin poder. */
     private int danioBase;
+    /** Impactos válidos acumulados por el jugador. */
     private int cargaPoder;
+    /** Indica si el jugador está usando el daño aumentado. */
     private boolean poderActivo;
+    /** Tiempo que le queda al poder activo. */
     private double segundosPoder;
+    /** Invulnerabilidad restante, en segundos. */
     private double invulnerabilidadRestante;
+    /** Tiempo disparo restante, en segundos. */
     private double tiempoDisparoRestante;
+    /** Indica si el jugador se está desplazando horizontalmente. */
     private boolean caminando;
 
     /**
@@ -50,25 +73,21 @@ public class Jugador extends Personaje {
      * @param alto altura en píxeles
      */
     public Jugador(double x, double y, int ancho, int alto) {
-        super(x, y, ancho, alto, SALUD_BASE, VELOCIDAD_BASE);
-        this.danioBase = DANIO_BASE;
+        super(x, y, ancho, alto, 7, 220.0);
+        this.danioBase = 1;
     }
 
     /**
      * Desplaza horizontalmente al jugador si está vivo, sin aturdimiento y la dirección es válida.
      *
      * @param direccion orientación: -1 hacia la izquierda o 1 hacia la derecha
-     * @param dt tiempo transcurrido en segundos
+     * @param segundosTranscurridos tiempo transcurrido en segundos
      */
-    public void mover(int direccion, double dt) {
-        if (!estaMuerto() && !estaAturdido() && (direccion == -1 || direccion == 1) && dt > 0.0) {
-            caminando = true;
-        } else {
-            caminando = false;
-        }
+    public void mover(int direccion, double segundosTranscurridos) {
+        caminando = !estaMuerto() && !estaAturdido() && (direccion == -1 || direccion == 1) && segundosTranscurridos > 0.0;
         if (caminando) {
-            setDireccion(direccion);
-            establecerPosicion(getX() + direccion * getVelocidad() * dt, getY());
+            establecerDireccion(direccion);
+            establecerPosicion(obtenerX() + direccion * obtenerVelocidad() * segundosTranscurridos, obtenerY());
         }
     }
 
@@ -77,7 +96,7 @@ public class Jugador extends Personaje {
      */
     public void saltar() {
         if (enSuelo && !estaMuerto() && !estaAturdido()) {
-            velocidadY = SALTO;
+            velocidadY = salto;
             enSuelo = false;
         }
     }
@@ -88,7 +107,7 @@ public class Jugador extends Personaje {
      * @return {@code true} si queda tiempo de aturdimiento
      */
     public boolean estaAturdido() {
-        return aturdimientoRestante > TOLERANCIA_TIEMPO;
+        return aturdimientoRestante > toleranciaTiempo;
     }
 
     /**
@@ -131,17 +150,17 @@ public class Jugador extends Personaje {
      * Aplica la gravedad y reduce los tiempos de disparo, aturdimiento, poder e invulnerabilidad.
      * El apoyo en el suelo se vuelve a determinar mediante las colisiones.
      *
-     * @param dt tiempo transcurrido en segundos
+     * @param segundosTranscurridos tiempo transcurrido en segundos
      */
-    public void actualizar(double dt) {
-        cooldownDisparo = Math.max(0.0, cooldownDisparo - dt);
-        aturdimientoRestante = Math.max(0.0, aturdimientoRestante - dt);
-        velocidadY += CAIDA_G * dt;
-        establecerPosicion(getX(), getY() + velocidadY * dt);
+    public void actualizar(double segundosTranscurridos) {
+        esperaDisparo = Math.max(0.0, esperaDisparo - segundosTranscurridos);
+        aturdimientoRestante = Math.max(0.0, aturdimientoRestante - segundosTranscurridos);
+        velocidadY += caidaG * segundosTranscurridos;
+        establecerPosicion(obtenerX(), obtenerY() + velocidadY * segundosTranscurridos);
         enSuelo = false;
 
         if (poderActivo) {
-            segundosPoder -= dt;
+            segundosPoder -= segundosTranscurridos;
             if (segundosPoder <= 0.0) {
                 segundosPoder = 0.0;
                 poderActivo = false;
@@ -149,9 +168,9 @@ public class Jugador extends Personaje {
         }
 
         if (invulnerabilidadRestante > 0.0) {
-            invulnerabilidadRestante = Math.max(0.0, invulnerabilidadRestante - dt);
+            invulnerabilidadRestante = Math.max(0.0, invulnerabilidadRestante - segundosTranscurridos);
         }
-        tiempoDisparoRestante = Math.max(0.0, tiempoDisparoRestante - dt);
+        tiempoDisparoRestante = Math.max(0.0, tiempoDisparoRestante - segundosTranscurridos);
     }
 
     /**
@@ -160,7 +179,7 @@ public class Jugador extends Personaje {
      * @param ySuperior coordenada vertical de la superficie de apoyo
      */
     public void aterrizarSobre(double ySuperior) {
-        establecerPosicion(getX(), ySuperior - getAlto());
+        establecerPosicion(obtenerX(), ySuperior - obtenerAlto());
         velocidadY = 0.0;
         enSuelo = true;
     }
@@ -171,7 +190,7 @@ public class Jugador extends Personaje {
      * @param xPermitida coordenada horizontal corregida
      */
     public void ajustarHorizontal(double xPermitida) {
-        establecerPosicion(xPermitida, getY());
+        establecerPosicion(xPermitida, obtenerY());
     }
 
     /**
@@ -180,29 +199,29 @@ public class Jugador extends Personaje {
      * @return el proyectil creado, o {@code null} si está muerto, aturdido o debe esperar
      */
     public Proyectil disparar() {
-        if (estaMuerto() || estaAturdido() || cooldownDisparo > TOLERANCIA_TIEMPO) {
+        if (estaMuerto() || estaAturdido() || esperaDisparo > toleranciaTiempo) {
             return null;
         }
-        cooldownDisparo = COOLDOWN_DISPARO;
+        esperaDisparo = intervaloDisparo;
         Rectangle2D cuerpo = obtenerLimitesImpacto();
-        int direccion = getDireccion();
+        int direccion = obtenerDireccion();
         double x;
         if (direccion == 1) {
             x = cuerpo.getMaxX();
         } else {
             x = cuerpo.getMinX();
         }
-        double y = getY() + getAlto() * ALTURA_PISTOLA;
-        Proyectil bala = new Proyectil(x, y, getDireccion(), 0.0,
-                VELOCIDAD_PROYECTIL, getDanioActual(), Proyectil.Origen.JUGADOR);
+        double y = obtenerY() + obtenerAlto() * alturaPistola;
+        Proyectil bala = new Proyectil(x, y, obtenerDireccion(), 0.0,
+                velocidadProyectil, obtenerDanioActual(), Proyectil.Origen.JUGADOR);
 
         if (direccion < 0) {
-            x -= bala.getAncho();
+            x -= bala.obtenerAncho();
         }
-        y -= bala.getAlto() / 2.0;
+        y -= bala.obtenerAlto() / 2.0;
         bala.establecerPosicion(x, y);
 
-        tiempoDisparoRestante = DURACION_ANIMACION_DISPARO;
+        tiempoDisparoRestante = duracionAnimacionDisparo;
         return bala;
     }
 
@@ -214,14 +233,14 @@ public class Jugador extends Personaje {
     @Override
     public Rectangle2D obtenerLimitesImpacto() {
         double inicioX;
-        if (getDireccion() == 1) {
-            inicioX = IMPACTO_X;
+        if (obtenerDireccion() == 1) {
+            inicioX = impactoX;
         } else {
-            inicioX = 1.0 - IMPACTO_X - IMPACTO_ANCHO;
+            inicioX = 1.0 - impactoX - impactoAncho;
         }
-        return new Rectangle2D.Double(getX() + getAncho() * inicioX,
-                getY() + getAlto() * IMPACTO_Y,
-                getAncho() * IMPACTO_ANCHO, getAlto() * IMPACTO_ALTO);
+        return new Rectangle2D.Double(obtenerX() + obtenerAncho() * inicioX,
+                obtenerY() + obtenerAlto() * impactoY,
+                obtenerAncho() * impactoAncho, obtenerAlto() * impactoAlto);
     }
 
     /**
@@ -229,7 +248,7 @@ public class Jugador extends Personaje {
      *
      * @return el daño que causa un proyectil nuevo
      */
-    public int getDanioActual() {
+    public int obtenerDanioActual() {
         if (poderActivo) {
             return danioBase * 2;
         } else {
@@ -249,8 +268,8 @@ public class Jugador extends Personaje {
             return false;
         }
         super.recibirDanio(cantidad);
-        invulnerabilidadRestante = COOLDOWN_INVULNERABILIDAD;
-        aturdimientoRestante = DURACION_ATURDIMIENTO;
+        invulnerabilidadRestante = duracionInvulnerabilidad;
+        aturdimientoRestante = duracionAturdimiento;
         caminando = false;
         return true;
     }
@@ -259,7 +278,7 @@ public class Jugador extends Personaje {
      * Añade una carga de poder si no está activo y aún no se alcanzó el máximo.
      */
     public void registrarImpactoValido() {
-        if (!poderActivo && cargaPoder < CARGA_MAX) {
+        if (!poderActivo && cargaPoder < cargaMax) {
             cargaPoder++;
         }
     }
@@ -269,7 +288,7 @@ public class Jugador extends Personaje {
      *
      * @return la cantidad acumulada de cargas de poder
      */
-    public int getCargaPoder() {
+    public int obtenerCargaPoder() {
         return cargaPoder;
     }
 
@@ -279,10 +298,10 @@ public class Jugador extends Personaje {
      * @return {@code true} si el poder se activó
      */
     public boolean activarPoder() {
-        if (!estaMuerto() && !estaAturdido() && cargaPoder == CARGA_MAX && !poderActivo) {
+        if (!estaMuerto() && !estaAturdido() && cargaPoder == cargaMax && !poderActivo) {
             cargaPoder = 0;
             poderActivo = true;
-            segundosPoder = TIEMPO_PODER;
+            segundosPoder = tiempoPoder;
             return true;
         }
         return false;
@@ -293,7 +312,7 @@ public class Jugador extends Personaje {
      *
      * @return {@code true} si el poder está activo
      */
-    public boolean isPoderActivo() {
+    public boolean tienePoderActivo() {
         return poderActivo;
     }
 
@@ -305,7 +324,7 @@ public class Jugador extends Personaje {
             poderActivo = false;
             segundosPoder = 0.0;
             invulnerabilidadRestante = 0.0;
-            super.recibirDanio(getSalud());
+            super.recibirDanio(obtenerSalud());
         }
     }
 
@@ -336,7 +355,7 @@ public class Jugador extends Personaje {
     public void reaparecer(double x, double y) {
         establecerPosicion(x, y);
         restaurarSalud();
-        cooldownDisparo = 0.0;
+        esperaDisparo = 0.0;
         aturdimientoRestante = 0.0;
         tiempoDisparoRestante = 0.0;
         caminando = false;

@@ -16,7 +16,7 @@ import java.awt.*;
  * y Reiniciar) se ocultan con {@code setVisible(false)}.
  *
  * <p>La acción de <i>Continuar</i> no se define aquí: este panel entrega el botón con
- * {@link #getBotonContinuar()} y es otra clase (la que controla el juego) quien le pone la acción.
+ * {@link #obtenerBotonContinuar()} y es otra clase (la que controla el juego) quien le pone la acción.
  *
  * <p><b>Capa MVC:</b> Vista.
  */
@@ -27,7 +27,7 @@ public class PanelPausa extends JPanel {
      */
     private Image capa;
     /**
-     * Botón "Continuar" tomado del formulario. Se guarda para poder entregarlo con {@link #getBotonContinuar()}.
+     * Botón "Continuar" tomado del formulario. Se guarda para poder entregarlo con {@link #obtenerBotonContinuar()}.
      */
     private JButton botonContinuar;
 
@@ -48,16 +48,15 @@ public class PanelPausa extends JPanel {
         setOpaque(false);
 
         FormularioPausa Formulario = new FormularioPausa();
-        JPanel panelPrincipal = Formulario.getPanelPrincipal();
+        JPanel panelPrincipal = Formulario.obtenerPanelPrincipal();
         panelPrincipal.setBounds(232, 263, 336, 160);
         add(panelPrincipal);
 
-        Formulario.getBotonVolverInicio().addActionListener(e -> ventana.mostrar(new PanelPortada(ventana)));
-        Formulario.getBotonInstrucciones().setVisible(false);
-        botonContinuar = Formulario.getBotonContinuar();
-        Formulario.getBotonPuntoControl().setVisible(false);
-        Formulario.getBotonReiniciar().setVisible(false);
-
+        Formulario.obtenerBotonVolverInicio().addActionListener(e -> ventana.mostrar(new PanelPortada(ventana)));
+        Formulario.obtenerBotonInstrucciones().setVisible(false);
+        botonContinuar = Formulario.obtenerBotonContinuar();
+        Formulario.obtenerBotonPuntoControl().setVisible(false);
+        Formulario.obtenerBotonReiniciar().setVisible(false);
 
     }
 
@@ -66,7 +65,7 @@ public class PanelPausa extends JPanel {
      *
      * @return el botón Continuar del formulario de pausa
      */
-    public JButton getBotonContinuar(){
+    public JButton obtenerBotonContinuar(){
 
         return botonContinuar;
 
@@ -83,8 +82,6 @@ public class PanelPausa extends JPanel {
         super.paintComponent(g);
         g.drawImage(capa, 0, 0, this);
 
-
     }
-
 
 }

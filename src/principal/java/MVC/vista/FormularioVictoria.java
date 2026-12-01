@@ -90,13 +90,10 @@ public class FormularioVictoria {
     /**Botón para abrir la pantalla con el historial completo de partidas. */
     private JButton botonHistorial;
 
-
     /**
      * Panel de contenido del formulario.
      */
     private JPanel panelContenido;
-
-
 
     /**
      * Hace transparentes los cinco paneles y deja el botón sin borde, relleno ni marco de foco.
@@ -113,36 +110,35 @@ public class FormularioVictoria {
 
         panelContenido.setOpaque(false);
 
-
         botonVolverInicio.setBorderPainted(false);
         botonVolverInicio.setContentAreaFilled(false);
         botonVolverInicio.setFocusPainted(false);
 
-
-
-
     }
 
     /**
+     * Devuelve el panel que contiene todo el formulario.
      * @return el panel que contiene todo el formulario
      */
-    public JPanel getPanelPrincipal(){
+    public JPanel obtenerPanelPrincipal(){
 
         return panelPrincipal;
 
     }
 
     /**
+     * Devuelve el botón Volver al inicio.
      * @return el botón Volver al inicio
      */
-    public JButton getBotonVolverInicio() {
+    public JButton obtenerBotonVolverInicio() {
         return botonVolverInicio;
     }
 
     /**
+     * Devuelve el botón Ver Historial.
      * @return el botón Ver Historial
      */
-    public JButton getBotonHistorial(){
+    public JButton obtenerBotonHistorial(){
 
         return botonHistorial;
 
@@ -156,7 +152,7 @@ public class FormularioVictoria {
      * @param puntaje   puntaje ya convertido a texto
      * @param tiempo    tiempo ya convertido a texto (mm:ss)
      */
-    public void setDatos(String nombre, String resultado, String puntaje, String tiempo){
+    public void establecerDatos(String nombre, String resultado, String puntaje, String tiempo){
 
         valorJugador.setText(nombre);
         valorResultado.setText(resultado);
@@ -174,15 +170,13 @@ public class FormularioVictoria {
      * @param puntos puntaje ya convertido a texto
      * @param tiempo tiempo ya convertido a texto (mm:ss)
      */
-    public void setFilaClasificacion(int fila, String nombre, String puntos, String tiempo){
+    public void establecerFilaClasificacion(int fila, String nombre, String puntos, String tiempo){
 
         if (fila == 1){
 
             nombre1.setText(nombre);
             puntos1.setText(puntos);
             tiempo1.setText(tiempo);
-
-
 
         }else if (fila == 2){
 
@@ -198,19 +192,6 @@ public class FormularioVictoria {
 
         }
 
-
     }
-
-
-
-
-
-
-
-
-
-
-
-
 
 }

@@ -43,7 +43,6 @@ public class FormularioPausa {
      */
     private JButton botonVolverInicio;
 
-
     /**
      * Deja los componentes transparentes: el panel sin fondo y cada botón sin borde, sin relleno
      * ({@code setContentAreaFilled(false)}) y sin marco de foco, para que se vea el dibujo del fondo.
@@ -75,44 +74,50 @@ public class FormularioPausa {
     }
 
     /**
+     * Devuelve el panel que contiene todo el menú de pausa.
      * @return el panel que contiene todo el menú de pausa
      */
-    public JPanel getPanelPrincipal() {
+    public JPanel obtenerPanelPrincipal() {
         return panelPrincipal;
     }
 
     /**
+     * Devuelve el botón de punto de control.
      * @return el botón de punto de control
      */
-    public JButton getBotonPuntoControl() {
+    public JButton obtenerBotonPuntoControl() {
         return botonPuntoControl;
     }
 
     /**
+     * Devuelve el botón de instrucciones.
      * @return el botón de instrucciones
      */
-    public JButton getBotonInstrucciones() {
+    public JButton obtenerBotonInstrucciones() {
         return botonInstrucciones;
     }
 
     /**
+     * Devuelve el botón de reiniciar.
      * @return el botón de reiniciar
      */
-    public JButton getBotonReiniciar() {
+    public JButton obtenerBotonReiniciar() {
         return botonReiniciar;
     }
 
     /**
+     * Devuelve el botón de volver al inicio.
      * @return el botón de volver al inicio
      */
-    public JButton getBotonVolverInicio() {
+    public JButton obtenerBotonVolverInicio() {
         return botonVolverInicio;
     }
 
     /**
+     * Devuelve el botón de continuar.
      * @return el botón de continuar
      */
-    public JButton getBotonContinuar() {
+    public JButton obtenerBotonContinuar() {
         return botonContinuar;
     }
 }
