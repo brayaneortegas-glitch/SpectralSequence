@@ -12,7 +12,18 @@ import java.util.ArrayList;
 import java.util.List;
 
 
+/**
+ * Detecta contactos entre los elementos del nivel y ajusta al jugador frente a las plataformas.
+ * Devuelve los impactos y objetos encontrados para que el controlador resuelva sus efectos.
+ *
+ * @author Brayan Estiven Ortega Soto
+ */
 public class GestorColisiones {
+    /**
+     * Resuelve los solapamientos del jugador con las plataformas mediante ajustes de apoyo o posición horizontal.
+     *
+     * @param nivel nivel que contiene los elementos del juego
+     */
     public void validarMundo(Nivel nivel) {
         Jugador jugador = nivel.getJugador();
         if (jugador == null || jugador.estaMuerto()) {
@@ -48,6 +59,12 @@ public class GestorColisiones {
     }
 
 
+    /**
+     * Comprueba si un jugador vivo toca alguna trampa.
+     *
+     * @param nivel nivel que contiene los elementos del juego
+     * @return {@code true} si sus límites intersectan una trampa
+     */
     public boolean tocaPinchos(Nivel nivel) {
         Jugador jugador = nivel.getJugador();
         if (jugador == null || jugador.estaMuerto()) {
@@ -62,6 +79,13 @@ public class GestorColisiones {
     }
 
 
+    /**
+     * Detecta los objetivos alcanzados por los proyectiles activos sin aplicarles daño.
+     * Destruye los disparos que chocan con plataformas si no pueden atravesarlas.
+     *
+     * @param nivel nivel que contiene los elementos del juego
+     * @return los impactos detectados, como máximo uno por proyectil
+     */
     public List<Impacto> detectarImpactos(Nivel nivel) {
         List<Impacto> impactos = new ArrayList<>();
         for (Proyectil proyectil : nivel.getProyectiles()) {
@@ -96,6 +120,13 @@ public class GestorColisiones {
     }
 
 
+    /**
+     * Comprueba el contacto de un proyectil con las plataformas.
+     *
+     * @param proyectil disparo que se registra o evalúa
+     * @param nivel nivel que contiene los elementos del juego
+     * @return {@code true} si intersecta alguna plataforma
+     */
     private boolean tocaPlataforma(Proyectil proyectil, Nivel nivel) {
         for (Plataforma plataforma : nivel.getPlataformas()) {
             if (proyectil.obtenerLimites().intersects(plataforma.obtenerLimites())) {
@@ -106,6 +137,12 @@ public class GestorColisiones {
     }
 
 
+    /**
+     * Busca el punto de control de mayor número que toca el jugador vivo.
+     *
+     * @param nivel nivel que contiene los elementos del juego
+     * @return el número detectado, o -1 si no hay contacto
+     */
     public int detectarPuntoControl(Nivel nivel) {
         Jugador jugador = nivel.getJugador();
         if (jugador == null || jugador.estaMuerto()) {
@@ -122,6 +159,12 @@ public class GestorColisiones {
     }
 
 
+    /**
+     * Busca los objetos disponibles que toca un jugador vivo, sin recogerlos.
+     *
+     * @param nivel nivel que contiene los elementos del juego
+     * @return una lista nueva con los objetos encontrados
+     */
     public List<ObjetoRecogible> detectarObjetos(Nivel nivel) {
         List<ObjetoRecogible> encontrados = new ArrayList<>();
         Jugador jugador = nivel.getJugador();
@@ -137,4 +180,3 @@ public class GestorColisiones {
         return encontrados;
     }
 }
-

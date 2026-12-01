@@ -40,3 +40,6 @@ build/
 
 ### Mac OS ###
 .DS_Store*.zip
+
+# HTML generado por IntelliJ IDEA
+/exportToHTML/

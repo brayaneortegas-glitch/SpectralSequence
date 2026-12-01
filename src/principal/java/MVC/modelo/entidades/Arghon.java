@@ -7,9 +7,21 @@ import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Representa al jefe que se teletransporta y lanza lluvias de proyectiles.
+ * Su combate debe activarse y entra en furia cuando su salud baja de 100.
+ *
+ * @author Brayan Estiven Ortega Soto
+ */
 public class Arghon extends Enemigo {
 
-    public enum Fase {NORMAL, FURIA}
+    /** Fases que determinan la intensidad de los ataques del jefe. */
+    public enum Fase {
+        /** Ataques con velocidad y espera normales. */
+        NORMAL,
+        /** Proyectiles más rápidos y menor espera efectiva entre ataques. */
+        FURIA
+    }
 
     private static final double FURIA_VELOCIDAD = 600.0;
     private static final int SALUD_BASE = 200;
@@ -37,6 +49,18 @@ public class Arghon extends Enemigo {
     private final double yOrigen;
     private final List<Point2D.Double> posicionesTeleport;
 
+    /**
+     * Crea al jefe en fase normal y con el combate inactivo.
+     *
+     * @param id identificador del enemigo
+     * @param danio puntos de daño que causa el ataque
+     * @param cooldownAtaque intervalo entre ataques en segundos
+     * @param x coordenada horizontal en píxeles
+     * @param y coordenada vertical en píxeles
+     * @param ancho ancho en píxeles
+     * @param alto altura en píxeles
+     * @param posicionesTeletransporte destinos de teletransporte, copiados en el orden recibido
+     */
     public Arghon(int id, int danio, double cooldownAtaque,
                   double x, double y, int ancho, int alto,
                   List<Point2D.Double> posicionesTeletransporte) {
@@ -54,6 +78,9 @@ public class Arghon extends Enemigo {
         }
     }
 
+    /**
+     * Activa el combate y prepara la espera inicial, salvo que ya esté activo o derrotado.
+     */
     public void iniciarCombate() {
         if (estaDerrotado() || combateActivo) {
             return;
@@ -62,6 +89,11 @@ public class Arghon extends Enemigo {
         reiniciarCooldown();
     }
 
+    /**
+     * Calcula el área vulnerable dentro de la imagen del jefe.
+     *
+     * @return el rectángulo que puede recibir proyectiles
+     */
     @Override
     public Rectangle2D obtenerLimitesImpacto() {
         return new Rectangle2D.Double(getX() + getAncho() * IMPACTO_X,
@@ -69,6 +101,13 @@ public class Arghon extends Enemigo {
                 getAncho() * IMPACTO_ANCHO, getAlto() * IMPACTO_ALTO);
     }
 
+    /**
+     * Inicia una lluvia de tres filas orientada a la posición del jugador, si puede atacar.
+     * Emite la primera fila y deja las otras dos pendientes para próximas actualizaciones.
+     *
+     * @param jugador jugador con el que interactúa el enemigo o el escenario
+     * @param nivel nivel que contiene los elementos del juego
+     */
     @Override
     public void atacar(Jugador jugador, Nivel nivel) {
         if (!combateActivo || !puedeAtacar() || jugador == null || jugador.estaMuerto()) {
@@ -110,6 +149,11 @@ public class Arghon extends Enemigo {
         reiniciarCooldown();
     }
 
+    /**
+     * Añade al nivel una fila de proyectiles descendentes que atraviesan plataformas.
+     *
+     * @param nivel nivel que contiene los elementos del juego
+     */
     private void emitirFila(Nivel nivel) {
         for (int i = 0; i < CANTIDAD_PROYECTILES_LLUVIA; i++) {
             double x = lluviaX + i * SEPARACION_LLUVIA;
@@ -120,6 +164,9 @@ public class Arghon extends Enemigo {
         }
     }
 
+    /**
+     * Traslada al jefe al siguiente destino de la lista de forma circular, si no está derrotado.
+     */
     public void teletransportarse() {
         if (estaDerrotado()) {
             return;
@@ -130,6 +177,14 @@ public class Arghon extends Enemigo {
         establecerPosicion(destino.x, destino.y);
     }
 
+    /**
+     * Procesa las filas pendientes, el teletransporte y la espera entre ataques durante el combate.
+     * En furia reduce más rápido la espera de ataque; ignora tiempos no positivos o no finitos.
+     *
+     * @param dt tiempo transcurrido en segundos
+     * @param jugador jugador con el que interactúa el enemigo o el escenario
+     * @param nivel nivel que contiene los elementos del juego
+     */
     @Override
     public void actualizar(double dt, Jugador jugador, Nivel nivel) {
         if (!combateActivo || jugador == null || jugador.estaMuerto() || dt <= 0 || !Double.isFinite(dt)) {
@@ -158,6 +213,12 @@ public class Arghon extends Enemigo {
         atacar(jugador, nivel);
     }
 
+    /**
+     * Aplica daño durante el combate y activa la furia si la salud queda por debajo de 100.
+     *
+     * @param cantidad puntos de daño que se intentan aplicar
+     * @return {@code true} si se aplicó el daño
+     */
     @Override
     public boolean recibirDanio(int cantidad) {
         if (!combateActivo) {
@@ -173,6 +234,9 @@ public class Arghon extends Enemigo {
         return true;
     }
 
+    /**
+     * Desactiva el combate cuando el jefe ya no tiene salud.
+     */
     @Override
     public void morir() {
         if (estaVivo()) {
@@ -181,18 +245,36 @@ public class Arghon extends Enemigo {
         combateActivo = false;
     }
 
+    /**
+     * Comprueba si el jefe agotó su salud.
+     *
+     * @return {@code true} si su salud es cero
+     */
     public boolean estaDerrotado() {
         return getSalud() == 0;
     }
 
+    /**
+     * Consulta si se activó el enfrentamiento.
+     *
+     * @return {@code true} si el combate está activo
+     */
     public boolean estaEnCombate() {
         return combateActivo;
     }
 
+    /**
+     * Consulta fase actual del combate.
+     *
+     * @return la fase actual del combate
+     */
     public Fase getFase() {
         return fase;
     }
 
+    /**
+     * Restaura la salud, la posición inicial y la fase normal, y reinicia los tiempos del combate.
+     */
     public void reiniciarCombate() {
         restaurarSalud();
         establecerPosicion(xOrigen, yOrigen);

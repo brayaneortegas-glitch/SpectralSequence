@@ -12,6 +12,12 @@ import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Reúne los personajes y elementos del escenario y coordina su actualización.
+ * Construye el mapa, administra los puntos de control y prepara el objeto Éxodo.
+ *
+ * @author Brayan Estiven Ortega Soto
+ */
 public class Nivel {
     private static final int ANCHO_SPECTRUM = 70;
     private static final int ALTO_SPECTRUM = 100;
@@ -34,6 +40,9 @@ public class Nivel {
     private boolean exodoCreado;
 
 
+    /**
+     * Reconstruye el escenario y crea al jugador, los enemigos, las plataformas, las trampas y los objetos iniciales.
+     */
     public void cargar() {
         enemigos.clear();
         proyectiles.clear();
@@ -108,6 +117,12 @@ public class Nivel {
         objetos.add(new ObjetoRecogible(3100, 500, 32, 32, 2, ObjetoRecogible.Tipo.VIDA));
     }
 
+    /**
+     * Actualiza los personajes y proyectiles, desactiva los disparos fuera del mapa y crea Éxodo al derrotar a Arghon.
+     * Requiere haber cargado el nivel.
+     *
+     * @param dt tiempo transcurrido en segundos
+     */
     public void actualizar(double dt) {
         jugador.actualizar(dt);
         for (Enemigo enemigo : enemigos) {
@@ -132,6 +147,13 @@ public class Nivel {
         }
     }
 
+    /**
+     * Comprueba si el jugador vivo puede recoger Éxodo después de derrotar al jefe.
+     * Solo valida las condiciones; no retira ni marca el objeto como recogido.
+     *
+     * @param objeto objeto cuya recogida se quiere validar
+     * @return {@code true} si el objeto pertenece al nivel, está disponible y toca al jugador
+     */
     public boolean recogerExodo(ObjetoRecogible objeto) {
         if (objeto.getTipo() != ObjetoRecogible.Tipo.EXODO) {
             return false;
@@ -146,10 +168,18 @@ public class Nivel {
         return jugador.obtenerLimites().intersects(objeto.obtenerLimites());
     }
 
+    /**
+     * Incorpora un proyectil a la colección del nivel.
+     *
+     * @param proyectil disparo que se registra o evalúa
+     */
     public void agregarProyectil(Proyectil proyectil) {
         proyectiles.add(proyectil);
     }
 
+    /**
+     * Retira de la colección los proyectiles marcados como inactivos.
+     */
     public void eliminarProyectilesInactivos() {
         for (int i = proyectiles.size() - 1; i >= 0; i--) {
             if (!proyectiles.get(i).estaActivo()) {
@@ -158,6 +188,13 @@ public class Nivel {
         }
     }
 
+    /**
+     * Hace reaparecer al jugador y elimina los disparos y Éxodo.
+     * Reinicia a Arghon y restablece la posición de los Spectrum no eliminados.
+     *
+     * @param numero número que identifica el punto de control
+     * @throws IllegalArgumentException si el punto de control no existe
+     */
     public void reiniciarPuntoControl(int numero) {
         Point2D.Double posicion = getPosicionPuntosControl(numero);
         if (posicion == null) {
@@ -183,6 +220,12 @@ public class Nivel {
         exodoCreado = false;
     }
 
+    /**
+     * Busca las coordenadas de reaparición de un punto de control.
+     *
+     * @param numero número que identifica el punto de control
+     * @return una nueva posición, o {@code null} si el número no existe
+     */
     private Point2D.Double getPosicionPuntosControl(int numero) {
         for (PuntoControl puntoControl : puntosControl) {
             if (puntoControl.getNumero() == numero) {
@@ -192,10 +235,25 @@ public class Nivel {
         return null;
     }
 
+    /**
+     * Busca una posición de reaparición para Spectrum cerca del jugador.
+     *
+     * @param jugador jugador con el que interactúa el enemigo o el escenario
+     * @param spectrum enemigo cuyas dimensiones se usan para buscar la posición
+     * @return la posición segura más cercana entre las candidatas, o {@code null} si no existe
+     */
     public Point2D.Double buscarPosicion(Jugador jugador, Spectrum spectrum) {
         return buscarPosicionSegura(jugador, spectrum.getAncho(), spectrum.getAlto());
     }
 
+    /**
+     * Evalúa posiciones sobre plataformas a ambos lados del jugador y elige la candidata libre más cercana.
+     *
+     * @param jugador jugador con el que interactúa el enemigo o el escenario
+     * @param anchoSpectrum ancho del enemigo en píxeles
+     * @param altoSpectrum altura del enemigo en píxeles
+     * @return la posición elegida, o {@code null} si ninguna es válida
+     */
     private Point2D.Double buscarPosicionSegura(Jugador jugador, int anchoSpectrum, int altoSpectrum) {
         Rectangle2D ian = jugador.obtenerLimites();
         Point2D.Double mejor = null;
@@ -225,6 +283,13 @@ public class Nivel {
         return mejor;
     }
 
+    /**
+     * Comprueba los bordes del mapa y la separación respecto al jugador, plataformas, trampas y enemigos vivos.
+     *
+     * @param area rectángulo que se desea ocupar
+     * @param jugador jugador con el que interactúa el enemigo o el escenario
+     * @return {@code true} si el área está libre
+     */
     private boolean esZonaLibre(Rectangle2D area, Jugador jugador) {
         if (area.getMinX() < 0 || area.getMaxX() > ancho || area.getMinY() < 0 || area.getMaxY() > alto
                 || area.intersects(jugador.obtenerLimites())) {
@@ -250,34 +315,74 @@ public class Nivel {
         return true;
     }
 
+    /**
+     * Consulta jugador del nivel, o {@code null} si aún no se ha cargado.
+     *
+     * @return el jugador del nivel, o {@code null} si aún no se ha cargado
+     */
     public Jugador getJugador() {
         return jugador;
     }
 
+    /**
+     * Consulta lista interna modificable de enemigos.
+     *
+     * @return la lista interna modificable de enemigos
+     */
     public List<Enemigo> getEnemigos() {
         return enemigos;
     }
 
+    /**
+     * Consulta lista interna modificable de plataformas.
+     *
+     * @return la lista interna modificable de plataformas
+     */
     public List<Plataforma> getPlataformas() {
         return plataformas;
     }
 
+    /**
+     * Consulta lista interna modificable de trampas.
+     *
+     * @return la lista interna modificable de trampas
+     */
     public List<Trampa> getTrampas() {
         return trampas;
     }
 
+    /**
+     * Consulta lista interna modificable de proyectiles.
+     *
+     * @return la lista interna modificable de proyectiles
+     */
     public List<Proyectil> getProyectiles() {
         return proyectiles;
     }
 
+    /**
+     * Consulta lista interna modificable de puntos de control.
+     *
+     * @return la lista interna modificable de puntos de control
+     */
     public List<PuntoControl> getPuntosControl() {
         return puntosControl;
     }
 
+    /**
+     * Consulta lista interna modificable de objetos recogibles.
+     *
+     * @return la lista interna modificable de objetos recogibles
+     */
     public List<ObjetoRecogible> getObjetoRecogibles() {
         return objetos;
     }
 
+    /**
+     * Comprueba si el cuerpo completo de un jugador vivo está dentro de la arena.
+     *
+     * @return {@code true} si el jugador está contenido en la arena
+     */
     public boolean jugadorEstaEnArenaArghon() {
         if (jugador == null || jugador.estaMuerto()) {
             return false;
@@ -287,6 +392,11 @@ public class Nivel {
         return arena.contains(jugador.obtenerLimites());
     }
 
+    /**
+     * Busca al jefe entre los enemigos del nivel.
+     *
+     * @return Arghon, o {@code null} si no está en la colección
+     */
     public Arghon getArghon() {
         for (Enemigo enemigo : enemigos) {
             if (enemigo instanceof Arghon) {
@@ -296,10 +406,20 @@ public class Nivel {
         return null;
     }
 
+    /**
+     * Consulta ancho en píxeles.
+     *
+     * @return el ancho en píxeles
+     */
     public int getAncho() {
         return ancho;
     }
 
+    /**
+     * Consulta altura en píxeles.
+     *
+     * @return la altura en píxeles
+     */
     public int getAlto() {
         return alto;
     }

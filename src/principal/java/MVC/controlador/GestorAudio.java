@@ -18,6 +18,13 @@ import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+/**
+ * Administra la música y los efectos MP3 guardados en el directorio de recursos {@code /sonidos/}.
+ * Procesa las solicitudes en un único hilo auxiliar y reutiliza los clips cargados.
+ * Implementa {@link AutoCloseable} para liberar los recursos de audio.
+ *
+ * @author Brayan Estiven Ortega Soto
+ */
 public class GestorAudio implements AutoCloseable {
     
     private final ExecutorService tareas = Executors.newSingleThreadExecutor(tarea -> {
@@ -30,11 +37,22 @@ public class GestorAudio implements AutoCloseable {
     private String musicaActual;
     private boolean pausada;
 
+    /**
+     * Encola una tarea de audio si el gestor todavía acepta solicitudes.
+     *
+     * @param tarea operación que debe ejecutarse en el hilo de audio
+     */
     private synchronized void ejecutar(Runnable tarea) {
         if (tareas.isShutdown()) return;
         tareas.execute(tarea);
     }
 
+    /**
+     * Solicita la reproducción de un efecto desde el inicio; lo ignora mientras el audio está pausado.
+     * Reutilizar el mismo archivo reinicia su clip.
+     *
+     * @param archivo nombre del archivo MP3 dentro de {@code /sonidos/}; los valores nulos o en blanco se ignoran
+     */
     public void efecto(String archivo) {
         if (archivo == null || archivo.isBlank()) return;
         ejecutar(() -> {
@@ -47,6 +65,12 @@ public class GestorAudio implements AutoCloseable {
         });
     }
 
+    /**
+     * Solicita música en bucle y detiene la pista anterior si cambia el archivo.
+     * Si la pista solicitada ya es la actual, conserva su reproducción.
+     *
+     * @param archivo nombre del archivo MP3 dentro de {@code /sonidos/}; {@code null} detiene la música y los nombres en blanco se ignoran
+     */
     public void musica(String archivo) {
         if (archivo != null && archivo.isBlank()) return;
         ejecutar(() -> {
@@ -62,6 +86,11 @@ public class GestorAudio implements AutoCloseable {
         });
     }
 
+    /**
+     * Detiene todos los clips al pausar y reanuda únicamente la música al continuar.
+     *
+     * @param valor {@code true} para pausar; {@code false} para reanudar la música
+     */
     public void pausar(boolean valor) {
         ejecutar(() -> {
             if (pausada == valor) return;
@@ -77,6 +106,9 @@ public class GestorAudio implements AutoCloseable {
         });
     }
 
+    /**
+     * Detiene todos los clips, borra la selección de música y desactiva la pausa.
+     */
     public void detenerTodo() {
         ejecutar(() -> {
             for (Clip clip : clips.values()) {
@@ -87,6 +119,13 @@ public class GestorAudio implements AutoCloseable {
         });
     }
 
+    /**
+     * Carga y decodifica un MP3 a PCM, o reutiliza su clip almacenado.
+     * Registra los archivos fallidos para no volver a intentar cargarlos.
+     *
+     * @param archivo nombre del archivo MP3 dentro de {@code /sonidos/}
+     * @return el clip preparado, o {@code null} si la carga falla o ya había fallado
+     */
     private Clip cargar(String archivo) {
         if (clips.containsKey(archivo)) return clips.get(archivo);
         if (fallidos.contains(archivo)) return null;
@@ -125,6 +164,10 @@ public class GestorAudio implements AutoCloseable {
         }
     }
 
+    /**
+     * Encola el cierre de los clips y deja de aceptar tareas nuevas.
+     * Las tareas ya enviadas terminan antes de liberar los clips; el método no espera su finalización.
+     */
     @Override
     public synchronized void close() {
         if (tareas.isShutdown()) return;
