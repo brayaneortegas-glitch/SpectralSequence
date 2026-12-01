@@ -4,6 +4,7 @@ import MVC.controlador.ControladorJuego;
 import MVC.modelo.partida.GestorPartidas;
 import MVC.modelo.partida.Partida;
 import MVC.vista.PanelDerrota;
+import MVC.vista.PanelHistorial;
 import MVC.vista.PanelVictoria;
 import MVC.vista.PanelPortada;
 import MVC.vista.VentanaPrincipal;
@@ -34,6 +35,16 @@ public class PruebaFinPartida {
                     gestor.cargar();
                     if (gestor.getHistorial().size() != 2) {
                         throw new AssertionError("El historial debe contener dos partidas");
+                    }
+                    PanelHistorial panel = new PanelHistorial(null, gestor.getHistorial());
+                    JTable tabla = buscarTabla(panel);
+                    if (tabla == null || tabla.getRowCount() != 2
+                            || !"Luis".equals(tabla.getValueAt(0, 0))
+                            || !"DERROTA".equals(tabla.getValueAt(0, 3))
+                            || !"Yahir".equals(tabla.getValueAt(1, 0))
+                            || !"VICTORIA".equals(tabla.getValueAt(1, 3))
+                            || tabla.isCellEditable(0, 0)) {
+                        throw new AssertionError("El historial debe mostrar los resultados del más reciente al más antiguo");
                     }
                 } catch (IOException error) {
                     throw new IllegalStateException(error);
@@ -84,12 +95,31 @@ public class PruebaFinPartida {
             throw new AssertionError("Datos inesperados en pantalla: " + etiquetas);
         }
 
+        List<JButton> botones = new ArrayList<>();
+        leerBotones(panel, botones);
+        JButton historial = buscarBoton(botones, "Ver Historial");
+        JButton volver = buscarBoton(botones, "");
+        if (historial.getActionListeners().length != 1) {
+            throw new AssertionError("El botón de historial debe tener una acción");
+        }
+
         if (ventana != null) {
             if (!automatico) {
                 JOptionPane.showMessageDialog(ventana, "Revisa el resultado de " + nombre
                     + ". Al aceptar se probará el botón de volver al inicio.");
             }
-            pulsarBotonVolver(panel);
+            historial.doClick();
+            if (!(ventana.getContentPane() instanceof PanelHistorial)) {
+                throw new AssertionError("El botón no abrió el historial");
+            }
+            botones.clear();
+            leerBotones(ventana.getContentPane(), botones);
+            buscarBoton(botones, "Volver").doClick();
+            if (!(ventana.getContentPane() instanceof PanelPortada)) {
+                throw new AssertionError("El historial no volvió a la portada");
+            }
+            ventana.mostrar(panel);
+            volver.doClick();
             if (!(ventana.getContentPane() instanceof PanelPortada)) {
                 throw new AssertionError("El botón no volvió a la portada");
             }
@@ -106,13 +136,40 @@ public class PruebaFinPartida {
         }
     }
 
-    private static void pulsarBotonVolver(Container panel) {
+    private static JTable buscarTabla(Container panel) {
         for (Component componente : panel.getComponents()) {
-            if (componente instanceof JButton boton) {
-                boton.doClick();
-            } else if (componente instanceof Container hijo) {
-                pulsarBotonVolver(hijo);
+            if (componente instanceof JTable tabla) return tabla;
+            if (componente instanceof Container hijo) {
+                JTable tabla = buscarTabla(hijo);
+                if (tabla != null) return tabla;
             }
         }
+        return null;
+    }
+
+    private static void leerBotones(Container panel, List<JButton> botones) {
+        for (Component componente : panel.getComponents()) {
+            if (componente instanceof JButton boton) {
+                botones.add(boton);
+            } else if (componente instanceof Container hijo) {
+                leerBotones(hijo, botones);
+            }
+        }
+    }
+
+    private static JButton buscarBoton(List<JButton> botones, String texto) {
+        JButton encontrado = null;
+        for (JButton boton : botones) {
+            if (texto.equals(boton.getText())) {
+                if (encontrado != null) {
+                    throw new AssertionError("Botón duplicado: " + texto);
+                }
+                encontrado = boton;
+            }
+        }
+        if (encontrado == null) {
+            throw new AssertionError("Falta el botón: " + texto);
+        }
+        return encontrado;
     }
 }
