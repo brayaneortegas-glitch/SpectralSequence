@@ -133,15 +133,12 @@ public class Arghon extends Enemigo {
         }
         double origenY = Math.max(0.0, jugador.obtenerY() - alturaLluvia);
 
-        double velocidadProyectil;
-        if (fase == Fase.FURIA) {
-            velocidadProyectil = furiaVelocidad;
-        } else {
-            velocidadProyectil = velocidadProyectil;
-        }
         lluviaX = inicioX;
         lluviaY = origenY;
         velocidadLluvia = velocidadProyectil;
+        if (fase == Fase.FURIA) {
+            velocidadLluvia = furiaVelocidad;
+        }
         emitirFila(nivel);
         filasPendientes = 2;
         esperaFila = intervaloFila;
