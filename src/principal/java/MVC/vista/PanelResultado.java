@@ -1,6 +1,10 @@
 package MVC.vista;
 
-import javax.swing.JPanel;
+import javax.swing.*;
+import java.awt.*;
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+import java.io.InputStream;
 
 /**
  * Clase abstracta que define el "contrato" común de las pantallas que muestran el
@@ -12,12 +16,40 @@ import javax.swing.JPanel;
  * {@code PanelResultado} (por ejemplo {@link VentanaPrincipal}) puede llamarlos sin saber si
  * tiene delante una victoria o una derrota. Eso es <b>polimorfismo</b> y <b>abstracción</b>.
  *
- * <p>No tiene código propio: solo extiende {@link JPanel} y obliga a las clases hijas a
+ * <p>Comparte el estilo del botón de historial y obliga a las clases hijas a
  * implementar los tres métodos. No se puede crear con {@code new PanelResultado()}.
  *
  * <p><b>Capa MVC:</b> Vista.
  */
 public abstract class PanelResultado extends JPanel {
+    protected void darEstiloHistorial(JButton historial, JButton volver) {
+        // Conserva las esquinas del botón original y repite su textura sin las letras.
+        Image original = ((ImageIcon) volver.getIcon()).getImage();
+        BufferedImage fondo = new BufferedImage(240, 32, BufferedImage.TYPE_INT_ARGB);
+        Graphics g = fondo.getGraphics();
+        for (int x = 0; x < 240; x += 8) {
+            g.drawImage(original, x, 0, x + 8, 32, 16, 0, 24, 40, this);
+        }
+        g.drawImage(original, 0, 0, 8, 32, 0, 0, 8, 40, this);
+        g.drawImage(original, 232, 0, 240, 32, 272, 0, 280, 40, this);
+        g.dispose();
+
+        historial.setIcon(new ImageIcon(fondo));
+        historial.setHorizontalTextPosition(SwingConstants.CENTER);
+        historial.setIconTextGap(0);
+        historial.setMargin(new Insets(0, 0, 0, 0));
+        historial.setBorder(BorderFactory.createEmptyBorder());
+        historial.setContentAreaFilled(false);
+        historial.setOpaque(false);
+        historial.setForeground(new Color(228, 220, 202));
+        historial.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        try (InputStream archivo = getClass().getResourceAsStream("/fuente/PixeloidMono.ttf")) {
+            if (archivo != null) historial.setFont(Font.createFont(Font.TRUETYPE_FONT, archivo).deriveFont(15f));
+        } catch (FontFormatException | IOException error) {
+            historial.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 15));
+        }
+    }
+
     /**
      * Muestra en pantalla el resultado de la partida que acaba de terminar.
      * Cada hija decide cómo dibujarlo (texto de victoria o de derrota).

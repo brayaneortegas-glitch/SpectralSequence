@@ -60,10 +60,11 @@ public class PanelDerrota extends PanelResultado {
 
         formulario = new FormularioDerrota();
         JPanel panelFormulario = formulario.getPanelPrincipal();
-        panelFormulario.setBounds(244, 204, 338, 328);
+        panelFormulario.setBounds(244, 204, 338, 286);
         add(panelFormulario);
 
         formulario.getBotonVolverInicio().addActionListener(e -> ventana.mostrar(new PanelPortada(ventana)));
+        darEstiloHistorial(formulario.getBotonHistorial(), formulario.getBotonVolverInicio());
         formulario.getBotonHistorial().addActionListener(e -> ventana.mostrarHistorial());
 
 

@@ -9,6 +9,9 @@ import java.util.List;
 
 public class PanelHistorial extends JPanel {
 
+    private final Image fondo = new ImageIcon(getClass().getResource(
+            "/imagenes/nivel/Nivel_fondo.png")).getImage();
+
     public PanelHistorial(VentanaPrincipal ventana, List<RegistroPartida> registros){
 
         setPreferredSize(new Dimension(800,600));
@@ -17,7 +20,13 @@ public class PanelHistorial extends JPanel {
 
         FormularioHistorial formulario = new FormularioHistorial();
         JPanel panelFormulario = formulario.getPanelPrincipal();
-        panelFormulario.setBounds(40, 40, 720, 520);
+        JLabel titulo = new JLabel("Historial de partidas", SwingConstants.CENTER);
+        titulo.setFont(formulario.getTablaHistorial().getFont().deriveFont(Font.BOLD, 32f));
+        titulo.setForeground(new Color(255, 220, 153));
+        titulo.setBounds(0, 50, 800, 60);
+        add(titulo);
+
+        panelFormulario.setBounds(66, 140, 668, 408);
         add(panelFormulario);
 
         String[] columnas = {"Jugador", "Puntos", "Tiempo", "Resultado", "Fecha"};
@@ -28,6 +37,8 @@ public class PanelHistorial extends JPanel {
             }
         };
         formulario.getTablaHistorial().setModel(modelo);
+
+        if (registros.isEmpty()) formulario.mostrarHistorialVacio();
 
         formulario.getBotonVolver().addActionListener(e -> ventana.mostrar(new PanelPortada(ventana)));
 
@@ -43,4 +54,11 @@ public class PanelHistorial extends JPanel {
 
     }
 
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        // Recorte central del escenario a escala doble para mantener el pixel art.
+        int ancho = fondo.getWidth(this) * 2;
+        g.drawImage(fondo, (getWidth() - ancho) / 2, 0, ancho, 600, this);
+    }
 }
