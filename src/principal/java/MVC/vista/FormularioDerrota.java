@@ -9,7 +9,7 @@ import javax.swing.*;
  * para volver al inicio. El constructor deja los paneles transparentes y el botón sin aspecto de botón.
  *
  * <p>Diferencia con {@link FormularioVictoria}: el método de las filas se llama
- * {@link #ponerFilaClasificacion} y no {@code setFilaClasificacion}.
+ * {@link #ponerFilaClasificacion} y no {@code establecerFilaClasificacion}.
  *
  * <p><b>Capa MVC:</b> Vista.
  */
@@ -113,21 +113,21 @@ public class FormularioDerrota {
     /**
      * @return el panel que contiene todo el formulario
      */
-    public JPanel getPanelPrincipal() {
+    public JPanel obtenerPanelPrincipal() {
         return panelPrincipal;
     }
 
     /**
      * @return el botón Volver al inicio
      */
-    public JButton getBotonVolverInicio() {
+    public JButton obtenerBotonVolverInicio() {
         return botonVolverInicio;
     }
 
     /**
      * @return el boton Ver Historial
      */
-    public JButton getBotonHistorial(){
+    public JButton obtenerBotonHistorial(){
 
         return botonHistorial;
     }
@@ -140,7 +140,7 @@ public class FormularioDerrota {
      * @param puntaje   puntaje ya convertido a texto
      * @param tiempo    tiempo ya convertido a texto (mm:ss)
      */
-    public void setDatos(String nombre, String resultado, String puntaje, String tiempo){
+    public void establecerDatos(String nombre, String resultado, String puntaje, String tiempo){
 
         valorJugador.setText(nombre);
         valorResultado.setText(resultado);

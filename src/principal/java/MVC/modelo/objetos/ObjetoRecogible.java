@@ -21,11 +21,11 @@ public class ObjetoRecogible extends Entidad {
         this.tipo = tipo;
     }
 
-    public int getId() {
+    public int obtenerIdentificador() {
         return id;
     }
 
-    public Tipo getTipo() {
+    public Tipo obtenerTipo() {
         return tipo;
     }
 

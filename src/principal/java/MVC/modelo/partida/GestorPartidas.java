@@ -57,7 +57,7 @@ public class GestorPartidas {
         historial.add(registro);
     }
 
-    public List<RegistroPartida> getHistorial() {
+    public List<RegistroPartida> obtenerHistorial() {
         return List.copyOf(historial);
     }
 

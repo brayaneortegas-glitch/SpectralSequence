@@ -74,7 +74,7 @@ public abstract class Personaje extends Entidad {
      *
      * @return los puntos de salud actuales
      */
-    public int getSalud() {
+    public int obtenerSalud() {
         return saludActual;
     }
 
@@ -83,7 +83,7 @@ public abstract class Personaje extends Entidad {
      *
      * @return la salud máxima
      */
-    public int getSaludMaxima() {
+    public int obtenerSaludMaxima() {
         return saludMaxima;
     }
 
@@ -99,7 +99,7 @@ public abstract class Personaje extends Entidad {
      *
      * @return la velocidad base en píxeles por segundo
      */
-    public double getVelocidad() {
+    public double obtenerVelocidad() {
         return velocidad;
     }
 
@@ -108,7 +108,7 @@ public abstract class Personaje extends Entidad {
      *
      * @return la orientación: -1 a la izquierda o 1 a la derecha
      */
-    public int getDireccion() {
+    public int obtenerDireccion() {
         return direccion;
     }
 
@@ -117,7 +117,7 @@ public abstract class Personaje extends Entidad {
      *
      * @param direccion orientación: -1 hacia la izquierda o 1 hacia la derecha
      */
-    public void setDireccion(int direccion) {
+    public void establecerDireccion(int direccion) {
         if (direccion == -1 || direccion == 1) {
             this.direccion = direccion;
         }

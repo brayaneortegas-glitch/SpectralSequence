@@ -18,8 +18,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class PruebaFinPartida {
-    public static void main(String[] args) throws Exception {
-        boolean automatico = args.length > 0 && args[0].equals("--automatico");
+    public static void main(String[] argumentos) throws Exception {
+        boolean automatico = argumentos.length > 0 && argumentos[0].equals("--automatico");
         Path historial = Files.createTempFile("prueba-fin-partida-", ".csv");
         try {
             SwingUtilities.invokeAndWait(() -> {
@@ -33,10 +33,10 @@ public class PruebaFinPartida {
                         if (ventana != null) ventana.dispose();
                     }
                     gestor.cargar();
-                    if (gestor.getHistorial().size() != 2) {
+                    if (gestor.obtenerHistorial().size() != 2) {
                         throw new AssertionError("El historial debe contener dos partidas");
                     }
-                    PanelHistorial panel = new PanelHistorial(null, gestor.getHistorial());
+                    PanelHistorial panel = new PanelHistorial(null, gestor.obtenerHistorial());
                     JTable tabla = buscarTabla(panel);
                     if (tabla == null || tabla.getRowCount() != 2
                             || !"Luis".equals(tabla.getValueAt(0, 0))

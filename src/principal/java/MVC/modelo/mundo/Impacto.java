@@ -29,7 +29,7 @@ public class Impacto {
      *
      * @return el proyectil asociado al impacto
      */
-    public Proyectil getProyectil() {
+    public Proyectil obtenerProyectil() {
         return proyectil;
     }
 
@@ -38,7 +38,7 @@ public class Impacto {
      *
      * @return el personaje alcanzado
      */
-    public Personaje getObjetivo() {
+    public Personaje obtenerObjetivo() {
         return objetivo;
     }
 }

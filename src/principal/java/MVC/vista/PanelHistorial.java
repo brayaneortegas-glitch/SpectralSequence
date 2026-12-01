@@ -19,9 +19,9 @@ public class PanelHistorial extends JPanel {
         setLayout(null);
 
         FormularioHistorial formulario = new FormularioHistorial();
-        JPanel panelFormulario = formulario.getPanelPrincipal();
+        JPanel panelFormulario = formulario.obtenerPanelPrincipal();
         JLabel titulo = new JLabel("Historial de partidas", SwingConstants.CENTER);
-        titulo.setFont(formulario.getTablaHistorial().getFont().deriveFont(Font.BOLD, 32f));
+        titulo.setFont(formulario.obtenerTablaHistorial().getFont().deriveFont(Font.BOLD, 32f));
         titulo.setForeground(new Color(255, 220, 153));
         titulo.setBounds(0, 50, 800, 60);
         add(titulo);
@@ -36,11 +36,11 @@ public class PanelHistorial extends JPanel {
                 return false;
             }
         };
-        formulario.getTablaHistorial().setModel(modelo);
+        formulario.obtenerTablaHistorial().setModel(modelo);
 
         if (registros.isEmpty()) formulario.mostrarHistorialVacio();
 
-        formulario.getBotonVolver().addActionListener(e -> ventana.mostrar(new PanelPortada(ventana)));
+        formulario.obtenerBotonVolver().addActionListener(e -> ventana.mostrar(new PanelPortada(ventana)));
 
         for (RegistroPartida registro : registros){
 

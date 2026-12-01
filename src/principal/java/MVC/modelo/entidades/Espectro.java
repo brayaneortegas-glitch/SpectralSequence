@@ -11,7 +11,7 @@ import java.awt.geom.Rectangle2D;
  *
  * @author Brayan Estiven Ortega Soto
  */
-public class Spectrum extends Enemigo {
+public class Espectro extends Enemigo {
     /** Etapas del ciclo de vida del enemigo. */
     public enum Estado {
         /** Primera vida del enemigo. */
@@ -52,7 +52,7 @@ public class Spectrum extends Enemigo {
      *
      * @param id identificador del enemigo
      * @param danio puntos de daño que causa el ataque
-     * @param cooldownAtaque intervalo entre ataques en segundos
+     * @param intervaloAtaque intervalo entre ataques en segundos
      * @param x coordenada horizontal en píxeles
      * @param y coordenada vertical en píxeles
      * @param ancho ancho en píxeles
@@ -61,10 +61,10 @@ public class Spectrum extends Enemigo {
      * @param rangoDeteccion distancia máxima de detección en píxeles
      * @param rangoAtaque distancia máxima de ataque en píxeles
      */
-    public Spectrum(int id, int danio, double cooldownAtaque, double x, double y,
+    public Espectro(int id, int danio, double intervaloAtaque, double x, double y,
                     int ancho, int alto, double velocidad, double rangoDeteccion,
                     double rangoAtaque) {
-        super(id, danio, cooldownAtaque, x, y, ancho, alto, SALUD_BASE, velocidad);
+        super(id, danio, intervaloAtaque, x, y, ancho, alto, SALUD_BASE, velocidad);
         this.rangoDeteccion = rangoDeteccion;
         this.velocidadRenacido = velocidad * MULTIPLICADOR_VELOCIDAD;
         this.rangoAtaque = rangoAtaque;
@@ -77,7 +77,7 @@ public class Spectrum extends Enemigo {
      *
      * @return el estado actual del ciclo de vida
      */
-    public Estado getEstado() {
+    public Estado obtenerEstado() {
         return estado;
     }
 
@@ -106,9 +106,9 @@ public class Spectrum extends Enemigo {
      */
     @Override
     public Rectangle2D obtenerLimitesImpacto() {
-        return new Rectangle2D.Double(getX() + getAncho() * IMPACTO_X,
-                getY() + getAlto() * IMPACTO_Y,
-                getAncho() * IMPACTO_ANCHO, getAlto() * IMPACTO_ALTO);
+        return new Rectangle2D.Double(obtenerX() + obtenerAncho() * IMPACTO_X,
+                obtenerY() + obtenerAlto() * IMPACTO_Y,
+                obtenerAncho() * IMPACTO_ANCHO, obtenerAlto() * IMPACTO_ALTO);
     }
 
     /**
@@ -138,10 +138,10 @@ public class Spectrum extends Enemigo {
      *
      * @param jugador jugador con el que interactúa el enemigo o el escenario
      * @param nivel nivel que contiene los elementos del juego
-     * @param dt tiempo transcurrido en segundos
+     * @param segundosTranscurridos tiempo transcurrido en segundos
      */
-    public void perseguir(Jugador jugador, Nivel nivel, double dt) {
-        if (dt <= 0.0 || !Double.isFinite(dt)) {
+    public void perseguir(Jugador jugador, Nivel nivel, double segundosTranscurridos) {
+        if (segundosTranscurridos <= 0.0 || !Double.isFinite(segundosTranscurridos)) {
             return;
         }
         if (!detectar(jugador)) {
@@ -156,17 +156,17 @@ public class Spectrum extends Enemigo {
             return;
         }
         if (dx > 0.0) {
-            setDireccion(1);
+            establecerDireccion(1);
         } else if (dx < 0.0) {
-            setDireccion(-1);
+            establecerDireccion(-1);
         }
         double velocidad;
         if (estado == Estado.RENACIDO) {
             velocidad = velocidadRenacido;
         } else {
-            velocidad = getVelocidad();
+            velocidad = obtenerVelocidad();
         }
-        double paso = Math.min(velocidad * dt, restante);
+        double paso = Math.min(velocidad * segundosTranscurridos, restante);
         moverSinAtravesar(dx / longitud * paso, nivel);
         moverVertical(dy / longitud * paso, nivel);
     }
@@ -178,14 +178,14 @@ public class Spectrum extends Enemigo {
      * @param nivel nivel que contiene los elementos del juego
      */
     private void moverVertical(double paso, Nivel nivel) {
-        double destino = Math.max(0.0, Math.min(getY() + paso, nivel.getAlto() - getAlto()));
+        double destino = Math.max(0.0, Math.min(obtenerY() + paso, nivel.obtenerAlto() - obtenerAlto()));
         Rectangle2D cuerpo = obtenerLimites();
-        for (Enemigo enemigo : nivel.getEnemigos()) {
+        for (Enemigo enemigo : nivel.obtenerEnemigos()) {
             if (enemigo != this && enemigo.estaVivo()) {
                 destino = limitarVertical(cuerpo, enemigo.obtenerLimites(), destino, paso, SEPARACION_ENEMIGOS);
             }
         }
-        establecerPosicion(getX(), destino);
+        establecerPosicion(obtenerX(), destino);
     }
 
     /**
@@ -202,10 +202,10 @@ public class Spectrum extends Enemigo {
                                    double destino, double paso, double margen) {
         if (cuerpo.getMaxX() <= obstaculo.getMinX() || cuerpo.getMinX() >= obstaculo.getMaxX()) return destino;
         if (paso > 0 && cuerpo.getMaxY() <= obstaculo.getMinY()) {
-            return Math.min(destino, Math.max(getY(), obstaculo.getMinY() - getAlto() - margen));
+            return Math.min(destino, Math.max(obtenerY(), obstaculo.getMinY() - obtenerAlto() - margen));
         }
         if (paso < 0 && cuerpo.getMinY() >= obstaculo.getMaxY()) {
-            return Math.max(destino, Math.min(getY(), obstaculo.getMaxY() + margen));
+            return Math.max(destino, Math.min(obtenerY(), obstaculo.getMaxY() + margen));
         }
         return destino;
     }
@@ -220,16 +220,16 @@ public class Spectrum extends Enemigo {
         if (desplazamiento == 0.0) {
             return;
         }
-        double destinoX = Math.max(0.0, Math.min(getX() + desplazamiento,
-                nivel.getAncho() - getAncho()));
+        double destinoX = Math.max(0.0, Math.min(obtenerX() + desplazamiento,
+                nivel.obtenerAncho() - obtenerAncho()));
         Rectangle2D cuerpo = obtenerLimites();
-        for (Enemigo enemigo : nivel.getEnemigos()) {
+        for (Enemigo enemigo : nivel.obtenerEnemigos()) {
             if (enemigo != this && enemigo.estaVivo()) {
                 destinoX = limitarContra(cuerpo, enemigo.obtenerLimites(), destinoX,
                         desplazamiento, SEPARACION_ENEMIGOS);
             }
         }
-        establecerPosicion(destinoX, getY());
+        establecerPosicion(destinoX, obtenerY());
     }
 
     /**
@@ -249,12 +249,12 @@ public class Spectrum extends Enemigo {
         }
 
         if (desplazamiento > 0.0 && cuerpo.getMaxX() <= obstaculo.getMinX()) {
-            double limite = obstaculo.getMinX() - getAncho() - separacion;
-            return Math.min(destinoX, Math.max(getX(), limite));
+            double limite = obstaculo.getMinX() - obtenerAncho() - separacion;
+            return Math.min(destinoX, Math.max(obtenerX(), limite));
         }
         if (desplazamiento < 0.0 && cuerpo.getMinX() >= obstaculo.getMaxX()) {
             double limite = obstaculo.getMaxX() + separacion;
-            return Math.max(destinoX, Math.min(getX(), limite));
+            return Math.max(destinoX, Math.min(obtenerX(), limite));
         }
         return destinoX;
     }
@@ -287,16 +287,16 @@ public class Spectrum extends Enemigo {
         double dx = 0.0;
         double dy = 0.0;
 
-        if (getX() + getAncho() < jugador.getX()) {
-            dx = jugador.getX() - (getX() + getAncho());
-        } else if (jugador.getX() + jugador.getAncho() < getX()) {
-            dx = getX() - (jugador.getX() + jugador.getAncho());
+        if (obtenerX() + obtenerAncho() < jugador.obtenerX()) {
+            dx = jugador.obtenerX() - (obtenerX() + obtenerAncho());
+        } else if (jugador.obtenerX() + jugador.obtenerAncho() < obtenerX()) {
+            dx = obtenerX() - (jugador.obtenerX() + jugador.obtenerAncho());
         }
 
-        if (getY() + getAlto() < jugador.getY()) {
-            dy = jugador.getY() - (getY() + getAlto());
-        } else if (jugador.getY() + jugador.getAlto() < getY()) {
-            dy = getY() - (jugador.getY() + jugador.getAlto());
+        if (obtenerY() + obtenerAlto() < jugador.obtenerY()) {
+            dy = jugador.obtenerY() - (obtenerY() + obtenerAlto());
+        } else if (jugador.obtenerY() + jugador.obtenerAlto() < obtenerY()) {
+            dy = obtenerY() - (jugador.obtenerY() + jugador.obtenerAlto());
         }
 
         return Math.hypot(dx, dy);
@@ -343,8 +343,8 @@ public class Spectrum extends Enemigo {
         }
         if (calcularDistancia(jugador) <= rangoAtaque + TOLERANCIA_DISTANCIA) {
             ataqueRestante = DURACION_ATAQUE;
-            jugador.recibirDanio(getDanio());
-            reiniciarCooldown();
+            jugador.recibirDanio(obtenerDanio());
+            reiniciarEspera();
         }
     }
 
@@ -352,20 +352,20 @@ public class Spectrum extends Enemigo {
      * Actualiza animaciones y procesa la persecución, el ataque o la espera para renacer.
      * Ignora tiempos no positivos o no finitos.
      *
-     * @param dt tiempo transcurrido en segundos
+     * @param segundosTranscurridos tiempo transcurrido en segundos
      * @param jugador jugador con el que interactúa el enemigo o el escenario
      * @param nivel nivel que contiene los elementos del juego
      */
     @Override
-    public void actualizar(double dt, Jugador jugador, Nivel nivel) {
-        if (dt <= 0.0 || !Double.isFinite(dt)) return;
-        ataqueRestante = Math.max(0.0, ataqueRestante - dt);
-        heridaRestante = Math.max(0.0, heridaRestante - dt);
+    public void actualizar(double segundosTranscurridos, Jugador jugador, Nivel nivel) {
+        if (segundosTranscurridos <= 0.0 || !Double.isFinite(segundosTranscurridos)) return;
+        ataqueRestante = Math.max(0.0, ataqueRestante - segundosTranscurridos);
+        heridaRestante = Math.max(0.0, heridaRestante - segundosTranscurridos);
         if (estado == Estado.ELIMINADO) {
             return;
         }
         if (estado == Estado.PENDIENTE) {
-            segundosParaRenacer -= dt;
+            segundosParaRenacer -= segundosTranscurridos;
             if (segundosParaRenacer <= 0.0 && jugador != null && jugador.estaVivo()) {
                 Point2D.Double pos = nivel.buscarPosicion(jugador, this);
                 if (pos != null) {
@@ -374,9 +374,9 @@ public class Spectrum extends Enemigo {
             }
             return;
         }
-        actualizarCooldown(dt);
+        actualizarEspera(segundosTranscurridos);
         if (detectar(jugador)) {
-            perseguir(jugador, nivel, dt);
+            perseguir(jugador, nivel, segundosTranscurridos);
             atacar(jugador, nivel);
         }
     }

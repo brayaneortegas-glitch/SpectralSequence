@@ -35,7 +35,7 @@ import java.io.IOException;
  *
  * <p><b>Seguridad entre hilos:</b> la lógica (hilo de {@link CicloJuego}) y el dibujo (hilo de Swing) usan el
  * mismo {@link Nivel}. Por eso {@link #paintComponent(Graphics)} dibuja dentro de
- * {@code synchronized (controlador.getNivel())}: así no se recorren las listas (enemigos, proyectiles) mientras
+ * {@code synchronized (controlador.obtenerNivel())}: así no se recorren las listas (enemigos, proyectiles) mientras
  * el otro hilo las modifica, lo que causaría una {@code ConcurrentModificationException}.
  *
  * <p><b>Orden de dibujado</b> (de atrás hacia adelante): cielo, nubes, neblina, catedral, ruinas, plataformas del
@@ -79,7 +79,7 @@ public class PanelJuego extends JPanel {
      */
     private final Image plataformas = imagen("nivel/Nivel_plataformas.png");
     /**
-     * Hoja de sprites (varios cuadros en una sola imagen) de Ian caminando. Las demás hojas de Ian siguen el
+     * Hoja de imágenes (varios cuadros en una sola imagen) de Ian caminando. Las demás hojas de Ian siguen el
      * mismo patrón de nombre: reposo, salto, disparar y daño, cada una con su versión "poder".
      */
     private final Image ian = imagen("animaciones/ian-juego/Ian_caminar.png");
@@ -202,7 +202,7 @@ public class PanelJuego extends JPanel {
     private int camaraX;
     /**
      * Número del cuadro de animación actual. Se calcula con el reloj ({@link System#nanoTime()}) y todas las
-     * hojas de sprites lo usan para saber qué cuadro dibujar. Si la partida está en pausa no se actualiza,
+     * hojas de imágenes lo usan para saber qué cuadro dibujar. Si la partida está en pausa no se actualiza,
      * así las animaciones se congelan.
      */
     private int cuadro;
@@ -244,7 +244,7 @@ public class PanelJuego extends JPanel {
         pausa.setBounds(0,0,800,600);
         pausa.setVisible(false);
         add(pausa);
-        pausa.getBotonContinuar().addActionListener(e -> {
+        pausa.obtenerBotonContinuar().addActionListener(e -> {
 
             controlador.enviarOrden(controlador::alternarPausa);
             requestFocusInWindow();
@@ -303,8 +303,8 @@ public class PanelJuego extends JPanel {
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        synchronized (controlador.getNivel()) {
-            dibujarJuego(g, controlador.getNivel());
+        synchronized (controlador.obtenerNivel()) {
+            dibujarJuego(g, controlador.obtenerNivel());
         }
     }
 
@@ -326,21 +326,21 @@ public class PanelJuego extends JPanel {
      * <li>Por último muestra u oculta la pausa según {@code partida.estaPausada()}.</li>
      * </ol>
      *
-     * <p><b>Qué hoja de sprites se usa:</b> para el Espectro se parte de reposo y se reemplaza por atacando, o
+     * <p><b>Qué hoja de imágenes se usa:</b> para el Espectro se parte de reposo y se reemplaza por atacando, o
      * herido (si está renacido se usa la variante renacida). Para Arghon se usa la de furia si su fase es
      * {@code FURIA}. Para Ian cada {@code if} posterior reemplaza al anterior, así que la prioridad final es:
      * <b>daño &gt; disparar &gt; salto &gt; caminar &gt; reposo</b>, y siempre con la versión "poder" si el poder está activo.
      * Ian se considera caminando si su X cambió respecto al cuadro anterior, y en el aire si su Y cambió.
      *
-     * <p>Los proyectiles enemigos se dibujan con sprite; los de Ian siguen como rectángulos amarillos.
+     * <p>Los proyectiles enemigos se dibujan con imagen; los de Ian siguen como rectángulos amarillos.
      *
      * @param g     contexto gráfico de la pantalla
      * @param nivel  nivel actual, con todas sus entidades
      */
     private void dibujarJuego(Graphics g, Nivel nivel) {
-        Jugador jugador = nivel.getJugador();
-        Partida partida = controlador.getPartida();
-        camaraX = Math.max(0, Math.min((int) jugador.getX() - 400, nivel.getAncho() - 800));
+        Jugador jugador = nivel.obtenerJugador();
+        Partida partida = controlador.obtenerPartida();
+        camaraX = Math.max(0, Math.min((int) jugador.obtenerX() - 400, nivel.obtenerAncho() - 800));
         dibujarCapa(g, cielo, 0.1);
         dibujarNube(g, nube1, 240, 52, 50, 12, 100);
         dibujarNube(g, nube2, 168, 40, 110, 8, 450);
@@ -350,22 +350,22 @@ public class PanelJuego extends JPanel {
         dibujarCapa(g, catedral, 0.3);
         dibujarCapa(g, ruinas, 0.6);
         Graphics mundo = g.create();
-        mundo.translate(-camaraX, 600 - nivel.getAlto());
-        mundo.drawImage(plataformas, 0, 0, nivel.getAncho(), nivel.getAlto(), this);
+        mundo.translate(-camaraX, 600 - nivel.obtenerAlto());
+        mundo.drawImage(plataformas, 0, 0, nivel.obtenerAncho(), nivel.obtenerAlto(), this);
 
-        for (Trampa trampa : nivel.getTrampas()) rectangulo(mundo, trampa, Color.RED);
-        for (PuntoControl punto : nivel.getPuntosControl()) {
-            mundo.setColor(punto.getNumero() <= partida.getPuntoControlActual() ? Color.GREEN : Color.GRAY);
-            mundo.drawRect((int) punto.getX(), (int) punto.getY(), punto.getAncho(), punto.getAlto());
+        for (Trampa trampa : nivel.obtenerTrampas()) rectangulo(mundo, trampa, Color.RED);
+        for (PuntoControl punto : nivel.obtenerPuntosControl()) {
+            mundo.setColor(punto.obtenerNumero() <= partida.obtenerPuntoControlActual() ? Color.GREEN : Color.GRAY);
+            mundo.drawRect((int) punto.obtenerX(), (int) punto.obtenerY(), punto.obtenerAncho(), punto.obtenerAlto());
         }
         if (!partida.estaPausada()) cuadro = (int) ((System.nanoTime() / 120_000_000L) % 120);
-        for (ObjetoRecogible objeto : nivel.getObjetoRecogibles()) {
+        for (ObjetoRecogible objeto : nivel.obtenerObjetosRecogibles()) {
             if (objeto.estaDisponible()) {
-                boolean esVida = objeto.getTipo() == ObjetoRecogible.Tipo.VIDA;
+                boolean esVida = objeto.obtenerTipo() == ObjetoRecogible.Tipo.VIDA;
                 dibujarFicha(mundo, objeto, esVida ? vida : exodo, esVida ? 22 : 24, cuadro, false);
             }
         }
-        for (Enemigo enemigo : nivel.getEnemigos()) {
+        for (Enemigo enemigo : nivel.obtenerEnemigos()) {
             if (enemigo.estaVivo()) {
                 boolean esJefe = enemigo instanceof Arghon;
                 //dibujarFicha(mundo, enemigo, esJefe ? jefe : espectro, esJefe ? 128 : 48, cuadro, false);
@@ -373,25 +373,25 @@ public class PanelJuego extends JPanel {
                 if (esJefe){
 
                     Arghon arghon = (Arghon) enemigo;
-                    Image hojajefe = jefe;
+                    Image hojaJefe = jefe;
 
-                    if (arghon.getFase() == Arghon.Fase.FURIA){
+                    if (arghon.obtenerFase() == Arghon.Fase.FURIA){
 
-                        hojajefe = jefeFuria;
+                        hojaJefe = jefeFuria;
                     }
 
-                    dibujarAnclado(mundo, enemigo, hojajefe,128,64, 116, 2, cuadro, false);
+                    dibujarAnclado(mundo, enemigo, hojaJefe,128,64, 116, 2, cuadro, false);
 
                 }else {
 
-                    Spectrum espectroActual = (Spectrum) enemigo;
+                    Espectro espectroActual = (Espectro) enemigo;
                     Image hojaEspectro = espectro;
-                    if (espectroActual.getEstado() == Spectrum.Estado.RENACIDO){
+                    if (espectroActual.obtenerEstado() == Espectro.Estado.RENACIDO){
 
                         hojaEspectro = espectroRenacido;
 
                     }
-                    boolean renacido = espectroActual.getEstado() == Spectrum.Estado.RENACIDO;
+                    boolean renacido = espectroActual.obtenerEstado() == Espectro.Estado.RENACIDO;
 
                     if (espectroActual.estaAtacando()){
 
@@ -414,18 +414,18 @@ public class PanelJuego extends JPanel {
                         hojaEspectro = espectroDanoRenacido;
                     }
 
-                    dibujarAnclado(mundo, enemigo, hojaEspectro, 48,24,46,2, cuadro, enemigo.getDireccion() > 0);
+                    dibujarAnclado(mundo, enemigo, hojaEspectro, 48,24,46,2, cuadro, enemigo.obtenerDireccion() > 0);
 
                 }
             }
         }
-        //for (Proyectil bala : nivel.getProyectiles()) rectangulo(mundo, bala,
-               // bala.getOrigen() == Proyectil.Origen.JUGADOR ? Color.YELLOW : Color.ORANGE);
-        //dibujarFicha(mundo, jugador, jugador.isPoderActivo() ? poder : ian, 80, cuadro, jugador.getDireccion() < 0);
+        //for (Proyectil bala : nivel.obtenerProyectiles()) rectangulo(mundo, bala,
+               // bala.obtenerOrigen() == Proyectil.Origen.JUGADOR ? Color.YELLOW : Color.ORANGE);
+        //dibujarFicha(mundo, jugador, jugador.tienePoderActivo() ? poder : ian, 80, cuadro, jugador.obtenerDireccion() < 0);
 
-        for (Proyectil bala : nivel.getProyectiles()){
+        for (Proyectil bala : nivel.obtenerProyectiles()){
 
-            if (bala.getOrigen() == Proyectil.Origen.ENEMIGO){
+            if (bala.obtenerOrigen() == Proyectil.Origen.ENEMIGO){
 
                 dibujarAnclado(mundo, bala, lluvia,24, 12, 45, 2.5, cuadro, false);
 
@@ -440,7 +440,7 @@ public class PanelJuego extends JPanel {
 
         }
 
-        boolean seMueve = jugador.getX() != ianXAnterior;
+        boolean seMueve = jugador.obtenerX() != ianXAnterior;
 
         Image hojaIan = ianReposo;
         if (seMueve){
@@ -448,24 +448,24 @@ public class PanelJuego extends JPanel {
             hojaIan = ian;
 
         }
-        if (jugador.isPoderActivo()){
+        if (jugador.tienePoderActivo()){
 
             hojaIan = poderReposo;
 
 
         }
-        if (jugador.isPoderActivo() && seMueve){
+        if (jugador.tienePoderActivo() && seMueve){
 
             hojaIan = poder;
         }
 
-        boolean enAire = jugador.getY() != ianYAnterior;
+        boolean enAire = jugador.obtenerY() != ianYAnterior;
 
         if (enAire){
 
             hojaIan = ianSalto;
         }
-        if (enAire && jugador.isPoderActivo()){
+        if (enAire && jugador.tienePoderActivo()){
 
             hojaIan = poderSalto;
 
@@ -479,7 +479,7 @@ public class PanelJuego extends JPanel {
 
         }
 
-        if (jugador.estaDisparando() && jugador.isPoderActivo()){
+        if (jugador.estaDisparando() && jugador.tienePoderActivo()){
 
             hojaIan = poderDisparar;
 
@@ -490,14 +490,14 @@ public class PanelJuego extends JPanel {
             hojaIan = ianDano;
         }
 
-        if (jugador.estaHerido() && jugador.isPoderActivo()){
+        if (jugador.estaHerido() && jugador.tienePoderActivo()){
 
             hojaIan = poderDano;
         }
 
-        dibujarAnclado(mundo, jugador, hojaIan, 80, 28, 62,1,  cuadro, jugador.getDireccion() < 0);
-        ianXAnterior = jugador.getX();
-        ianYAnterior = jugador.getY();
+        dibujarAnclado(mundo, jugador, hojaIan, 80, 28, 62,1,  cuadro, jugador.obtenerDireccion() < 0);
+        ianXAnterior = jugador.obtenerX();
+        ianYAnterior = jugador.obtenerY();
 
         mundo.dispose();
         dibujarCeniza(g);
@@ -505,21 +505,21 @@ public class PanelJuego extends JPanel {
         g.setColor(Color.BLACK);
         //g.fillRect(0, 0, getWidth(), 32);
         g.setColor(Color.WHITE);
-        //g.drawString(partida.getNombreJugador() + "     Vidas: " + partida.getVidas() + "     Salud: " + jugador.getSalud()
-       //         + "     Puntos: " + partida.getPuntaje() + "     Tiempo: " + partida.getSegundosJugados()
-         //       + " s     Poder: " + jugador.getCargaPoder() + "/7", 14, 21);
+        //g.drawString(partida.obtenerNombreJugador() + "     Vidas: " + partida.obtenerVidas() + "     Salud: " + jugador.obtenerSalud()
+       //         + "     Puntos: " + partida.obtenerPuntaje() + "     Tiempo: " + partida.obtenerSegundosJugados()
+         //       + " s     Poder: " + jugador.obtenerCargaPoder() + "/7", 14, 21);
 
-        indicadores.dibujar(g,jugador.getSalud(), jugador.getCargaPoder(), partida.getVidas());
-        indicadores.dibujarTexto(g, partida.getPuntaje(), partida.getSegundosJugados());
+        indicadores.dibujar(g,jugador.obtenerSalud(), jugador.obtenerCargaPoder(), partida.obtenerVidas());
+        indicadores.dibujarTexto(g, partida.obtenerPuntaje(), partida.obtenerSegundosJugados());
 
-        for (Enemigo enemigo : nivel.getEnemigos()){
+        for (Enemigo enemigo : nivel.obtenerEnemigos()){
 
             if (enemigo instanceof Arghon){
 
                 Arghon jefeActual = (Arghon) enemigo;
                 if (jefeActual.estaEnCombate() && jefeActual.estaVivo()){
 
-                    indicadores.dibujarBarraJefe(g, jefeActual.getSalud(), jefeActual.getSaludMaxima(), cuadro);
+                    indicadores.dibujarBarraJefe(g, jefeActual.obtenerSalud(), jefeActual.obtenerSaludMaxima(), cuadro);
 
                 }
 
@@ -607,11 +607,11 @@ public class PanelJuego extends JPanel {
      */
     private void rectangulo(Graphics g, Entidad entidad, Color color) {
         g.setColor(color);
-        g.fillRect((int) entidad.getX(), (int) entidad.getY(), entidad.getAncho(), entidad.getAlto());
+        g.fillRect((int) entidad.obtenerX(), (int) entidad.obtenerY(), entidad.obtenerAncho(), entidad.obtenerAlto());
     }
 
     /**
-     * Dibuja un cuadro de una hoja de sprites <b>estirándolo al tamaño de la caja de colisión</b> de la entidad
+     * Dibuja un cuadro de una hoja de imágenes <b>estirándolo al tamaño de la caja de colisión</b> de la entidad
      * (se usa para objetos recogibles). El cuadro se elige con
      * {@code cuadro % (anchoHoja / anchoCelda) * anchoCelda}: el módulo hace que la animación vuelva al
      * primer cuadro después del último. Si {@code voltear} es verdadero se intercambian el borde izquierdo y
@@ -619,22 +619,22 @@ public class PanelJuego extends JPanel {
      *
      * @param g          contexto gráfico (el del mundo)
      * @param entidad     entidad que da la posición y el tamaño
-     * @param hoja        hoja de sprites con todos los cuadros en fila
+     * @param hoja        hoja de imágenes con todos los cuadros en fila
      * @param anchoCelda  ancho de un cuadro de la hoja, en píxeles
      * @param cuadro      número de cuadro de animación actual
      * @param voltear     {@code true} para dibujar la imagen reflejada
      */
     private void dibujarFicha(Graphics g, Entidad entidad, Image hoja, int anchoCelda, int cuadro, boolean voltear) {
         int origen = cuadro % (hoja.getWidth(this) / anchoCelda) * anchoCelda;
-        int x = (int) entidad.getX();
-        int y = (int) entidad.getY();
-        int fin = x + entidad.getAncho();
-        g.drawImage(hoja, voltear ? fin : x, y, voltear ? x : fin, y + entidad.getAlto(),
+        int x = (int) entidad.obtenerX();
+        int y = (int) entidad.obtenerY();
+        int fin = x + entidad.obtenerAncho();
+        g.drawImage(hoja, voltear ? fin : x, y, voltear ? x : fin, y + entidad.obtenerAlto(),
                 origen, 0, origen + anchoCelda, hoja.getHeight(this), this);
     }
 
     /**
-     * Dibuja un sprite <b>anclado a los pies</b> de la entidad, con una escala. A diferencia de
+     * Dibuja un imagen <b>anclado a los pies</b> de la entidad, con una escala. A diferencia de
      * {@link #dibujarFicha}, no estira la imagen a la caja de colisión: la dibuja con su tamaño real por
      * {@code escala}, y la coloca de modo que el punto de la imagen {@code (anclaX, anclaY)} caiga justo en
      * el centro de la base de la caja de colisión (los "pies").
@@ -643,13 +643,13 @@ public class PanelJuego extends JPanel {
      * es {@code pieX - anclaX * escala}, {@code pieY - anclaY * escala}. Si se voltea, el ancla se mide desde
      * el otro lado ({@code anchoCelda - anclaX}) para que los pies no se muevan al reflejar.
      *
-     * <p>Es útil para sprites cuyo dibujo es más grande que su caja de colisión (Ian, Arghon, Espectro,
-     * proyectiles de Arghon). Para ajustar la posición de un sprite se cambian {@code anclaX}/{@code anclaY};
+     * <p>Es útil para imágenes cuyo dibujo es más grande que su caja de colisión (Ian, Arghon, Espectro,
+     * proyectiles de Arghon). Para ajustar la posición de un imagen se cambian {@code anclaX}/{@code anclaY};
      * para cambiar su tamaño, {@code escala}.
      *
      * @param g          contexto gráfico (el del mundo)
      * @param entidad     entidad cuya caja de colisión da la posición de los pies
-     * @param hoja        hoja de sprites con todos los cuadros en fila
+     * @param hoja        hoja de imágenes con todos los cuadros en fila
      * @param anchoCelda  ancho de un cuadro de la hoja, en píxeles
      * @param anclaX      columna del punto de anclaje dentro del cuadro, en píxeles de la imagen
      * @param anclaY      fila del punto de anclaje dentro del cuadro, en píxeles de la imagen
@@ -659,8 +659,8 @@ public class PanelJuego extends JPanel {
      */
     private  void dibujarAnclado(Graphics g, Entidad entidad, Image hoja,int anchoCelda, int anclaX, int anclaY, double escala, int cuadro, boolean voltear){
 
-        int pieX = (int) (entidad.getX() +  entidad.getAncho() / 2.0);
-        int pieY = (int) (entidad.getY() +  entidad.getAlto());
+        int pieX = (int) (entidad.obtenerX() +  entidad.obtenerAncho() / 2.0);
+        int pieY = (int) (entidad.obtenerY() +  entidad.obtenerAlto());
         int origen = cuadro % (hoja.getWidth(this) / anchoCelda) * anchoCelda;
         int altoCelda = hoja.getHeight(this);
         int ancla = anclaX;

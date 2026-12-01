@@ -74,7 +74,7 @@ public class Proyectil extends Entidad {
      *
      * @return la componente horizontal normalizada de la dirección
      */
-    public double getDireccionX() {
+    public double obtenerDireccionX() {
         return direccionX;
     }
 
@@ -109,14 +109,14 @@ public class Proyectil extends Entidad {
     /**
      * Desplaza el proyectil según su dirección y velocidad si sigue activo.
      *
-     * @param dt tiempo transcurrido en segundos
+     * @param segundosTranscurridos tiempo transcurrido en segundos
      */
-    public void actualizar(double dt) {
+    public void actualizar(double segundosTranscurridos) {
         if (!activo) {
             return;
         }
-        double nuevaX = getX() + direccionX * velocidad * dt;
-        double nuevaY = getY() + direccionY * velocidad * dt;
+        double nuevaX = obtenerX() + direccionX * velocidad * segundosTranscurridos;
+        double nuevaY = obtenerY() + direccionY * velocidad * segundosTranscurridos;
         establecerPosicion(nuevaX, nuevaY);
 
     }
@@ -155,7 +155,7 @@ public class Proyectil extends Entidad {
      *
      * @return el bando que emitió el disparo
      */
-    public Origen getOrigen() {
+    public Origen obtenerOrigen() {
         return origen;
     }
 

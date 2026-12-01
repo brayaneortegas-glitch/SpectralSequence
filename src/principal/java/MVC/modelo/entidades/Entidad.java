@@ -34,7 +34,7 @@ public abstract class Entidad {
      *
      * @return la coordenada horizontal en píxeles
      */
-    public double getX() {
+    public double obtenerX() {
         return x;
     }
 
@@ -43,7 +43,7 @@ public abstract class Entidad {
      *
      * @return la coordenada vertical en píxeles
      */
-    public double getY() {
+    public double obtenerY() {
         return y;
     }
 
@@ -52,7 +52,7 @@ public abstract class Entidad {
      *
      * @return la altura en píxeles
      */
-    public int getAlto() {
+    public int obtenerAlto() {
         return alto;
     }
 
@@ -61,7 +61,7 @@ public abstract class Entidad {
      *
      * @return el ancho en píxeles
      */
-    public int getAncho() {
+    public int obtenerAncho() {
         return ancho;
     }
 

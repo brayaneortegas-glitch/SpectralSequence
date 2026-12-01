@@ -46,7 +46,7 @@ public class PuntoControl extends Entidad {
      *
      * @return el número del punto de control
      */
-    public int getNumero() {
+    public int obtenerNumero() {
         return numero;
     }
 

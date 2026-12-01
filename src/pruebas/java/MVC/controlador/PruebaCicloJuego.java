@@ -23,24 +23,24 @@ public class PruebaCicloJuego {
     private static final JPanel pantalla = new JPanel();
     private static PanelJuego panel;
 
-    public static void main(String[] args) throws Exception {
+    public static void main(String[] argumentos) throws Exception {
         Path archivo = Files.createTempFile("ciclo-", ".csv");
         try {
             SwingUtilities.invokeAndWait(pantalla::addNotify);
             ControladorJuego juego = comenzar(archivo);
-            Nivel nivel = juego.getNivel();
-            Enemigo enemigo = nivel.getEnemigos().get(0);
+            Nivel nivel = juego.obtenerNivel();
+            Enemigo enemigo = nivel.obtenerEnemigos().get(0);
             double inicio;
             synchronized (nivel) {
-                inicio = enemigo.getX() - 120;
-                nivel.getJugador().establecerPosicion(inicio, enemigo.obtenerLimites().getMaxY()
-                        - nivel.getJugador().getAlto());
+                inicio = enemigo.obtenerX() - 120;
+                nivel.obtenerJugador().establecerPosicion(inicio, enemigo.obtenerLimites().getMaxY()
+                        - nivel.obtenerJugador().obtenerAlto());
             }
             tecla(KeyEvent.VK_D, true);
             tecla(KeyEvent.VK_J, true);
-            esperar(nivel, () -> nivel.getJugador().getX() > inicio && !nivel.getProyectiles().isEmpty(),
+            esperar(nivel, () -> nivel.obtenerJugador().obtenerX() > inicio && !nivel.obtenerProyectiles().isEmpty(),
                     "Movimiento y disparo mientras el Spectrum persigue a Ian");
-            esperar(nivel, () -> nivel.getJugador().getCargaPoder() > 0, "El disparo impacta durante el movimiento");
+            esperar(nivel, () -> nivel.obtenerJugador().obtenerCargaPoder() > 0, "El disparo impacta durante el movimiento");
             tecla(KeyEvent.VK_J, false);
             tecla(KeyEvent.VK_D, false);
             for (int i = 0; i < 2; i++) {
@@ -48,65 +48,65 @@ public class PruebaCicloJuego {
                 double x;
                 int segundos;
                 synchronized (nivel) {
-                    x = enemigo.getX();
-                    segundos = juego.getPartida().getSegundosJugados();
+                    x = enemigo.obtenerX();
+                    segundos = juego.obtenerPartida().obtenerSegundosJugados();
                 }
                 Thread.sleep(1100);
                 synchronized (nivel) {
-                    comprobar(enemigo.getX() == x && juego.getPartida().getSegundosJugados() == segundos,
+                    comprobar(enemigo.obtenerX() == x && juego.obtenerPartida().obtenerSegundosJugados() == segundos,
                             "El enemigo y el reloj deben detenerse al pausar");
                 }
                 cambiarPausa(juego, false);
             }
             for (int vidas = 2; vidas >= 0; vidas--) {
                 int restantes = vidas;
-                juego.enviarOrden(() -> nivel.getJugador().morirPorPinchos());
-                esperar(nivel, () -> juego.getPartida().getVidas() == restantes, "Registrar la muerte");
+                juego.enviarOrden(() -> nivel.obtenerJugador().morirPorPinchos());
+                esperar(nivel, () -> juego.obtenerPartida().obtenerVidas() == restantes, "Registrar la muerte");
             }
             esperarPantalla(PanelDerrota.class);
 
             ControladorJuego segunda = comenzar(archivo);
-            Nivel nuevo = segunda.getNivel();
+            Nivel nuevo = segunda.obtenerNivel();
             long inicioReloj = System.nanoTime();
-            esperar(nuevo, () -> segunda.getPartida().getSegundosJugados() >= 1, "La segunda partida avanza");
+            esperar(nuevo, () -> segunda.obtenerPartida().obtenerSegundosJugados() >= 1, "La segunda partida avanza");
             comprobar(System.nanoTime() - inicioReloj > 800_000_000L, "El segundo reloj va al doble");
 
-            Enemigo perseguidor = nuevo.getEnemigos().get(0);
+            Enemigo perseguidor = nuevo.obtenerEnemigos().get(0);
             double origen;
             synchronized (nuevo) {
-                origen = perseguidor.getX();
-                nuevo.getJugador().establecerPosicion(origen - 120, nuevo.getJugador().getY());
+                origen = perseguidor.obtenerX();
+                nuevo.obtenerJugador().establecerPosicion(origen - 120, nuevo.obtenerJugador().obtenerY());
             }
-            esperar(nuevo, () -> perseguidor.getX() != origen, "El enemigo debe moverse antes de salir");
+            esperar(nuevo, () -> perseguidor.obtenerX() != origen, "El enemigo debe moverse antes de salir");
             SwingUtilities.invokeAndWait(() -> mostrar(new PanelPortada(null)));
-            double alSalir = perseguidor.getX();
-            int tiempoSalida = segunda.getPartida().getSegundosJugados();
+            double alSalir = perseguidor.obtenerX();
+            int tiempoSalida = segunda.obtenerPartida().obtenerSegundosJugados();
             Thread.sleep(1150);
             synchronized (nuevo) {
-                comprobar(perseguidor.getX() == alSalir && segunda.getPartida().getSegundosJugados() == tiempoSalida,
+                comprobar(perseguidor.obtenerX() == alSalir && segunda.obtenerPartida().obtenerSegundosJugados() == tiempoSalida,
                         "El nivel debe quedar detenido en portada");
             }
 
             ControladorJuego tercera = comenzar(archivo);
-            Nivel finalNivel = tercera.getNivel();
-            var jefe = finalNivel.getArghon();
-            tercera.enviarOrden(() -> finalNivel.getJugador().establecerPosicion(jefe.getX(),
-                    jefe.obtenerLimitesImpacto().getMaxY() - finalNivel.getJugador().getAlto()));
+            Nivel finalNivel = tercera.obtenerNivel();
+            var jefe = finalNivel.obtenerArghon();
+            tercera.enviarOrden(() -> finalNivel.obtenerJugador().establecerPosicion(jefe.obtenerX(),
+                    jefe.obtenerLimitesImpacto().getMaxY() - finalNivel.obtenerJugador().obtenerAlto()));
             esperar(finalNivel, jefe::estaEnCombate, "Entrar al combate final");
-            tercera.enviarOrden(() -> jefe.recibirDanio(jefe.getSalud()));
-            esperar(finalNivel, () -> finalNivel.getObjetoRecogibles().stream()
-                    .anyMatch(objeto -> objeto.getTipo() == ObjetoRecogible.Tipo.EXODO), "Aparece el éxodo");
+            tercera.enviarOrden(() -> jefe.recibirDanio(jefe.obtenerSalud()));
+            esperar(finalNivel, () -> finalNivel.obtenerObjetosRecogibles().stream()
+                    .anyMatch(objeto -> objeto.obtenerTipo() == ObjetoRecogible.Tipo.EXODO), "Aparece el éxodo");
             tercera.enviarOrden(() -> {
-                for (ObjetoRecogible objeto : finalNivel.getObjetoRecogibles()) {
-                    if (objeto.getTipo() == ObjetoRecogible.Tipo.EXODO) {
-                        finalNivel.getJugador().establecerPosicion(objeto.getX(), objeto.getY());
+                for (ObjetoRecogible objeto : finalNivel.obtenerObjetosRecogibles()) {
+                    if (objeto.obtenerTipo() == ObjetoRecogible.Tipo.EXODO) {
+                        finalNivel.obtenerJugador().establecerPosicion(objeto.obtenerX(), objeto.obtenerY());
                     }
                 }
             });
             esperarPantalla(PanelVictoria.class);
             GestorPartidas gestor = new GestorPartidas(archivo);
             gestor.cargar();
-            comprobar(gestor.getHistorial().size() == 2, "Guardar una derrota y una victoria");
+            comprobar(gestor.obtenerHistorial().size() == 2, "Guardar una derrota y una victoria");
             System.out.println("OK: combate, pausas, derrota, segunda partida, portada y victoria.");
         } finally {
             SwingUtilities.invokeAndWait(pantalla::removeNotify);
@@ -139,7 +139,7 @@ public class PruebaCicloJuego {
     private static void cambiarPausa(ControladorJuego juego, boolean pausada) throws Exception {
         tecla(KeyEvent.VK_ESCAPE, true);
         tecla(KeyEvent.VK_ESCAPE, false);
-        esperar(juego.getNivel(), () -> juego.getPartida().estaPausada() == pausada, "Cambiar pausa");
+        esperar(juego.obtenerNivel(), () -> juego.obtenerPartida().estaPausada() == pausada, "Cambiar pausa");
     }
 
     private static void tecla(int codigo, boolean pulsada) throws Exception {

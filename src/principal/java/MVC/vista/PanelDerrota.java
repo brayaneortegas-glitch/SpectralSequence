@@ -28,7 +28,7 @@ public class PanelDerrota extends PanelResultado {
     /**
      * Temporizador que cambia el cuadro del fondo cada 160 ms.
      */
-    private Timer timer;
+    private Timer temporizador;
     /**
      * Formulario con los datos del resultado, la clasificación y el botón.
      */
@@ -47,7 +47,7 @@ public class PanelDerrota extends PanelResultado {
         }
 
 
-        timer = new Timer(160, e -> {
+        temporizador = new Timer(160, e -> {
 
             indice = (indice + 1) % fondos.length;
 
@@ -59,13 +59,13 @@ public class PanelDerrota extends PanelResultado {
         setLayout(null);
 
         formulario = new FormularioDerrota();
-        JPanel panelFormulario = formulario.getPanelPrincipal();
+        JPanel panelFormulario = formulario.obtenerPanelPrincipal();
         panelFormulario.setBounds(244, 204, 338, 286);
         add(panelFormulario);
 
-        formulario.getBotonVolverInicio().addActionListener(e -> ventana.mostrar(new PanelPortada(ventana)));
-        darEstiloHistorial(formulario.getBotonHistorial(), formulario.getBotonVolverInicio());
-        formulario.getBotonHistorial().addActionListener(e -> ventana.mostrarHistorial());
+        formulario.obtenerBotonVolverInicio().addActionListener(e -> ventana.mostrar(new PanelPortada(ventana)));
+        darEstiloHistorial(formulario.obtenerBotonHistorial(), formulario.obtenerBotonVolverInicio());
+        formulario.obtenerBotonHistorial().addActionListener(e -> ventana.mostrarHistorial());
 
 
     }
@@ -76,7 +76,7 @@ public class PanelDerrota extends PanelResultado {
     @Override
     public void addNotify() {
         super.addNotify();
-        timer.start();
+        temporizador.start();
     }
 
     /**
@@ -84,7 +84,7 @@ public class PanelDerrota extends PanelResultado {
      */
     @Override
     public void removeNotify() {
-        timer.stop();
+        temporizador.stop();
         super.removeNotify();
     }
 
@@ -101,7 +101,7 @@ public class PanelDerrota extends PanelResultado {
         String puntajeTexto = String.format("%05d", puntaje);
         String tiempoTexto = String.format("%02d:%02d", segundos/60, segundos % 60);
 
-        formulario.setDatos(nombre, "DERROTA", puntajeTexto, tiempoTexto);
+        formulario.establecerDatos(nombre, "DERROTA", puntajeTexto, tiempoTexto);
 
 
     }

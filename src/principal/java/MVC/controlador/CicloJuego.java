@@ -19,7 +19,7 @@ public class CicloJuego {
     }
 
     public void iniciar() {
-        synchronized (controlador.getNivel()) {
+        synchronized (controlador.obtenerNivel()) {
             if (hilo != null) return;
             hilo = new Thread(this::ejecutar, "Logica del juego");
             hilo.start();
@@ -29,7 +29,7 @@ public class CicloJuego {
 
     public void detener() {
         refresco.stop();
-        synchronized (controlador.getNivel()) {
+        synchronized (controlador.obtenerNivel()) {
             if (hilo != null) hilo.interrupt();
             hilo = null;
         }
@@ -40,13 +40,13 @@ public class CicloJuego {
         long anterior = System.nanoTime();
         try {
             while (true) {
-                synchronized (controlador.getNivel()) {
+                synchronized (controlador.obtenerNivel()) {
                     if (hilo != actual) return;
                     long ahora = System.nanoTime();
                     double segundos = (ahora - anterior) / 1_000_000_000.0;
                     anterior = ahora;
                     controlador.actualizar(Math.min(segundos, 0.1));
-                    if (controlador.getPartida().estaTerminada()) break;
+                    if (controlador.obtenerPartida().estaTerminada()) break;
                 }
                 Thread.sleep(16);
             }

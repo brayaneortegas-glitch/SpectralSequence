@@ -40,7 +40,7 @@ public class VentanaPrincipal extends JFrame {
      *
      * @return el gestor de audio de la ventana
      */
-    public GestorAudio getAudio() {
+    public GestorAudio obtenerAudio() {
         return audio;
     }
 
@@ -147,7 +147,7 @@ public class VentanaPrincipal extends JFrame {
 
         }
 
-        mostrar(new PanelHistorial(this, gestor.getHistorial()));
+        mostrar(new PanelHistorial(this, gestor.obtenerHistorial()));
 
 
 

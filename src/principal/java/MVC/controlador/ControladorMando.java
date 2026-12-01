@@ -26,7 +26,7 @@ public class ControladorMando {
 
     private boolean aAnterior;
     private boolean lbAnterior;
-    private boolean startAnterior;
+    private boolean inicioAnterior;
     private boolean rtAnterior;
 
     /**
@@ -53,7 +53,7 @@ public class ControladorMando {
 
         try {
             ControllerManager gestor = new ControllerManager(
-                    new Configuration(), "/bd_mando/gamecontrollerdb.txt");
+                    new Configuration(), "/mandos/asignaciones.txt");
             gestor.initSDLGamepad();
             mandos = gestor;
             temporizador.start();
@@ -106,7 +106,7 @@ public class ControladorMando {
             controladorJuego.enviarOrden(controladorJuego::activarPoder);
         }
 
-        if (estado.start && !startAnterior) {
+        if (estado.start && !inicioAnterior) {
             controladorJuego.enviarOrden(controladorJuego::alternarPausa);
         }
 
@@ -126,7 +126,7 @@ public class ControladorMando {
 
         aAnterior = a;
         lbAnterior = lb;
-        startAnterior = start;
+        inicioAnterior = start;
         rtAnterior = rt;
     }
 

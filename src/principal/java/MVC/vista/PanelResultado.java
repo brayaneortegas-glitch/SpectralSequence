@@ -60,7 +60,7 @@ public abstract class PanelResultado extends JPanel {
      */
     public abstract void mostrarResultado(String nombre, int puntaje, int segundos);
     /**
-     * Escribe una fila de la tabla de clasificación (ranking) en la pantalla.
+     * Escribe una fila de la tabla de clasificación (clasificación) en la pantalla.
      *
      * @param fila     número de la fila que se va a llenar (posición en el ranking)
      * @param nombre   nombre del jugador de esa fila

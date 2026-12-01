@@ -49,22 +49,22 @@ public class PanelNombre extends JPanel {
         setLayout(null);
 
         FormularioNombre formulario = new FormularioNombre();
-        JPanel panelFormulario = formulario.getPanelPrincipal();
+        JPanel panelFormulario = formulario.obtenerPanelPrincipal();
         panelFormulario.setBounds(204, 264, 392, 204);
         add(panelFormulario);
 
         try (InputStream archivo = getClass().getResourceAsStream("/fuente/PixeloidMono.ttf")) {
             Font fuente = Font.createFont(Font.TRUETYPE_FONT, archivo).deriveFont(20f);
-            formulario.getCampoNombre().setFont(fuente);
+            formulario.obtenerCampoNombre().setFont(fuente);
         } catch (FontFormatException | IOException error) {
             throw new RuntimeException(error);
         }
 
-        formulario.getBotonVolver().addActionListener(e -> ventana.mostrar(new PanelPortada(ventana)));
+        formulario.obtenerBotonVolver().addActionListener(e -> ventana.mostrar(new PanelPortada(ventana)));
 
-        formulario.getBotonComenzar().addActionListener(e -> {
+        formulario.obtenerBotonComenzar().addActionListener(e -> {
 
-            String nombre = formulario.getCampoNombre().getText().trim();
+            String nombre = formulario.obtenerCampoNombre().getText().trim();
 
             if (nombre.isEmpty()) {
 
@@ -91,7 +91,7 @@ public class PanelNombre extends JPanel {
 
         });
 
-        formulario.getCampoNombre().addActionListener(e -> formulario.getBotonComenzar().doClick());
+        formulario.obtenerCampoNombre().addActionListener(e -> formulario.obtenerBotonComenzar().doClick());
 
 
     }

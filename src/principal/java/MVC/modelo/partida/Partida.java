@@ -27,11 +27,11 @@ public class Partida {
         this.nombreJugador = RegistroPartida.validarNombre(nombreJugador);
     }
 
-    public String getNombreJugador() {
+    public String obtenerNombreJugador() {
         return nombreJugador;
     }
 
-    public int getPuntaje() {
+    public int obtenerPuntaje() {
         return puntaje;
     }
 
@@ -57,7 +57,7 @@ public class Partida {
         return resultado;
     }
 
-    public int getVidas() {
+    public int obtenerVidas() {
         return vidas;
     }
 
@@ -89,7 +89,7 @@ public class Partida {
         return true;
     }
 
-    public int getPuntoControlActual() {
+    public int obtenerPuntoControlActual() {
         return puntoControlActual;
     }
 
@@ -100,7 +100,7 @@ public class Partida {
         }
     }
 
-    public int getSegundosJugados() {
+    public int obtenerSegundosJugados() {
         return segundosJugados;
     }
 
@@ -108,7 +108,7 @@ public class Partida {
         return pausada;
     }
 
-    public void setPausada(boolean pausada) {
+    public void establecerPausada(boolean pausada) {
         this.pausada = pausada;
     }
 

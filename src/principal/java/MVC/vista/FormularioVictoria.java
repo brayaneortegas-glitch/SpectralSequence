@@ -126,7 +126,7 @@ public class FormularioVictoria {
     /**
      * @return el panel que contiene todo el formulario
      */
-    public JPanel getPanelPrincipal(){
+    public JPanel obtenerPanelPrincipal(){
 
         return panelPrincipal;
 
@@ -135,14 +135,14 @@ public class FormularioVictoria {
     /**
      * @return el botón Volver al inicio
      */
-    public JButton getBotonVolverInicio() {
+    public JButton obtenerBotonVolverInicio() {
         return botonVolverInicio;
     }
 
     /**
      * @return el botón Ver Historial
      */
-    public JButton getBotonHistorial(){
+    public JButton obtenerBotonHistorial(){
 
         return botonHistorial;
 
@@ -156,7 +156,7 @@ public class FormularioVictoria {
      * @param puntaje   puntaje ya convertido a texto
      * @param tiempo    tiempo ya convertido a texto (mm:ss)
      */
-    public void setDatos(String nombre, String resultado, String puntaje, String tiempo){
+    public void establecerDatos(String nombre, String resultado, String puntaje, String tiempo){
 
         valorJugador.setText(nombre);
         valorResultado.setText(resultado);
@@ -174,7 +174,7 @@ public class FormularioVictoria {
      * @param puntos puntaje ya convertido a texto
      * @param tiempo tiempo ya convertido a texto (mm:ss)
      */
-    public void setFilaClasificacion(int fila, String nombre, String puntos, String tiempo){
+    public void establecerFilaClasificacion(int fila, String nombre, String puntos, String tiempo){
 
         if (fila == 1){
 

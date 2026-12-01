@@ -10,7 +10,7 @@ public class Juego {
     public static void comenzar(String nombre, VentanaPrincipal ventana) throws IOException {
         ControladorJuego controlador = new ControladorJuego(new Partida(nombre), new GestorPartidas());
         controlador.iniciar();
-        controlador.setAudio(ventana.getAudio());
+        controlador.establecerAudio(ventana.obtenerAudio());
         PanelJuego panel = new PanelJuego(controlador, ventana);
         ventana.mostrar(panel);
         panel.requestFocusInWindow();

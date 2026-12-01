@@ -97,7 +97,7 @@ public class FormularioClasificacion {
     /**
      * @return el panel que contiene la tabla
      */
-    public JPanel getPanelPrincipal() {
+    public JPanel obtenerPanelPrincipal() {
 
         return panelPrincipal;
 
@@ -107,7 +107,7 @@ public class FormularioClasificacion {
     /**
      * @return el botón Volver
      */
-    public JButton getBotonVolver() {
+    public JButton obtenerBotonVolver() {
 
         return botonVolver;
     }

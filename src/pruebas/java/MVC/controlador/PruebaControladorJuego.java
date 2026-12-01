@@ -2,7 +2,7 @@ package MVC.controlador;
 
 import MVC.modelo.entidades.Arghon;
 import MVC.modelo.entidades.Proyectil;
-import MVC.modelo.entidades.Spectrum;
+import MVC.modelo.entidades.Espectro;
 import MVC.modelo.mundo.Nivel;
 import MVC.modelo.objetos.ObjetoRecogible;
 import MVC.modelo.partida.GestorPartidas;
@@ -14,13 +14,13 @@ import java.nio.file.Path;
 import java.time.LocalDateTime;
 
 public class PruebaControladorJuego {
-    public static void main(String[] args) throws Exception {
+    public static void main(String[] argumentos) throws Exception {
         comprobarTiempoYSalud();
-        comprobarCheckpointsYDerrota();
+        comprobarPuntosControlYDerrota();
         comprobarImpactos();
         comprobarVidaExtra();
         comprobarVictoriaYRanking();
-        System.out.println("OK: tiempo, pausa, salud, vidas, checkpoints, Spectrum, impactos, victoria y ranking.");
+        System.out.println("OK: tiempo, pausa, salud, vidas, puntos de control, Spectrum, impactos, victoria y clasificación.");
     }
 
     private static void comprobar(boolean condicion, String mensaje) {
@@ -38,90 +38,90 @@ public class PruebaControladorJuego {
         Partida partida = new Partida();
         ControladorJuego controlador = new ControladorJuego(partida, crearGestor());
         controlador.iniciar();
-        Nivel nivel = controlador.getNivel();
-        nivel.getEnemigos().clear();
+        Nivel nivel = controlador.obtenerNivel();
+        nivel.obtenerEnemigos().clear();
         controlador.actualizar(0.25);
         controlador.actualizar(0.25);
-        comprobar(partida.getSegundosJugados() == 0, "No contar un segundo por frame");
+        comprobar(partida.obtenerSegundosJugados() == 0, "No contar un segundo por frame");
         controlador.alternarPausa();
         controlador.actualizar(5);
-        comprobar(partida.getSegundosJugados() == 0, "La pausa no cuenta");
+        comprobar(partida.obtenerSegundosJugados() == 0, "La pausa no cuenta");
         controlador.alternarPausa();
         controlador.actualizar(0.5);
-        comprobar(partida.getSegundosJugados() == 1, "Conservar fracciones de segundo");
-        comprobar(nivel.getJugador().obtenerLimites().getMaxY() == nivel.getPlataformas().get(0).getY(), "El jugador sigue sobre el piso");
-        var jugador = nivel.getJugador().obtenerLimitesImpacto();
+        comprobar(partida.obtenerSegundosJugados() == 1, "Conservar fracciones de segundo");
+        comprobar(nivel.obtenerJugador().obtenerLimites().getMaxY() == nivel.obtenerPlataformas().get(0).obtenerY(), "El jugador sigue sobre el piso");
+        var jugador = nivel.obtenerJugador().obtenerLimitesImpacto();
         nivel.agregarProyectil(new Proyectil(jugador.getCenterX(), jugador.getCenterY(), 1, 0, 0, 1, Proyectil.Origen.ENEMIGO));
         controlador.actualizar(0.01);
-        comprobar(nivel.getJugador().getSalud() == 6 && partida.getVidas() == 3,
+        comprobar(nivel.obtenerJugador().obtenerSalud() == 6 && partida.obtenerVidas() == 3,
                 "Un impacto resta salud, no vidas");
-        comprobar(nivel.getProyectiles().isEmpty(), "Eliminar la bala consumida");
+        comprobar(nivel.obtenerProyectiles().isEmpty(), "Eliminar la bala consumida");
     }
 
-    private static void comprobarCheckpointsYDerrota() throws Exception {
+    private static void comprobarPuntosControlYDerrota() throws Exception {
         Partida partida = new Partida();
         GestorPartidas gestor = crearGestor();
         ControladorJuego controlador = new ControladorJuego(partida, gestor);
         controlador.iniciar();
-        Nivel nivel = controlador.getNivel();
-        Spectrum spectrum = (Spectrum) nivel.getEnemigos().get(0);
-        spectrum.recibirDanio(5);
-        var punto = nivel.getPuntosControl().get(1);
-        nivel.getJugador().establecerPosicion(punto.getX(), punto.getY());
+        Nivel nivel = controlador.obtenerNivel();
+        Espectro espectro = (Espectro) nivel.obtenerEnemigos().get(0);
+        espectro.recibirDanio(5);
+        var punto = nivel.obtenerPuntosControl().get(1);
+        nivel.obtenerJugador().establecerPosicion(punto.obtenerX(), punto.obtenerY());
         controlador.actualizar(0.01);
-        comprobar(partida.getPuntoControlActual() == punto.getNumero(), "Activar checkpoint por contacto");
-        var trampa = nivel.getTrampas().get(0);
-        nivel.getJugador().establecerPosicion(trampa.obtenerLimites().getCenterX(), trampa.getY());
+        comprobar(partida.obtenerPuntoControlActual() == punto.obtenerNumero(), "Activar checkpoint por contacto");
+        var trampa = nivel.obtenerTrampas().get(0);
+        nivel.obtenerJugador().establecerPosicion(trampa.obtenerLimites().getCenterX(), trampa.obtenerY());
         controlador.actualizar(0.01);
-        comprobar(partida.getVidas() == 2 && nivel.getJugador().getSalud() == 7,
+        comprobar(partida.obtenerVidas() == 2 && nivel.obtenerJugador().obtenerSalud() == 7,
                 "Los pinchos descuentan una vida y restauran salud al reaparecer");
-        comprobar(nivel.getJugador().getX() == punto.obtenerPosicionReaparicion().x
-                        && nivel.getJugador().getY() == punto.obtenerPosicionReaparicion().y,
+        comprobar(nivel.obtenerJugador().obtenerX() == punto.obtenerPosicionReaparicion().x
+                        && nivel.obtenerJugador().obtenerY() == punto.obtenerPosicionReaparicion().y,
                 "Reaparecer en el checkpoint activo");
-        comprobar(spectrum.getSalud() == 7 && spectrum.getEstado() == Spectrum.Estado.NORMAL,
+        comprobar(espectro.obtenerSalud() == 7 && espectro.obtenerEstado() == Espectro.Estado.NORMAL,
                 "Conservar el daño del Spectrum");
         controlador.actualizar(0.01);
-        comprobar(partida.getVidas() == 2, "No repetir la misma muerte");
+        comprobar(partida.obtenerVidas() == 2, "No repetir la misma muerte");
         for (int i = 0; i < 2; i++) {
-            nivel.getJugador().morirPorPinchos();
+            nivel.obtenerJugador().morirPorPinchos();
             controlador.actualizar(0.01);
         }
-        comprobar(partida.estaEnFinPartida() && nivel.getJugador().estaMuerto(), "No reaparecer sin vidas");
+        comprobar(partida.estaEnFinPartida() && nivel.obtenerJugador().estaMuerto(), "No reaparecer sin vidas");
         controlador.actualizar(0.01);
-        comprobar(gestor.getHistorial().size() == 1, "Guardar la derrota una sola vez");
+        comprobar(gestor.obtenerHistorial().size() == 1, "Guardar la derrota una sola vez");
     }
 
     private static void comprobarImpactos() throws Exception {
         Partida partida = new Partida();
         ControladorJuego controlador = new ControladorJuego(partida, crearGestor());
         controlador.iniciar();
-        Nivel nivel = controlador.getNivel();
-        Spectrum spectrum = (Spectrum) nivel.getEnemigos().get(0);
-        var blanco = spectrum.obtenerLimitesImpacto();
+        Nivel nivel = controlador.obtenerNivel();
+        Espectro espectro = (Espectro) nivel.obtenerEnemigos().get(0);
+        var blanco = espectro.obtenerLimitesImpacto();
         nivel.agregarProyectil(new Proyectil(blanco.getCenterX(), blanco.getCenterY(), 1, 0, 0, 5, Proyectil.Origen.JUGADOR));
         controlador.actualizar(0.01);
-        comprobar(spectrum.getSalud() == 7, "Aplicar impacto al enemigo");
-        comprobar(nivel.getJugador().getCargaPoder() == 1, "Cargar poder solo con impacto valido");
-        var suelo = nivel.getPlataformas().get(0).obtenerLimites();
+        comprobar(espectro.obtenerSalud() == 7, "Aplicar impacto al enemigo");
+        comprobar(nivel.obtenerJugador().obtenerCargaPoder() == 1, "Cargar poder solo con impacto valido");
+        var suelo = nivel.obtenerPlataformas().get(0).obtenerLimites();
         nivel.agregarProyectil(new Proyectil(suelo.getCenterX(), suelo.getCenterY(), 1, 0, 0, 5, Proyectil.Origen.JUGADOR));
         controlador.actualizar(0.01);
-        comprobar(nivel.getProyectiles().isEmpty(), "Destruir proyectil contra el piso");
+        comprobar(nivel.obtenerProyectiles().isEmpty(), "Destruir proyectil contra el piso");
     }
 
     private static void comprobarVidaExtra() throws Exception {
         Partida partida = new Partida();
         ControladorJuego controlador = new ControladorJuego(partida, crearGestor());
         controlador.iniciar();
-        Nivel nivel = controlador.getNivel();
-        var trampa = nivel.getTrampas().get(0);
-        nivel.getJugador().establecerPosicion(trampa.obtenerLimites().getCenterX(), trampa.getY());
+        Nivel nivel = controlador.obtenerNivel();
+        var trampa = nivel.obtenerTrampas().get(0);
+        nivel.obtenerJugador().establecerPosicion(trampa.obtenerLimites().getCenterX(), trampa.obtenerY());
         controlador.actualizar(0.01);
-        comprobar(partida.getVidas() == 2, "Perder una vida antes de recoger el objeto");
-        ObjetoRecogible vida = nivel.getObjetoRecogibles().get(0);
-        nivel.getJugador().establecerPosicion(vida.getX(), vida.getY());
+        comprobar(partida.obtenerVidas() == 2, "Perder una vida antes de recoger el objeto");
+        ObjetoRecogible vida = nivel.obtenerObjetosRecogibles().get(0);
+        nivel.obtenerJugador().establecerPosicion(vida.obtenerX(), vida.obtenerY());
         controlador.actualizar(0.01);
-        comprobar(partida.getVidas() == 3, "Recuperar la vida al tocar el objeto");
-        comprobar(!nivel.getObjetoRecogibles().get(0).estaDisponible(), "Consumir la vida extra");
+        comprobar(partida.obtenerVidas() == 3, "Recuperar la vida al tocar el objeto");
+        comprobar(!nivel.obtenerObjetosRecogibles().get(0).estaDisponible(), "Consumir la vida extra");
     }
 
     private static void comprobarVictoriaYRanking() throws Exception {
@@ -131,25 +131,25 @@ public class PruebaControladorJuego {
         controlador.iniciar();
         controlador.agregarRecompensaFinal("final-prueba", 125);
         controlador.agregarRecompensaFinal("bonus-prueba", 25);
-        Nivel nivel = controlador.getNivel();
-        Arghon arghon = nivel.getArghon();
-        nivel.getEnemigos().clear();
-        nivel.getEnemigos().add(arghon);
-        nivel.getJugador().establecerPosicion(arghon.getX(), arghon.obtenerLimitesImpacto().getMaxY() - nivel.getJugador().getAlto());
+        Nivel nivel = controlador.obtenerNivel();
+        Arghon arghon = nivel.obtenerArghon();
+        nivel.obtenerEnemigos().clear();
+        nivel.obtenerEnemigos().add(arghon);
+        nivel.obtenerJugador().establecerPosicion(arghon.obtenerX(), arghon.obtenerLimitesImpacto().getMaxY() - nivel.obtenerJugador().obtenerAlto());
         controlador.actualizar(0.01);
-        comprobar(arghon.recibirDanio(arghon.getSalud()), "El jefe recibe daño al entrar en la arena");
+        comprobar(arghon.recibirDanio(arghon.obtenerSalud()), "El jefe recibe daño al entrar en la arena");
         controlador.actualizar(0.01);
-        for (ObjetoRecogible objeto : nivel.getObjetoRecogibles()) {
-            if (objeto.getTipo() == ObjetoRecogible.Tipo.EXODO) {
-                nivel.getJugador().establecerPosicion(objeto.getX(), objeto.getY());
+        for (ObjetoRecogible objeto : nivel.obtenerObjetosRecogibles()) {
+            if (objeto.obtenerTipo() == ObjetoRecogible.Tipo.EXODO) {
+                nivel.obtenerJugador().establecerPosicion(objeto.obtenerX(), objeto.obtenerY());
             }
         }
         controlador.actualizar(0.01);
-        comprobar(partida.hayVictoria() && partida.getPuntaje() == 150,
+        comprobar(partida.hayVictoria() && partida.obtenerPuntaje() == 150,
                 "Sumar todas las recompensas antes de cerrar la partida");
-        comprobar(gestor.getHistorial().get(0).puntaje() == 150, "Guardar el puntaje final");
+        comprobar(gestor.obtenerHistorial().get(0).puntaje() == 150, "Guardar el puntaje final");
         controlador.actualizar(1);
-        comprobar(gestor.getHistorial().size() == 1 && partida.getPuntaje() == 150,
+        comprobar(gestor.obtenerHistorial().size() == 1 && partida.obtenerPuntaje() == 150,
                 "No duplicar puntos ni registros");
 
         Path archivo = Files.createTempDirectory("spectral-ranking-").resolve("historial.csv");

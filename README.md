@@ -8,7 +8,7 @@
 
 ## Introducción
 
-SpectralSequence es un juego de plataformas y acción en 2D, desarrollado en Java. El jugador controla a Ian Cherki, un sobreviviente de la guerra contra la raza de los nekrix, que recorrerá un mundo lleno de obstáculos y luchará contra los enemigos Spectrum hasta enfrentarse a Arghon, el emperador.
+SpectralSequence es un juego de plataformas y acción en 2D, desarrollado en Java. El jugador controla a Ian Cherki, un sobreviviente de la guerra contra la raza de los nekrix, que recorrerá un mundo lleno de obstáculos y luchará contra los enemigos Espectro hasta enfrentarse a Arghon, el emperador.
 
 Su misión es devolver la luz y la esperanza al mundo. Para lograrlo, deberá vencer a Arghon y recoger el Éxodo que el emperador dejará tras su derrota.
 
@@ -16,7 +16,7 @@ Su misión es devolver la luz y la esperanza al mundo. Para lograrlo, deberá ve
 
 - La partida comienza con tres vidas. Los puntos de control permiten reaparecer durante el recorrido; al quedarse sin vidas, la partida termina en derrota.
 - Ian puede moverse, saltar y disparar. Al acumular siete impactos válidos puede activar un poder que duplica el daño de sus disparos durante cinco segundos.
-- Los Spectrum detectan al jugador por proximidad, lo persiguen y atacan cuando está cerca. Tras su primera muerte esperan al menos cinco segundos y buscan una posición disponible para renacer con un 40 % más de velocidad. La segunda muerte los elimina definitivamente. Esta lógica está implementada en [Spectrum.java](src/principal/java/MVC/modelo/entidades/Spectrum.java).
+- Los Espectro detectan al jugador por proximidad, lo persiguen y atacan cuando está cerca. Tras su primera muerte esperan al menos cinco segundos y buscan una posición disponible para renacer con un 40 % más de velocidad. La segunda muerte los elimina definitivamente. Esta lógica está implementada en [Espectro.java](src/principal/java/MVC/modelo/entidades/Espectro.java).
 - El juego incluye pausa, música, efectos de sonido, historial y una clasificación con las tres mejores victorias, ordenadas por puntaje y, en caso de empate, por menor tiempo.
 - Los resultados se guardan en `historial.csv`, en el directorio desde el que se ejecuta la aplicación.
 

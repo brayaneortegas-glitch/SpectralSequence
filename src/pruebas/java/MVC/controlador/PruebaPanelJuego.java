@@ -12,7 +12,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 public class PruebaPanelJuego {
-    public static void main(String[] args) throws Exception {
+    public static void main(String[] argumentos) throws Exception {
         Path historial = Files.createTempFile("panel-juego-", ".csv");
         try {
             Partida partida = new Partida("Ian");
@@ -21,18 +21,18 @@ public class PruebaPanelJuego {
             PanelJuego panel = new PanelJuego(juego, null);
             panel.setSize(800, 600);
             KeyListener teclado = panel.getKeyListeners()[0];
-            double inicio = juego.getNivel().getJugador().getX();
+            double inicio = juego.obtenerNivel().obtenerJugador().obtenerX();
             pulsar(panel, teclado, KeyEvent.VK_D);
             juego.actualizar(0.1);
-            double nuevaX = juego.getNivel().getJugador().getX();
+            double nuevaX = juego.obtenerNivel().obtenerJugador().obtenerX();
             if (nuevaX <= inicio) throw new AssertionError("Ian debe avanzar");
             pulsar(panel, teclado, KeyEvent.VK_J);
             juego.actualizar(0);
-            if (juego.getNivel().getProyectiles().isEmpty()) throw new AssertionError("Falta el disparo");
+            if (juego.obtenerNivel().obtenerProyectiles().isEmpty()) throw new AssertionError("Falta el disparo");
             pulsar(panel, teclado, KeyEvent.VK_ESCAPE);
             juego.actualizar(3);
-            if (!partida.estaPausada() || juego.getNivel().getJugador().getX() != nuevaX
-                    || partida.getSegundosJugados() != 0) throw new AssertionError("La pausa debe detener el juego");
+            if (!partida.estaPausada() || juego.obtenerNivel().obtenerJugador().obtenerX() != nuevaX
+                    || partida.obtenerSegundosJugados() != 0) throw new AssertionError("La pausa debe detener el juego");
             Graphics dibujo = new BufferedImage(800, 600, BufferedImage.TYPE_INT_RGB).getGraphics();
             panel.paint(dibujo);
             dibujo.dispose();

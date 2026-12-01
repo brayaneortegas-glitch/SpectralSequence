@@ -37,44 +37,44 @@ public class Arghon extends Enemigo {
     private Fase fase;
     private boolean combateActivo;
     private int siguienteDestino;
-    private double tiempoTeleport;
+    private double tiempoTeletransporte;
     private int filasPendientes;
     private double esperaFila;
     private double lluviaX;
     private double lluviaY;
     private double velocidadLluvia;
-    private static final double INTERVALO_TELEPORT = 6.0;
+    private static final double INTERVALO_TELETRANSPORTE = 6.0;
     private static final double INTERVALO_FILA = 0.28;
     private final double xOrigen;
     private final double yOrigen;
-    private final List<Point2D.Double> posicionesTeleport;
+    private final List<Point2D.Double> destinosTeletransporte;
 
     /**
      * Crea al jefe en fase normal y con el combate inactivo.
      *
      * @param id identificador del enemigo
      * @param danio puntos de daño que causa el ataque
-     * @param cooldownAtaque intervalo entre ataques en segundos
+     * @param intervaloAtaque intervalo entre ataques en segundos
      * @param x coordenada horizontal en píxeles
      * @param y coordenada vertical en píxeles
      * @param ancho ancho en píxeles
      * @param alto altura en píxeles
      * @param posicionesTeletransporte destinos de teletransporte, copiados en el orden recibido
      */
-    public Arghon(int id, int danio, double cooldownAtaque,
+    public Arghon(int id, int danio, double intervaloAtaque,
                   double x, double y, int ancho, int alto,
                   List<Point2D.Double> posicionesTeletransporte) {
-        super(id, danio, cooldownAtaque, x, y, ancho, alto,
+        super(id, danio, intervaloAtaque, x, y, ancho, alto,
                 SALUD_BASE, 0.0);
         this.fase = Fase.NORMAL;
         this.xOrigen = x;
         this.yOrigen = y;
         this.combateActivo = false;
-        this.tiempoTeleport = INTERVALO_TELEPORT;
-        this.posicionesTeleport = new ArrayList<>();
+        this.tiempoTeletransporte = INTERVALO_TELETRANSPORTE;
+        this.destinosTeletransporte = new ArrayList<>();
 
         for (Point2D.Double posicion : posicionesTeletransporte) {
-            this.posicionesTeleport.add(new Point2D.Double(posicion.x, posicion.y));
+            this.destinosTeletransporte.add(new Point2D.Double(posicion.x, posicion.y));
         }
     }
 
@@ -86,7 +86,7 @@ public class Arghon extends Enemigo {
             return;
         }
         combateActivo = true;
-        reiniciarCooldown();
+        reiniciarEspera();
     }
 
     /**
@@ -96,9 +96,9 @@ public class Arghon extends Enemigo {
      */
     @Override
     public Rectangle2D obtenerLimitesImpacto() {
-        return new Rectangle2D.Double(getX() + getAncho() * IMPACTO_X,
-                getY() + getAlto() * IMPACTO_Y,
-                getAncho() * IMPACTO_ANCHO, getAlto() * IMPACTO_ALTO);
+        return new Rectangle2D.Double(obtenerX() + obtenerAncho() * IMPACTO_X,
+                obtenerY() + obtenerAlto() * IMPACTO_Y,
+                obtenerAncho() * IMPACTO_ANCHO, obtenerAlto() * IMPACTO_ALTO);
     }
 
     /**
@@ -114,25 +114,25 @@ public class Arghon extends Enemigo {
             return;
         }
 
-        double centroX = getX() + getAncho() / 2.0;
+        double centroX = obtenerX() + obtenerAncho() / 2.0;
         double centroJugadorX = jugador.obtenerLimitesImpacto().getCenterX();
 
         if (centroJugadorX >= centroX) {
-            setDireccion(1);
+            establecerDireccion(1);
         } else {
-            setDireccion(-1);
+            establecerDireccion(-1);
         }
 
         double anchoLluvia = (CANTIDAD_PROYECTILES_LLUVIA - 1) * SEPARACION_LLUVIA;
         double inicioX = centroJugadorX - anchoLluvia / 2.0;
-        double maximoInicioX = nivel.getAncho() - MARGEN_BORDE_LLUVIA - anchoLluvia;
+        double maximoInicioX = nivel.obtenerAncho() - MARGEN_BORDE_LLUVIA - anchoLluvia;
 
         if (inicioX < MARGEN_BORDE_LLUVIA) {
             inicioX += Math.ceil((MARGEN_BORDE_LLUVIA - inicioX) / SEPARACION_LLUVIA) * SEPARACION_LLUVIA;
         } else if (inicioX > maximoInicioX) {
             inicioX -= Math.ceil((inicioX - maximoInicioX) / SEPARACION_LLUVIA) * SEPARACION_LLUVIA;
         }
-        double origenY = Math.max(0.0, jugador.getY() - ALTURA_LLUVIA);
+        double origenY = Math.max(0.0, jugador.obtenerY() - ALTURA_LLUVIA);
 
         double velocidadProyectil;
         if (fase == Fase.FURIA) {
@@ -146,7 +146,7 @@ public class Arghon extends Enemigo {
         emitirFila(nivel);
         filasPendientes = 2;
         esperaFila = INTERVALO_FILA;
-        reiniciarCooldown();
+        reiniciarEspera();
     }
 
     /**
@@ -158,8 +158,8 @@ public class Arghon extends Enemigo {
         for (int i = 0; i < CANTIDAD_PROYECTILES_LLUVIA; i++) {
             double x = lluviaX + i * SEPARACION_LLUVIA;
             Proyectil bala = new Proyectil(x, lluviaY, 0, 1, velocidadLluvia,
-                    getDanio(), Proyectil.Origen.ENEMIGO, true);
-            bala.establecerPosicion(x - bala.getAncho() / 2.0, lluviaY);
+                    obtenerDanio(), Proyectil.Origen.ENEMIGO, true);
+            bala.establecerPosicion(x - bala.obtenerAncho() / 2.0, lluviaY);
             nivel.agregarProyectil(bala);
         }
     }
@@ -171,9 +171,9 @@ public class Arghon extends Enemigo {
         if (estaDerrotado()) {
             return;
         }
-        if (posicionesTeleport.isEmpty()) return;
-        Point2D.Double destino = posicionesTeleport.get(siguienteDestino);
-        siguienteDestino = (siguienteDestino + 1) % posicionesTeleport.size();
+        if (destinosTeletransporte.isEmpty()) return;
+        Point2D.Double destino = destinosTeletransporte.get(siguienteDestino);
+        siguienteDestino = (siguienteDestino + 1) % destinosTeletransporte.size();
         establecerPosicion(destino.x, destino.y);
     }
 
@@ -181,13 +181,13 @@ public class Arghon extends Enemigo {
      * Procesa las filas pendientes, el teletransporte y la espera entre ataques durante el combate.
      * En furia reduce más rápido la espera de ataque; ignora tiempos no positivos o no finitos.
      *
-     * @param dt tiempo transcurrido en segundos
+     * @param segundosTranscurridos tiempo transcurrido en segundos
      * @param jugador jugador con el que interactúa el enemigo o el escenario
      * @param nivel nivel que contiene los elementos del juego
      */
     @Override
-    public void actualizar(double dt, Jugador jugador, Nivel nivel) {
-        if (!combateActivo || jugador == null || jugador.estaMuerto() || dt <= 0 || !Double.isFinite(dt)) {
+    public void actualizar(double segundosTranscurridos, Jugador jugador, Nivel nivel) {
+        if (!combateActivo || jugador == null || jugador.estaMuerto() || segundosTranscurridos <= 0 || !Double.isFinite(segundosTranscurridos)) {
             return;
         }
         double multiplicadorVelocidad;
@@ -197,19 +197,19 @@ public class Arghon extends Enemigo {
             multiplicadorVelocidad = 1.0;
         }
         if (filasPendientes > 0) {
-            esperaFila -= dt;
+            esperaFila -= segundosTranscurridos;
             while (filasPendientes > 0 && esperaFila <= 0) {
                 emitirFila(nivel);
                 filasPendientes--;
                 esperaFila += INTERVALO_FILA;
             }
         }
-        tiempoTeleport -= dt;
-        if (tiempoTeleport <= 0) {
+        tiempoTeletransporte -= segundosTranscurridos;
+        if (tiempoTeletransporte <= 0) {
             teletransportarse();
-            tiempoTeleport = INTERVALO_TELEPORT;
+            tiempoTeletransporte = INTERVALO_TELETRANSPORTE;
         }
-        actualizarCooldown(dt * multiplicadorVelocidad);
+        actualizarEspera(segundosTranscurridos * multiplicadorVelocidad);
         atacar(jugador, nivel);
     }
 
@@ -228,7 +228,7 @@ public class Arghon extends Enemigo {
         if (!daniado) {
             return false;
         }
-        if (getSalud() < 100) {
+        if (obtenerSalud() < 100) {
             fase = Fase.FURIA;
         }
         return true;
@@ -251,7 +251,7 @@ public class Arghon extends Enemigo {
      * @return {@code true} si su salud es cero
      */
     public boolean estaDerrotado() {
-        return getSalud() == 0;
+        return obtenerSalud() == 0;
     }
 
     /**
@@ -268,7 +268,7 @@ public class Arghon extends Enemigo {
      *
      * @return la fase actual del combate
      */
-    public Fase getFase() {
+    public Fase obtenerFase() {
         return fase;
     }
 
@@ -278,13 +278,13 @@ public class Arghon extends Enemigo {
     public void reiniciarCombate() {
         restaurarSalud();
         establecerPosicion(xOrigen, yOrigen);
-        setDireccion(1);
+        establecerDireccion(1);
         fase = Fase.NORMAL;
         combateActivo = false;
         siguienteDestino = 0;
-        tiempoTeleport = INTERVALO_TELEPORT;
+        tiempoTeletransporte = INTERVALO_TELETRANSPORTE;
         filasPendientes = 0;
         esperaFila = 0;
-        reiniciarCooldown();
+        reiniciarEspera();
     }
 }

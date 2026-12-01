@@ -66,15 +66,15 @@ public class FormularioHistorial {
         desplazamiento.setViewportView(mensaje);
     }
 
-    public JPanel getPanelPrincipal() {
+    public JPanel obtenerPanelPrincipal() {
         return panelPrincipal;
     }
 
-    public JTable getTablaHistorial() {
+    public JTable obtenerTablaHistorial() {
         return tablaHistorial;
     }
 
-    public JButton getBotonVolver() {
+    public JButton obtenerBotonVolver() {
         return botonVolver;
     }
 }
