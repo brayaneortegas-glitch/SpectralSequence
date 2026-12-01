@@ -90,13 +90,10 @@ public class FormularioVictoria {
     /**Botón para abrir la pantalla con el historial completo de partidas. */
     private JButton botonHistorial;
 
-
     /**
      * Panel de contenido del formulario.
      */
     private JPanel panelContenido;
-
-
 
     /**
      * Hace transparentes los cinco paneles y deja el botón sin borde, relleno ni marco de foco.
@@ -113,13 +110,9 @@ public class FormularioVictoria {
 
         panelContenido.setOpaque(false);
 
-
         botonVolverInicio.setBorderPainted(false);
         botonVolverInicio.setContentAreaFilled(false);
         botonVolverInicio.setFocusPainted(false);
-
-
-
 
     }
 
@@ -182,8 +175,6 @@ public class FormularioVictoria {
             puntos1.setText(puntos);
             tiempo1.setText(tiempo);
 
-
-
         }else if (fila == 2){
 
             nombre2.setText(nombre);
@@ -198,19 +189,6 @@ public class FormularioVictoria {
 
         }
 
-
     }
-
-
-
-
-
-
-
-
-
-
-
-
 
 }

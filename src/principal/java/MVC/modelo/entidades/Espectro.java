@@ -24,18 +24,17 @@ public class Espectro extends Enemigo {
         ELIMINADO
     }
 
-    private static final double MULTIPLICADOR_VELOCIDAD = 1.4;
-    private static final double TIEMPO_PARA_RENACER = 5.0;
-    private static final double SEPARACION_ENEMIGOS = 4.0;
-    private static final int SALUD_BASE = 12;
-    private static final double TOLERANCIA_DISTANCIA = 0.000001;
-    private static final double IMPACTO_X = 12.0 / 48;
-    private static final double IMPACTO_Y = 2.0 / 48;
-    private static final double IMPACTO_ANCHO = 20.0 / 48;
-    private static final double IMPACTO_ALTO = 42.0 / 48;
+    private double multiplicadorVelocidad = 1.4;
+    private double tiempoParaRenacer = 5.0;
+    private double separacionEnemigos = 4.0;
+    private double toleranciaDistancia = 0.000001;
+    private double impactoX = 12.0 / 48;
+    private double impactoY = 2.0 / 48;
+    private double impactoAncho = 20.0 / 48;
+    private double impactoAlto = 42.0 / 48;
 
-    private static final double DURACION_ATAQUE = 0.30;
-    private static final double DURACION_HERIDA = 0.25;
+    private double duracionAtaque = 0.30;
+    private double duracionHerida = 0.25;
     private double ataqueRestante;
     private double heridaRestante;
 
@@ -64,9 +63,9 @@ public class Espectro extends Enemigo {
     public Espectro(int id, int danio, double intervaloAtaque, double x, double y,
                     int ancho, int alto, double velocidad, double rangoDeteccion,
                     double rangoAtaque) {
-        super(id, danio, intervaloAtaque, x, y, ancho, alto, SALUD_BASE, velocidad);
+        super(id, danio, intervaloAtaque, x, y, ancho, alto, 12, velocidad);
         this.rangoDeteccion = rangoDeteccion;
-        this.velocidadRenacido = velocidad * MULTIPLICADOR_VELOCIDAD;
+        this.velocidadRenacido = velocidad * multiplicadorVelocidad;
         this.rangoAtaque = rangoAtaque;
         this.xOrigen = x;
         this.yOrigen = y;
@@ -106,9 +105,9 @@ public class Espectro extends Enemigo {
      */
     @Override
     public Rectangle2D obtenerLimitesImpacto() {
-        return new Rectangle2D.Double(obtenerX() + obtenerAncho() * IMPACTO_X,
-                obtenerY() + obtenerAlto() * IMPACTO_Y,
-                obtenerAncho() * IMPACTO_ANCHO, obtenerAlto() * IMPACTO_ALTO);
+        return new Rectangle2D.Double(obtenerX() + obtenerAncho() * impactoX,
+                obtenerY() + obtenerAlto() * impactoY,
+                obtenerAncho() * impactoAncho, obtenerAlto() * impactoAlto);
     }
 
     /**
@@ -182,7 +181,7 @@ public class Espectro extends Enemigo {
         Rectangle2D cuerpo = obtenerLimites();
         for (Enemigo enemigo : nivel.obtenerEnemigos()) {
             if (enemigo != this && enemigo.estaVivo()) {
-                destino = limitarVertical(cuerpo, enemigo.obtenerLimites(), destino, paso, SEPARACION_ENEMIGOS);
+                destino = limitarVertical(cuerpo, enemigo.obtenerLimites(), destino, paso, separacionEnemigos);
             }
         }
         establecerPosicion(obtenerX(), destino);
@@ -226,7 +225,7 @@ public class Espectro extends Enemigo {
         for (Enemigo enemigo : nivel.obtenerEnemigos()) {
             if (enemigo != this && enemigo.estaVivo()) {
                 destinoX = limitarContra(cuerpo, enemigo.obtenerLimites(), destinoX,
-                        desplazamiento, SEPARACION_ENEMIGOS);
+                        desplazamiento, separacionEnemigos);
             }
         }
         establecerPosicion(destinoX, obtenerY());
@@ -326,7 +325,7 @@ public class Espectro extends Enemigo {
             return false;
         }
         boolean recibido = super.recibirDanio(cantidad);
-        if (recibido && estaDisponible()) heridaRestante = DURACION_HERIDA;
+        if (recibido && estaDisponible()) heridaRestante = duracionHerida;
         return recibido;
     }
 
@@ -341,8 +340,8 @@ public class Espectro extends Enemigo {
         if (!estaDisponible() || !puedeAtacar() || jugador == null || jugador.estaMuerto()) {
             return;
         }
-        if (calcularDistancia(jugador) <= rangoAtaque + TOLERANCIA_DISTANCIA) {
-            ataqueRestante = DURACION_ATAQUE;
+        if (calcularDistancia(jugador) <= rangoAtaque + toleranciaDistancia) {
+            ataqueRestante = duracionAtaque;
             jugador.recibirDanio(obtenerDanio());
             reiniciarEspera();
         }
@@ -393,7 +392,7 @@ public class Espectro extends Enemigo {
         heridaRestante = 0.0;
         if (estado == Estado.NORMAL) {
             estado = Estado.PENDIENTE;
-            segundosParaRenacer = TIEMPO_PARA_RENACER;
+            segundosParaRenacer = tiempoParaRenacer;
         } else if (estado == Estado.RENACIDO) {
             estado = Estado.ELIMINADO;
         }

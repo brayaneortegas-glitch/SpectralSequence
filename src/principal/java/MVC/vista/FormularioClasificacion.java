@@ -61,7 +61,6 @@ public class FormularioClasificacion {
      */
     private JButton botonVolver;
 
-
     /**
      * Hace transparente el panel, quita el aspecto de botón al botón Volver y aplica la fuente
      * Pixeloid Mono (20 pt) a las etiquetas.
@@ -101,7 +100,6 @@ public class FormularioClasificacion {
 
         return panelPrincipal;
 
-
     }
 
     /**
@@ -136,7 +134,6 @@ public class FormularioClasificacion {
             puntos2.setText(puntos);
             tiempo2.setText(tiempo);
 
-
         } else if (fila == 3) {
 
             nombre3.setText(nombre);
@@ -145,8 +142,6 @@ public class FormularioClasificacion {
 
         }
 
-
     }
-
 
 }

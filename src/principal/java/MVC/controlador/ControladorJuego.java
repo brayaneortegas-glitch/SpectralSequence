@@ -29,7 +29,6 @@ public class ControladorJuego {
     private double fraccionSegundo;
     private int direccion;
     private GestorAudio audio;
-    private boolean musicaArghon;
     private final ConcurrentLinkedQueue<Runnable> ordenes = new ConcurrentLinkedQueue<>();
     private final Map<String, Integer> recompensasFinales = new LinkedHashMap<>();
 
@@ -175,8 +174,8 @@ public class ControladorJuego {
                 objeto.marcarRecogido();
             } else if (nivel.recogerExodo(objeto)) {
                 objeto.marcarRecogido();
-                for (var premio : recompensasFinales.entrySet()) {
-                    partida.agregarPuntos(premio.getKey(), premio.getValue());
+                for (String evento : recompensasFinales.keySet()) {
+                    partida.agregarPuntos(evento, recompensasFinales.get(evento));
                 }
                 partida.registrarVictoria();
                 actualizarMusica();

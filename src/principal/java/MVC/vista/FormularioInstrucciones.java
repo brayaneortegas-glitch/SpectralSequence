@@ -49,7 +49,6 @@ public class FormularioInstrucciones {
         botonSiguiente.setContentAreaFilled(false);
         botonSiguiente.setFocusPainted(false);
 
-
     }
 
     /**
@@ -58,7 +57,6 @@ public class FormularioInstrucciones {
     public JPanel obtenerPanelPrincipal() {
 
         return panelPrincipal;
-
 
     }
 
@@ -85,7 +83,6 @@ public class FormularioInstrucciones {
     public JButton obtenerBotonSiguiente() {
 
         return botonSiguiente;
-
 
     }
 

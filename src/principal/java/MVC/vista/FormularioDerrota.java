@@ -90,7 +90,6 @@ public class FormularioDerrota {
     /** Boton para abrir la pantalla con el historial completo de partidas. */
     private JButton botonHistorial;
 
-
     /**
      * Hace transparentes los paneles y deja el botón sin borde, relleno ni marco de foco.
      */
@@ -166,8 +165,6 @@ public class FormularioDerrota {
             puntos1.setText(puntos);
             tiempo1.setText(tiempo);
 
-
-
         }else if (fila == 2){
 
             nombre2.setText(nombre);
@@ -182,11 +179,6 @@ public class FormularioDerrota {
 
         }
 
-
     }
-
-
-
-
 
 }

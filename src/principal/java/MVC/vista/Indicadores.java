@@ -1,6 +1,5 @@
 package MVC.vista;
 
-
 import javax.swing.*;
 import java.awt.*;
 import java.io.IOException;
@@ -56,8 +55,6 @@ public class Indicadores {
      */
     private Font fuenteTexto = new Font("Monospaced", Font.BOLD, 20);
 
-
-
     /**
      * Carga la fuente Pixeloid Mono y todas las imágenes del HUD. Si la fuente no se puede cargar solo se
      * imprime un aviso en la consola y se queda la de respaldo; el juego sigue funcionando.
@@ -75,7 +72,6 @@ public class Indicadores {
 
             vida[i] = new ImageIcon(getClass().getResource("/imagenes/menu/INDICADORES/vida_" + i + "_x2.png")).getImage();
 
-
         }
 
         for (int i = 0; i < 8; i++){
@@ -83,7 +79,6 @@ public class Indicadores {
             poder[i] = new ImageIcon(getClass().getResource("/imagenes/menu/INDICADORES/poder_" + i + "_x2.png")).getImage();
 
         }
-
 
         for (int i = 0; i < 4; i++){
 
@@ -95,7 +90,6 @@ public class Indicadores {
         marcoJefeIra = new ImageIcon(getClass().getResource("/imagenes/menu/INDICADORES/jefe_barra_marco_ira_x2.png")).getImage();
         rellenoJefe = new ImageIcon(getClass().getResource("/imagenes/menu/INDICADORES/jefe_barra_relleno_normal_x2.png")).getImage();
         rellenoJefeIra  = new ImageIcon(getClass().getResource("/imagenes/menu/INDICADORES/jefe_barra_relleno_ira_x2.png")).getImage();
-
 
     }
 
@@ -109,7 +103,6 @@ public class Indicadores {
      * @param vidasRestantes vidas que le quedan al jugador (de 0 a 3)
      */
     public void dibujar(Graphics g,int salud, int nivelpoder, int vidasRestantes){
-
 
         g.drawImage(vida[salud], 8,6,null);
         g.drawImage(poder[nivelpoder],8,36,null);
@@ -170,7 +163,6 @@ public class Indicadores {
         int origenMarco = 0;
         if (salud <= 100){
 
-
             relleno = rellenoJefeIra;
             yRelleno = y + 39;
             origen = (cuadro % 12) * 160;
@@ -183,13 +175,6 @@ public class Indicadores {
         g.drawImage(relleno, x + 32 + 160 - ancho, yRelleno, x + 32 + 160, yRelleno + 6, origen, 0, origen + ancho, 6, null);
         g.drawImage(relleno, x + 352, yRelleno, x + 352 + ancho, yRelleno + 6, origen, 0, origen + ancho,6, null);
 
-
-
-
     }
-
-
-
-
 
 }

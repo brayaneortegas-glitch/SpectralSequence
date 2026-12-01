@@ -57,7 +57,6 @@ public class FormularioPortada {
         botonSalir.setContentAreaFilled(false);
         botonSalir.setFocusPainted(false);
 
-
     }
 
     /**
@@ -66,7 +65,6 @@ public class FormularioPortada {
     public JPanel obtenerPanelPrincipal() {
 
         return panelPrincipal;
-
 
     }
 
@@ -94,7 +92,6 @@ public class FormularioPortada {
 
         return botonSalir;
 
-
     }
 
     /**
@@ -105,8 +102,5 @@ public class FormularioPortada {
         return botonClasificacion;
     }
 
-
 }
-
-
 

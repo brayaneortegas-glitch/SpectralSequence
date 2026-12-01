@@ -60,7 +60,6 @@ public class PanelPortada extends JPanel {
 
         });
 
-
         setPreferredSize(new Dimension(800, 600));
         setLayout(null);
 
@@ -73,7 +72,6 @@ public class PanelPortada extends JPanel {
         formulario.obtenerBotonInstrucciones().addActionListener(e -> ventana.mostrar(new PanelInstrucciones(ventana)));
         formulario.obtenerBotonSalir().addActionListener(e -> System.exit(0));
         formulario.obtenerBotonClasificacion().addActionListener(e -> ventana.mostrarClasificacion());
-
 
     }
 
@@ -112,8 +110,6 @@ public class PanelPortada extends JPanel {
         g.fillRect(14, 14, 90, 94);
         g.drawImage(logo, 21, 20, 77, 80, this);
 
-
     }
-
 
 }

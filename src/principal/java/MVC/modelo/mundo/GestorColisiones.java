@@ -1,16 +1,13 @@
 package MVC.modelo.mundo;
 
-
 import MVC.modelo.entidades.Enemigo;
 import MVC.modelo.entidades.Jugador;
 import MVC.modelo.entidades.Proyectil;
 import MVC.modelo.objetos.ObjetoRecogible;
 
-
 import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
 import java.util.List;
-
 
 /**
  * Detecta contactos entre los elementos del nivel y ajusta al jugador frente a las plataformas.
@@ -58,7 +55,6 @@ public class GestorColisiones {
         }
     }
 
-
     /**
      * Comprueba si un jugador vivo toca alguna trampa.
      *
@@ -78,7 +74,6 @@ public class GestorColisiones {
         return false;
     }
 
-
     /**
      * Detecta los objetivos alcanzados por los proyectiles activos sin aplicarles daño.
      * Destruye los disparos que chocan con plataformas si no pueden atravesarlas.
@@ -93,12 +88,10 @@ public class GestorColisiones {
                 continue;
             }
 
-
             if (!proyectil.atraviesaPlataformas() && tocaPlataforma(proyectil, nivel)) {
                 proyectil.destruir();
                 continue;
             }
-
 
             Rectangle2D limites = proyectil.obtenerLimites();
             if (proyectil.obtenerOrigen() == Proyectil.Origen.JUGADOR) {
@@ -119,7 +112,6 @@ public class GestorColisiones {
         return impactos;
     }
 
-
     /**
      * Comprueba el contacto de un proyectil con las plataformas.
      *
@@ -135,7 +127,6 @@ public class GestorColisiones {
         }
         return false;
     }
-
 
     /**
      * Busca el punto de control de mayor número que toca el jugador vivo.
@@ -157,7 +148,6 @@ public class GestorColisiones {
         }
         return numeroDetectado;
     }
-
 
     /**
      * Busca los objetos disponibles que toca un jugador vivo, sin recogerlos.

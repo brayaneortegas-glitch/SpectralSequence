@@ -36,7 +36,6 @@ public class PanelClasificacion extends JPanel {
      */
     private FormularioClasificacion formulario;
 
-
     /**
      * Carga los 4 fondos, crea e inicia el temporizador, coloca el formulario en (206, 256) con tamaño
      * 388x265 y programa el botón <i>Volver</i> (detiene el temporizador y vuelve a la portada).
@@ -61,8 +60,6 @@ public class PanelClasificacion extends JPanel {
 
         temporizador.start();
 
-
-
         setPreferredSize(new Dimension(800, 600));
         setLayout(null);
 
@@ -76,9 +73,7 @@ public class PanelClasificacion extends JPanel {
             temporizador.stop();
             ventana.mostrar(new PanelPortada(ventana));
 
-
         });
-
 
     }
 
@@ -111,17 +106,7 @@ public class PanelClasificacion extends JPanel {
 
         formulario.ponerFilaClasificacion(fila, "", "","");
 
-
     }
-
-
-
-
-
-
-
-
-
 
     /**
      * Dibuja el cuadro actual del fondo desde la esquina (0, 0).
@@ -135,6 +120,5 @@ public class PanelClasificacion extends JPanel {
         g.drawImage(fondos[indice], 0, 0, this);
 
     }
-
 
 }

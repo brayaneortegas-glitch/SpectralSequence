@@ -15,7 +15,6 @@ public class PuntoControl extends Entidad {
     private final double xReaparicion;
     private final double yReaparicion;
 
-
     /**
      * Crea un punto de control con su zona de contacto y lugar de reaparición.
      *

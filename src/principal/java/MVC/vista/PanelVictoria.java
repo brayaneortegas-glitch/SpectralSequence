@@ -43,7 +43,6 @@ public class PanelVictoria extends PanelResultado {
      */
     public PanelVictoria(VentanaPrincipal ventana) {
 
-
         for (int i = 0; i < 8; i++) {
             fondos[i] = new ImageIcon(getClass().getResource("/imagenes/menu/VICTORIA/Victoria_fondo_" + (i + 1) + ".png")).getImage();
         }
@@ -55,7 +54,6 @@ public class PanelVictoria extends PanelResultado {
             repaint();
 
         });
-
 
         setPreferredSize(new Dimension(800, 600));
         setLayout(null);
@@ -86,9 +84,6 @@ public class PanelVictoria extends PanelResultado {
         String tiempoTexto = String.format("%02d:%02d", segundos / 60, segundos % 60);
         formulario.establecerDatos(nombre,"VICTORIA", puntajeTexto, tiempoTexto);
 
-
-
-
     }
 
     /**
@@ -110,7 +105,6 @@ public class PanelVictoria extends PanelResultado {
 
     }
 
-
     /**
      * Vacía una fila de la clasificación.
      *
@@ -122,8 +116,6 @@ public class PanelVictoria extends PanelResultado {
         formulario.establecerFilaClasificacion(fila,"","","");
 
     }
-
-
 
     /**
      * Arranca la animación del fondo cuando el panel aparece en la ventana.
@@ -153,10 +145,6 @@ public class PanelVictoria extends PanelResultado {
         super.paintComponent(g);
         g.drawImage(fondos[indice], 0, 0, this);
 
-
     }
-
-
-
 
 }

@@ -28,7 +28,6 @@ public class PanelInstrucciones extends JPanel {
      */
     private int pagina = 0;
 
-
     /**
      * Carga las dos imágenes, fija el tamaño 800x600, coloca el menú en (80, 524) con tamaño 640x40
      * y asigna a cada botón lo que debe hacer (cambiar de página o volver a la portada).
@@ -68,7 +67,6 @@ public class PanelInstrucciones extends JPanel {
             repaint();
         });
 
-
     }
 
     /**
@@ -81,6 +79,5 @@ public class PanelInstrucciones extends JPanel {
         super.paintComponent(g);
         g.drawImage(fondos[pagina], 0, 0, this);
     }
-
 
 }

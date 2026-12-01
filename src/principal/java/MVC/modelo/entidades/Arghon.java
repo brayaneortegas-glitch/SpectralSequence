@@ -23,17 +23,16 @@ public class Arghon extends Enemigo {
         FURIA
     }
 
-    private static final double FURIA_VELOCIDAD = 600.0;
-    private static final int SALUD_BASE = 200;
-    private static final double VELOCIDAD_PROYECTIL = 300.0;
-    private static final int CANTIDAD_PROYECTILES_LLUVIA = 7;
-    private static final double SEPARACION_LLUVIA = 65.0;
-    private static final double ALTURA_LLUVIA = 300.0;
-    private static final double MARGEN_BORDE_LLUVIA = 16.0;
-    private static final double IMPACTO_X = 42.0 / 128;
-    private static final double IMPACTO_Y = 32.0 / 128;
-    private static final double IMPACTO_ANCHO = 48.0 / 128;
-    private static final double IMPACTO_ALTO = 84.0 / 128;
+    private double furiaVelocidad = 600.0;
+    private double velocidadProyectil = 300.0;
+    private int cantidadProyectilesLluvia = 7;
+    private double separacionLluvia = 65.0;
+    private double alturaLluvia = 300.0;
+    private double margenBordeLluvia = 16.0;
+    private double impactoX = 42.0 / 128;
+    private double impactoY = 32.0 / 128;
+    private double impactoAncho = 48.0 / 128;
+    private double impactoAlto = 84.0 / 128;
     private Fase fase;
     private boolean combateActivo;
     private int siguienteDestino;
@@ -43,8 +42,8 @@ public class Arghon extends Enemigo {
     private double lluviaX;
     private double lluviaY;
     private double velocidadLluvia;
-    private static final double INTERVALO_TELETRANSPORTE = 6.0;
-    private static final double INTERVALO_FILA = 0.28;
+    private double intervaloTeletransporte = 6.0;
+    private double intervaloFila = 0.28;
     private final double xOrigen;
     private final double yOrigen;
     private final List<Point2D.Double> destinosTeletransporte;
@@ -65,12 +64,12 @@ public class Arghon extends Enemigo {
                   double x, double y, int ancho, int alto,
                   List<Point2D.Double> posicionesTeletransporte) {
         super(id, danio, intervaloAtaque, x, y, ancho, alto,
-                SALUD_BASE, 0.0);
+                200, 0.0);
         this.fase = Fase.NORMAL;
         this.xOrigen = x;
         this.yOrigen = y;
         this.combateActivo = false;
-        this.tiempoTeletransporte = INTERVALO_TELETRANSPORTE;
+        this.tiempoTeletransporte = intervaloTeletransporte;
         this.destinosTeletransporte = new ArrayList<>();
 
         for (Point2D.Double posicion : posicionesTeletransporte) {
@@ -96,9 +95,9 @@ public class Arghon extends Enemigo {
      */
     @Override
     public Rectangle2D obtenerLimitesImpacto() {
-        return new Rectangle2D.Double(obtenerX() + obtenerAncho() * IMPACTO_X,
-                obtenerY() + obtenerAlto() * IMPACTO_Y,
-                obtenerAncho() * IMPACTO_ANCHO, obtenerAlto() * IMPACTO_ALTO);
+        return new Rectangle2D.Double(obtenerX() + obtenerAncho() * impactoX,
+                obtenerY() + obtenerAlto() * impactoY,
+                obtenerAncho() * impactoAncho, obtenerAlto() * impactoAlto);
     }
 
     /**
@@ -123,29 +122,29 @@ public class Arghon extends Enemigo {
             establecerDireccion(-1);
         }
 
-        double anchoLluvia = (CANTIDAD_PROYECTILES_LLUVIA - 1) * SEPARACION_LLUVIA;
+        double anchoLluvia = (cantidadProyectilesLluvia - 1) * separacionLluvia;
         double inicioX = centroJugadorX - anchoLluvia / 2.0;
-        double maximoInicioX = nivel.obtenerAncho() - MARGEN_BORDE_LLUVIA - anchoLluvia;
+        double maximoInicioX = nivel.obtenerAncho() - margenBordeLluvia - anchoLluvia;
 
-        if (inicioX < MARGEN_BORDE_LLUVIA) {
-            inicioX += Math.ceil((MARGEN_BORDE_LLUVIA - inicioX) / SEPARACION_LLUVIA) * SEPARACION_LLUVIA;
+        if (inicioX < margenBordeLluvia) {
+            inicioX += Math.ceil((margenBordeLluvia - inicioX) / separacionLluvia) * separacionLluvia;
         } else if (inicioX > maximoInicioX) {
-            inicioX -= Math.ceil((inicioX - maximoInicioX) / SEPARACION_LLUVIA) * SEPARACION_LLUVIA;
+            inicioX -= Math.ceil((inicioX - maximoInicioX) / separacionLluvia) * separacionLluvia;
         }
-        double origenY = Math.max(0.0, jugador.obtenerY() - ALTURA_LLUVIA);
+        double origenY = Math.max(0.0, jugador.obtenerY() - alturaLluvia);
 
         double velocidadProyectil;
         if (fase == Fase.FURIA) {
-            velocidadProyectil = FURIA_VELOCIDAD;
+            velocidadProyectil = furiaVelocidad;
         } else {
-            velocidadProyectil = VELOCIDAD_PROYECTIL;
+            velocidadProyectil = velocidadProyectil;
         }
         lluviaX = inicioX;
         lluviaY = origenY;
         velocidadLluvia = velocidadProyectil;
         emitirFila(nivel);
         filasPendientes = 2;
-        esperaFila = INTERVALO_FILA;
+        esperaFila = intervaloFila;
         reiniciarEspera();
     }
 
@@ -155,8 +154,8 @@ public class Arghon extends Enemigo {
      * @param nivel nivel que contiene los elementos del juego
      */
     private void emitirFila(Nivel nivel) {
-        for (int i = 0; i < CANTIDAD_PROYECTILES_LLUVIA; i++) {
-            double x = lluviaX + i * SEPARACION_LLUVIA;
+        for (int i = 0; i < cantidadProyectilesLluvia; i++) {
+            double x = lluviaX + i * separacionLluvia;
             Proyectil bala = new Proyectil(x, lluviaY, 0, 1, velocidadLluvia,
                     obtenerDanio(), Proyectil.Origen.ENEMIGO, true);
             bala.establecerPosicion(x - bala.obtenerAncho() / 2.0, lluviaY);
@@ -201,13 +200,13 @@ public class Arghon extends Enemigo {
             while (filasPendientes > 0 && esperaFila <= 0) {
                 emitirFila(nivel);
                 filasPendientes--;
-                esperaFila += INTERVALO_FILA;
+                esperaFila += intervaloFila;
             }
         }
         tiempoTeletransporte -= segundosTranscurridos;
         if (tiempoTeletransporte <= 0) {
             teletransportarse();
-            tiempoTeletransporte = INTERVALO_TELETRANSPORTE;
+            tiempoTeletransporte = intervaloTeletransporte;
         }
         actualizarEspera(segundosTranscurridos * multiplicadorVelocidad);
         atacar(jugador, nivel);
@@ -282,7 +281,7 @@ public class Arghon extends Enemigo {
         fase = Fase.NORMAL;
         combateActivo = false;
         siguienteDestino = 0;
-        tiempoTeletransporte = INTERVALO_TELETRANSPORTE;
+        tiempoTeletransporte = intervaloTeletransporte;
         filasPendientes = 0;
         esperaFila = 0;
         reiniciarEspera();

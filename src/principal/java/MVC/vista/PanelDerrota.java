@@ -46,7 +46,6 @@ public class PanelDerrota extends PanelResultado {
             fondos[i] = new ImageIcon(getClass().getResource("/imagenes/menu/FIN_PARTIDA/Fin_partida_fondo_" + (i + 1) + ".png")).getImage();
         }
 
-
         temporizador = new Timer(160, e -> {
 
             indice = (indice + 1) % fondos.length;
@@ -66,7 +65,6 @@ public class PanelDerrota extends PanelResultado {
         formulario.obtenerBotonVolverInicio().addActionListener(e -> ventana.mostrar(new PanelPortada(ventana)));
         darEstiloHistorial(formulario.obtenerBotonHistorial(), formulario.obtenerBotonVolverInicio());
         formulario.obtenerBotonHistorial().addActionListener(e -> ventana.mostrarHistorial());
-
 
     }
 
@@ -102,7 +100,6 @@ public class PanelDerrota extends PanelResultado {
         String tiempoTexto = String.format("%02d:%02d", segundos/60, segundos % 60);
 
         formulario.establecerDatos(nombre, "DERROTA", puntajeTexto, tiempoTexto);
-
 
     }
 
@@ -146,8 +143,6 @@ public class PanelDerrota extends PanelResultado {
         super.paintComponent(g);
         g.drawImage(fondos[indice], 0, 0, this);
 
-
     }
-
 
 }

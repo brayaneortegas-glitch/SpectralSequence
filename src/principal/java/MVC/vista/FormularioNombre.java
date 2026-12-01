@@ -30,7 +30,6 @@ public class FormularioNombre {
      */
     private JButton botonVolver;
 
-
     /**
      * Hace transparente el panel, quita el borde al campo, fija el color del cursor y deja los botones sin aspecto de botón.
      */
@@ -64,7 +63,6 @@ public class FormularioNombre {
 
         return campoNombre;
 
-
     }
 
     /**
@@ -73,7 +71,6 @@ public class FormularioNombre {
     public JButton obtenerBotonComenzar() {
 
         return botonComenzar;
-
 
     }
 
@@ -85,6 +82,5 @@ public class FormularioNombre {
         return botonVolver;
 
     }
-
 
 }

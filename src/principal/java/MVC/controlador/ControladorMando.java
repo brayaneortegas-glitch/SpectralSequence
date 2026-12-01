@@ -14,8 +14,8 @@ import java.awt.*;
  * @author Brayan Estiven Ortega Soto
  */
 public class ControladorMando {
-    private static final float RANGO_MUERTO = 0.25f;
-    private static final float RANGO_RT = 0.5f;
+    private float rangoMuerto = 0.25f;
+    private float rangoRt = 0.5f;
 
     private final ControladorJuego controladorJuego;
     private final ControladorEntrada controladorEntrada;
@@ -77,7 +77,7 @@ public class ControladorMando {
             return;
         }
 
-        boolean rt = estado.rightTrigger > RANGO_RT;
+        boolean rt = estado.rightTrigger > rangoRt;
 
         if (ventana == null || !ventana.isFocused()) {
             controladorEntrada.actualizarDireccionMando(0);
@@ -86,10 +86,10 @@ public class ControladorMando {
         }
 
         boolean izquierda = estado.dpadLeft
-                || estado.leftStickX < -RANGO_MUERTO;
+                || estado.leftStickX < -rangoMuerto;
 
         boolean derecha = estado.dpadRight
-                || estado.leftStickX > RANGO_MUERTO;
+                || estado.leftStickX > rangoMuerto;
 
         int direccion = (derecha ? 1 : 0) - (izquierda ? 1 : 0);
         controladorEntrada.actualizarDireccionMando(direccion);

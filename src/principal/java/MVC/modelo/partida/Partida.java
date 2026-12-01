@@ -5,13 +5,13 @@ import java.util.HashSet;
 import java.util.Set;
 
 public class Partida {
-    private static final int MAX_VIDAS = 3;
+    private int maxVidas = 3;
     private int segundosJugados = 0;
     private boolean pausada = false;
     private boolean victoria = false;
-    private static final int ULTIMO_PUNTO_CONTROL = 2;
+    private int ultimoPuntoControl = 2;
     private int puntoControlActual = 0;
-    private int vidas = MAX_VIDAS;
+    private int vidas = maxVidas;
     private boolean reaparicionPendiente = false;
 
     private final String nombreJugador;
@@ -82,7 +82,7 @@ public class Partida {
     }
 
     public boolean recuperarVida() {
-        if (estaTerminada() || reaparicionPendiente || vidas >= MAX_VIDAS) {
+        if (estaTerminada() || reaparicionPendiente || vidas >= maxVidas) {
             return false;
         }
         vidas = vidas + 1;
@@ -94,7 +94,7 @@ public class Partida {
     }
 
     public void activarPuntoControl(int numero) {
-        if (numero > puntoControlActual && numero <= ULTIMO_PUNTO_CONTROL
+        if (numero > puntoControlActual && numero <= ultimoPuntoControl
                 && !reaparicionPendiente && !estaTerminada()) {
             puntoControlActual = numero;
         }

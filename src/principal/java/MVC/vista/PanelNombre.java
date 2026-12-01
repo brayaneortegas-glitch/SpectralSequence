@@ -74,7 +74,6 @@ public class PanelNombre extends JPanel {
 
                 JOptionPane.showMessageDialog(this, "El nombre puede tener maximo 12 caracteres");
 
-
             } else if (nombre.contains(";")) {
 
                 JOptionPane.showMessageDialog(this, "El nombre no puede tener el simbolo ;");
@@ -88,11 +87,9 @@ public class PanelNombre extends JPanel {
                 }
             }
 
-
         });
 
         formulario.obtenerCampoNombre().addActionListener(e -> formulario.obtenerBotonComenzar().doClick());
-
 
     }
 
@@ -107,8 +104,6 @@ public class PanelNombre extends JPanel {
         super.paintComponent(g);
         g.drawImage(fondo, 0, 0, this);
 
-
     }
-
 
 }

@@ -19,15 +19,15 @@ import java.util.List;
  * @author Brayan Estiven Ortega Soto
  */
 public class Nivel {
-    private static final int ANCHO_ESPECTRO = 70;
-    private static final int ALTO_ESPECTRO = 100;
-    private static final int ANCHO_ARGHON = 160;
-    private static final int ALTO_ARGHON = 200;
-    private static final int ANCHO_IAN = 32;
-    private static final int ALTO_IAN = 50;
-    private static final int INICIO_ARENA_ARGHON = 3232;
-    private static final int FIN_ARENA_ARGHON = 3968;
-    private static final int SUELO_ARENA_ARGHON = 536;
+    private int anchoEspectro = 70;
+    private int altoEspectro = 100;
+    private int anchoArghon = 160;
+    private int altoArghon = 200;
+    private int anchoIan = 32;
+    private int altoIan = 50;
+    private int inicioArenaArghon = 3232;
+    private int finArenaArghon = 3968;
+    private int sueloArenaArghon = 536;
     private Jugador jugador;
     private final List<Enemigo> enemigos = new ArrayList<>();
     private final List<Proyectil> proyectiles = new ArrayList<>();
@@ -38,7 +38,6 @@ public class Nivel {
     private final int ancho = 4000;
     private final int alto = 600;
     private boolean exodoCreado;
-
 
     /**
      * Reconstruye el escenario y crea al jugador, los enemigos, las plataformas, las trampas y los objetos iniciales.
@@ -62,7 +61,6 @@ public class Nivel {
         trampas.add(new Trampa(737, 590, 96, 5));
         trampas.add(new Trampa(1312, 590, 704, 5));
         trampas.add(new Trampa(2880, 590, 64, 5));
-
 
         // Plataformas elevadas
         plataformas.add(new Plataforma(160, 440, 192, 16));
@@ -91,27 +89,25 @@ public class Nivel {
         plataformas.add(new Plataforma(3200, 0, 32, 440));
         plataformas.add(new Plataforma(3968, 0, 32, 536));
 
-
-        puntosControl.add(new PuntoControl(64, 472, 32, 64, 0, 64, 536 - ALTO_IAN));
-        puntosControl.add(new PuntoControl(3100, 472, 32, 64, 1, 3100, 472 - ALTO_IAN));
+        puntosControl.add(new PuntoControl(64, 472, 32, 64, 0, 64, 536 - altoIan));
+        puntosControl.add(new PuntoControl(3100, 472, 32, 64, 1, 3100, 472 - altoIan));
 
         Point2D.Double inicio = obtenerPosicionPuntosControl(0);
-        jugador = new Jugador(inicio.x, inicio.y, ANCHO_IAN, ALTO_IAN);
+        jugador = new Jugador(inicio.x, inicio.y, anchoIan, altoIan);
 
-        enemigos.add(new Espectro(1, 1, 1.2, 576, 536 - ALTO_ESPECTRO, ANCHO_ESPECTRO, ALTO_ESPECTRO, 100.0, 300.0, 15.0));
-        enemigos.add(new Espectro(2, 1, 1.2, 960, 536 - ALTO_ESPECTRO, ANCHO_ESPECTRO, ALTO_ESPECTRO, 100.0, 300.0, 15.0));
-        enemigos.add(new Espectro(3, 1, 1.2, 2240, 440 - ALTO_ESPECTRO, ANCHO_ESPECTRO, ALTO_ESPECTRO, 100.0, 300.0, 15.0));
-        enemigos.add(new Espectro(4, 1, 1.2, 2496, 344 - ALTO_ESPECTRO, ANCHO_ESPECTRO, ALTO_ESPECTRO, 100.0, 300.0, 15.0));
+        enemigos.add(new Espectro(1, 1, 1.2, 576, 536 - altoEspectro, anchoEspectro, altoEspectro, 100.0, 300.0, 15.0));
+        enemigos.add(new Espectro(2, 1, 1.2, 960, 536 - altoEspectro, anchoEspectro, altoEspectro, 100.0, 300.0, 15.0));
+        enemigos.add(new Espectro(3, 1, 1.2, 2240, 440 - altoEspectro, anchoEspectro, altoEspectro, 100.0, 300.0, 15.0));
+        enemigos.add(new Espectro(4, 1, 1.2, 2496, 344 - altoEspectro, anchoEspectro, altoEspectro, 100.0, 300.0, 15.0));
 
         List<Point2D.Double> destinos = new ArrayList<>();
-        double piesArghon = ALTO_ARGHON * 116.0 / 128.0;
-        double yArghon = SUELO_ARENA_ARGHON - piesArghon;
-        destinos.add(new Point2D.Double(izquierda.obtenerX() + (izquierda.obtenerAncho() - ANCHO_ARGHON) / 2.0, izquierda.obtenerY() - piesArghon));
-        destinos.add(new Point2D.Double(derecha.obtenerX() + (derecha.obtenerAncho() - ANCHO_ARGHON) / 2.0, derecha.obtenerY() - piesArghon));
-        destinos.add(new Point2D.Double(centro.obtenerX() + (centro.obtenerAncho() - ANCHO_ARGHON) / 2.0, centro.obtenerY() - piesArghon));
+        double piesArghon = altoArghon * 116.0 / 128.0;
+        double yArghon = sueloArenaArghon - piesArghon;
+        destinos.add(new Point2D.Double(izquierda.obtenerX() + (izquierda.obtenerAncho() - anchoArghon) / 2.0, izquierda.obtenerY() - piesArghon));
+        destinos.add(new Point2D.Double(derecha.obtenerX() + (derecha.obtenerAncho() - anchoArghon) / 2.0, derecha.obtenerY() - piesArghon));
+        destinos.add(new Point2D.Double(centro.obtenerX() + (centro.obtenerAncho() - anchoArghon) / 2.0, centro.obtenerY() - piesArghon));
 
-        enemigos.add(new Arghon(5, 1, 2.0, 3560, yArghon, ANCHO_ARGHON, ALTO_ARGHON, destinos));
-
+        enemigos.add(new Arghon(5, 1, 2.0, 3560, yArghon, anchoArghon, altoArghon, destinos));
 
         //objetos.add(new ObjetoRecogible(576, 500, 32, 32, 1, ObjetoRecogible.Tipo.VIDA));
         objetos.add(new ObjetoRecogible(3100, 500, 32, 32, 2, ObjetoRecogible.Tipo.VIDA));
@@ -387,8 +383,8 @@ public class Nivel {
         if (jugador == null || jugador.estaMuerto()) {
             return false;
         }
-        Rectangle2D arena = new Rectangle2D.Double(INICIO_ARENA_ARGHON, 0,
-                FIN_ARENA_ARGHON - INICIO_ARENA_ARGHON, SUELO_ARENA_ARGHON);
+        Rectangle2D arena = new Rectangle2D.Double(inicioArenaArghon, 0,
+                finArenaArghon - inicioArenaArghon, sueloArenaArghon);
         return arena.contains(jugador.obtenerLimites());
     }
 

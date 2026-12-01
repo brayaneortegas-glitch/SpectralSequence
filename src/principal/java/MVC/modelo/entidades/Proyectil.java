@@ -26,7 +26,6 @@ public class Proyectil extends Entidad {
     private final double direccionY;
     private boolean activo;
 
-
     /**
      * Crea un proyectil activo y normaliza su dirección.
      * El vector de dirección debe tener longitud distinta de cero. Esta variante no atraviesa plataformas.

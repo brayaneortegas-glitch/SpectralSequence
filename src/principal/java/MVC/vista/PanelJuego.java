@@ -211,7 +211,6 @@ public class PanelJuego extends JPanel {
      */
     private PanelPausa pausa;
 
-
     /**
      * Construye el panel: fija el tamaño 800x600, lo hace enfocable para recibir el teclado, crea el
      * controlador de entrada y el de mando, crea el {@link CicloJuego} y agrega la capa de pausa (oculta, cubre
@@ -248,7 +247,6 @@ public class PanelJuego extends JPanel {
 
             controlador.enviarOrden(controlador::alternarPausa);
             requestFocusInWindow();
-
 
         });
     }
@@ -368,7 +366,6 @@ public class PanelJuego extends JPanel {
         for (Enemigo enemigo : nivel.obtenerEnemigos()) {
             if (enemigo.estaVivo()) {
                 boolean esJefe = enemigo instanceof Arghon;
-                //dibujarFicha(mundo, enemigo, esJefe ? jefe : espectro, esJefe ? 128 : 48, cuadro, false);
 
                 if (esJefe){
 
@@ -421,7 +418,6 @@ public class PanelJuego extends JPanel {
         }
         //for (Proyectil bala : nivel.obtenerProyectiles()) rectangulo(mundo, bala,
                // bala.obtenerOrigen() == Proyectil.Origen.JUGADOR ? Color.YELLOW : Color.ORANGE);
-        //dibujarFicha(mundo, jugador, jugador.tienePoderActivo() ? poder : ian, 80, cuadro, jugador.obtenerDireccion() < 0);
 
         for (Proyectil bala : nivel.obtenerProyectiles()){
 
@@ -433,10 +429,7 @@ public class PanelJuego extends JPanel {
 
                 rectangulo(mundo,bala, Color.YELLOW);
 
-
             }
-
-
 
         }
 
@@ -451,7 +444,6 @@ public class PanelJuego extends JPanel {
         if (jugador.tienePoderActivo()){
 
             hojaIan = poderReposo;
-
 
         }
         if (jugador.tienePoderActivo() && seMueve){
@@ -469,13 +461,11 @@ public class PanelJuego extends JPanel {
 
             hojaIan = poderSalto;
 
-
         }
 
         if (jugador.estaDisparando()){
 
             hojaIan = ianDisparar;
-
 
         }
 
@@ -523,11 +513,7 @@ public class PanelJuego extends JPanel {
 
                 }
 
-
-
             }
-
-
 
         }
 
@@ -572,12 +558,9 @@ public class PanelJuego extends JPanel {
 
             x = x + recorrido;
 
-
-
         }
 
         g.drawImage(nube, x - ancho, y, ancho, alto, this);
-
 
     }
 
@@ -592,8 +575,6 @@ public class PanelJuego extends JPanel {
         int numero = cuadro % 16;
         int origen = numero * 800;
         g.drawImage(ceniza, 0,0, 800, 600, origen, 0, origen + 800, 300, this);
-
-
 
     }
 
@@ -684,17 +665,6 @@ public class PanelJuego extends JPanel {
 
         }
 
-
-
-
-
-
-
-
     }
-
-
-
-
 
 }

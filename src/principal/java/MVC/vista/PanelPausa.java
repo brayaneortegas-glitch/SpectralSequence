@@ -58,7 +58,6 @@ public class PanelPausa extends JPanel {
         Formulario.obtenerBotonPuntoControl().setVisible(false);
         Formulario.obtenerBotonReiniciar().setVisible(false);
 
-
     }
 
     /**
@@ -83,8 +82,6 @@ public class PanelPausa extends JPanel {
         super.paintComponent(g);
         g.drawImage(capa, 0, 0, this);
 
-
     }
-
 
 }

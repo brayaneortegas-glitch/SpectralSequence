@@ -43,7 +43,6 @@ public class FormularioPausa {
      */
     private JButton botonVolverInicio;
 
-
     /**
      * Deja los componentes transparentes: el panel sin fondo y cada botón sin borde, sin relleno
      * ({@code setContentAreaFilled(false)}) y sin marco de foco, para que se vea el dibujo del fondo.
