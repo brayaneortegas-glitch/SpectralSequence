@@ -9,7 +9,8 @@ import java.awt.*;
  * <p>Muestra un fondo <b>animado</b> y el menú de {@link FormularioPortada} con cuatro botones:
  * <i>Nueva partida</i> ({@link PanelNombre}), <i>Instrucciones</i> ({@link PanelInstrucciones}),
  * <i>Clasificación</i> (la tabla de puntajes) y <i>Salir</i> (cierra el programa con {@code System.exit(0)}).
- * También dibuja el logo de la Universidad Autónoma de Manizales en la esquina superior izquierda.
+ * También dibuja el logo de la Universidad Autónoma de Manizales (con la acreditación de alta calidad)
+ * en la esquina inferior derecha, junto a los nombres de los integrantes.
  *
  * <p><b>Cómo se anima el fondo:</b> hay 4 imágenes ({@code Portada_Oscura_fondo_1..4.png}) y un
  * {@link Timer} de Swing que cada 160 ms avanza el índice con {@code (indice + 1) % 4} y llama a
@@ -36,9 +37,9 @@ public class PanelPortada extends JPanel {
      */
     private Timer temporizador;
     /**
-     * Logo de la universidad ({@code Logo_UAM.png}), dibujado en la esquina superior izquierda.
+     * Logo de la universidad ({@code Logo_UAM_acreditacion.png}), de 290x54 píxeles, dibujado abajo a la derecha.
      */
-    private Image logo = new ImageIcon(getClass().getResource("/imagenes/menu/PORTADA/Logo_UAM.png")).getImage();
+    private Image logo = new ImageIcon(getClass().getResource("/imagenes/menu/PORTADA/Logo_UAM_acreditacion.png")).getImage();
 
     /**
      * Carga las imágenes, crea el temporizador de la animación, coloca el menú en (32, 364) con
@@ -97,7 +98,9 @@ public class PanelPortada extends JPanel {
     /**
      * Dibuja la portada: primero el cuadro actual del fondo; luego un rectángulo de color
      * (5, 4, 6) en (14, 14) de 90x94, que tapa el logo "de ejemplo" que traían las imágenes de fondo;
-     * y encima el logo de la universidad en (21, 20) con tamaño 77x80.
+     * después un recorte del propio panel (52x20, tomado de una zona vacía) pegado en (716, 552), que tapa el
+     * año "2026" que traía dibujado la imagen de fondo; y encima el logo de la universidad en (482, 520),
+     * con su tamaño real de 290x54, abajo a la derecha, junto a los nombres.
      *
      * @param g contexto gráfico entregado por Swing para dibujar
      */
@@ -108,7 +111,10 @@ public class PanelPortada extends JPanel {
         g.drawImage(fondos[indice], 0, 0, this);
         g.setColor(new Color(5, 4, 6));
         g.fillRect(14, 14, 90, 94);
-        g.drawImage(logo, 21, 20, 77, 80, this);
+        g.fillRect(12, 112, 138, 38);
+        g.fillRect(12, 152, 116, 19);
+        g.drawImage(fondos[indice], 716, 552, 768, 572, 476, 552, 528, 572, this);
+        g.drawImage(logo, 482, 520, this);
 
     }
 
