@@ -7,6 +7,12 @@ import com.studiohartman.jamepad.ControllerState;
 import javax.swing.*;
 import java.awt.*;
 
+/**
+ * Traduce la entrada del primer mando conectado en órdenes para el juego.
+ * Consulta su estado con un temporizador de Swing y detecta nuevas pulsaciones.
+ *
+ * @author Brayan Estiven Ortega Soto
+ */
 public class ControladorMando {
     private static final float RANGO_MUERTO = 0.25f;
     private static final float RANGO_RT = 0.5f;
@@ -23,6 +29,13 @@ public class ControladorMando {
     private boolean startAnterior;
     private boolean rtAnterior;
 
+    /**
+     * Crea el adaptador del mando y su temporizador, sin iniciar la lectura.
+     *
+     * @param controladorJuego controlador que recibe las órdenes del mando
+     * @param controladorEntrada controlador que combina la dirección del mando con las demás entradas
+     * @param componente componente usado para comprobar el foco de la ventana
+     */
     public ControladorMando(ControladorJuego controladorJuego, ControladorEntrada controladorEntrada, JComponent componente) {
         this.controladorJuego = controladorJuego;
         this.controladorEntrada = controladorEntrada;
@@ -31,6 +44,10 @@ public class ControladorMando {
         temporizador = new Timer(16, e -> actualizar());
     }
 
+    /**
+     * Inicializa la biblioteca del mando e inicia su consulta cada 16 milisegundos.
+     * Si ya está iniciado no hace cambios; informa por consola los fallos de inicialización.
+     */
     public void iniciar() {
         if (mandos != null) return;
 
@@ -46,6 +63,10 @@ public class ControladorMando {
         }
     }
 
+    /**
+     * Lee el mando y actualiza la dirección; envía órdenes al detectar nuevas pulsaciones.
+     * Anula el movimiento si el mando se desconecta o la ventana pierde el foco.
+     */
     private void actualizar() {
         ControllerState estado = mandos.getState(0);
         Window ventana = SwingUtilities.getWindowAncestor(componente);
@@ -92,6 +113,14 @@ public class ControladorMando {
         recordarBotones(estado.a, estado.lb, estado.start, rt);
     }
 
+    /**
+     * Guarda el estado de los botones para detectar pulsaciones nuevas en la siguiente lectura.
+     *
+     * @param a estado actual del botón de salto
+     * @param lb estado actual del botón de poder
+     * @param start estado actual del botón de pausa
+     * @param rt estado actual del gatillo de disparo
+     */
     private void recordarBotones(
             boolean a, boolean lb, boolean start, boolean rt) {
 
@@ -101,6 +130,9 @@ public class ControladorMando {
         rtAnterior = rt;
     }
 
+    /**
+     * Detiene la consulta, restablece la entrada y libera los recursos del mando.
+     */
     public void detener() {
         temporizador.stop();
         controladorEntrada.actualizarDireccionMando(0);

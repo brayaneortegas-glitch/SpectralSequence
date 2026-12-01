@@ -5,8 +5,24 @@ import MVC.modelo.mundo.Nivel;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 
+/**
+ * Representa un enemigo que persigue y ataca al jugador por proximidad.
+ * Tras su primera muerte puede renacer más rápido; la segunda lo elimina.
+ *
+ * @author Brayan Estiven Ortega Soto
+ */
 public class Spectrum extends Enemigo {
-    public enum Estado {NORMAL, PENDIENTE, RENACIDO, ELIMINADO}
+    /** Etapas del ciclo de vida del enemigo. */
+    public enum Estado {
+        /** Primera vida del enemigo. */
+        NORMAL,
+        /** Espera tras la primera muerte antes de buscar dónde renacer. */
+        PENDIENTE,
+        /** Segunda vida, con mayor velocidad de persecución. */
+        RENACIDO,
+        /** Estado definitivo tras morir por segunda vez. */
+        ELIMINADO
+    }
 
     private static final double MULTIPLICADOR_VELOCIDAD = 1.4;
     private static final double TIEMPO_PARA_RENACER = 5.0;
@@ -31,6 +47,20 @@ public class Spectrum extends Enemigo {
     private final double xOrigen;
     private final double yOrigen;
 
+    /**
+     * Crea un enemigo en estado normal y conserva su posición de origen.
+     *
+     * @param id identificador del enemigo
+     * @param danio puntos de daño que causa el ataque
+     * @param cooldownAtaque intervalo entre ataques en segundos
+     * @param x coordenada horizontal en píxeles
+     * @param y coordenada vertical en píxeles
+     * @param ancho ancho en píxeles
+     * @param alto altura en píxeles
+     * @param velocidad rapidez de desplazamiento en píxeles por segundo
+     * @param rangoDeteccion distancia máxima de detección en píxeles
+     * @param rangoAtaque distancia máxima de ataque en píxeles
+     */
     public Spectrum(int id, int danio, double cooldownAtaque, double x, double y,
                     int ancho, int alto, double velocidad, double rangoDeteccion,
                     double rangoAtaque) {
@@ -42,18 +72,38 @@ public class Spectrum extends Enemigo {
         this.yOrigen = y;
     }
 
+    /**
+     * Consulta estado actual del ciclo de vida.
+     *
+     * @return el estado actual del ciclo de vida
+     */
     public Estado getEstado() {
         return estado;
     }
 
+    /**
+     * Consulta si está disponible y continúa la animación del ataque.
+     *
+     * @return {@code true} mientras se muestra el ataque
+     */
     public boolean estaAtacando() {
         return estaDisponible() && ataqueRestante > 0.0;
     }
 
+    /**
+     * Consulta si está disponible y continúa la reacción visual al daño.
+     *
+     * @return {@code true} mientras se muestra la herida
+     */
     public boolean estaHerido() {
         return estaDisponible() && heridaRestante > 0.0;
     }
 
+    /**
+     * Calcula el área vulnerable dentro de la imagen del enemigo.
+     *
+     * @return el rectángulo usado para recibir impactos
+     */
     @Override
     public Rectangle2D obtenerLimitesImpacto() {
         return new Rectangle2D.Double(getX() + getAncho() * IMPACTO_X,
@@ -61,10 +111,21 @@ public class Spectrum extends Enemigo {
                 getAncho() * IMPACTO_ANCHO, getAlto() * IMPACTO_ALTO);
     }
 
+    /**
+     * Comprueba si su estado permite participar en el combate.
+     *
+     * @return {@code true} en los estados normal o renacido
+     */
     public boolean estaDisponible() {
         return estado == Estado.NORMAL || estado == Estado.RENACIDO;
     }
 
+    /**
+     * Comprueba si un jugador vivo está dentro del rango de detección.
+     *
+     * @param jugador jugador con el que interactúa el enemigo o el escenario
+     * @return {@code true} si el enemigo está disponible y detecta al jugador
+     */
     public boolean detectar(Jugador jugador) {
         if (jugador == null || jugador.estaMuerto() || !estaDisponible()) {
             return false;
@@ -72,6 +133,13 @@ public class Spectrum extends Enemigo {
         return calcularDistancia(jugador) <= rangoDeteccion;
     }
 
+    /**
+     * Acerca al enemigo al jugador hasta el rango de ataque, respetando los límites del nivel y la separación con otros enemigos.
+     *
+     * @param jugador jugador con el que interactúa el enemigo o el escenario
+     * @param nivel nivel que contiene los elementos del juego
+     * @param dt tiempo transcurrido en segundos
+     */
     public void perseguir(Jugador jugador, Nivel nivel, double dt) {
         if (dt <= 0.0 || !Double.isFinite(dt)) {
             return;
@@ -103,6 +171,12 @@ public class Spectrum extends Enemigo {
         moverVertical(dy / longitud * paso, nivel);
     }
 
+    /**
+     * Ajusta el desplazamiento vertical para conservar los límites del nivel y la separación entre enemigos.
+     *
+     * @param paso desplazamiento vertical solicitado en píxeles
+     * @param nivel nivel que contiene los elementos del juego
+     */
     private void moverVertical(double paso, Nivel nivel) {
         double destino = Math.max(0.0, Math.min(getY() + paso, nivel.getAlto() - getAlto()));
         Rectangle2D cuerpo = obtenerLimites();
@@ -114,6 +188,16 @@ public class Spectrum extends Enemigo {
         establecerPosicion(getX(), destino);
     }
 
+    /**
+     * Limita una coordenada vertical para no cruzar un obstáculo alineado horizontalmente.
+     *
+     * @param cuerpo límites actuales del enemigo
+     * @param obstaculo límites del otro cuerpo
+     * @param destino coordenada vertical propuesta
+     * @param paso desplazamiento vertical solicitado en píxeles
+     * @param margen separación mínima deseada en píxeles
+     * @return la coordenada vertical permitida
+     */
     private double limitarVertical(Rectangle2D cuerpo, Rectangle2D obstaculo,
                                    double destino, double paso, double margen) {
         if (cuerpo.getMaxX() <= obstaculo.getMinX() || cuerpo.getMinX() >= obstaculo.getMaxX()) return destino;
@@ -126,6 +210,12 @@ public class Spectrum extends Enemigo {
         return destino;
     }
 
+    /**
+     * Desplaza horizontalmente al enemigo sin cruzar otros enemigos vivos ni los bordes del nivel.
+     *
+     * @param desplazamiento desplazamiento horizontal solicitado en píxeles
+     * @param nivel nivel que contiene los elementos del juego
+     */
     private void moverSinAtravesar(double desplazamiento, Nivel nivel) {
         if (desplazamiento == 0.0) {
             return;
@@ -142,6 +232,16 @@ public class Spectrum extends Enemigo {
         establecerPosicion(destinoX, getY());
     }
 
+    /**
+     * Limita una coordenada horizontal para mantener la separación frente a un obstáculo.
+     *
+     * @param cuerpo límites actuales del enemigo
+     * @param obstaculo límites del otro cuerpo
+     * @param destinoX coordenada horizontal propuesta
+     * @param desplazamiento desplazamiento horizontal solicitado en píxeles
+     * @param separacion distancia mínima deseada entre cuerpos en píxeles
+     * @return la coordenada horizontal permitida
+     */
     private double limitarContra(Rectangle2D cuerpo, Rectangle2D obstaculo,
                                  double destinoX, double desplazamiento, double separacion) {
         if (cuerpo.getMaxY() <= obstaculo.getMinY() || cuerpo.getMinY() >= obstaculo.getMaxY()) {
@@ -159,6 +259,12 @@ public class Spectrum extends Enemigo {
         return destinoX;
     }
 
+    /**
+     * Recupera la salud en la posición indicada si está pendiente de renacer y terminó la espera.
+     *
+     * @param x coordenada horizontal en píxeles
+     * @param y coordenada vertical en píxeles
+     */
     public void renacer(double x, double y) {
         if (estado != Estado.PENDIENTE || segundosParaRenacer > 0.0) {
             return;
@@ -171,6 +277,12 @@ public class Spectrum extends Enemigo {
         estado = Estado.RENACIDO;
     }
 
+    /**
+     * Calcula la distancia mínima entre los rectángulos completos del enemigo y del jugador.
+     *
+     * @param jugador jugador con el que interactúa el enemigo o el escenario
+     * @return la distancia en píxeles; cero si se tocan o superponen
+     */
     public double calcularDistancia(Jugador jugador) {
         double dx = 0.0;
         double dy = 0.0;
@@ -190,6 +302,10 @@ public class Spectrum extends Enemigo {
         return Math.hypot(dx, dy);
     }
 
+    /**
+     * Reinicia las animaciones y devuelve al origen a los enemigos no eliminados.
+     * Conserva la salud y el estado de renacimiento.
+     */
     public void restablecerTrasMuerteIan() {
         ataqueRestante = 0.0;
         heridaRestante = 0.0;
@@ -198,6 +314,12 @@ public class Spectrum extends Enemigo {
         }
     }
 
+    /**
+     * Aplica daño si el enemigo está disponible y activa su reacción visual si sigue disponible.
+     *
+     * @param cantidad puntos de daño que se intentan aplicar
+     * @return {@code true} si se aplicó el daño
+     */
     @Override
     public boolean recibirDanio(int cantidad) {
         if (!estaDisponible()) {
@@ -208,6 +330,12 @@ public class Spectrum extends Enemigo {
         return recibido;
     }
 
+    /**
+     * Intenta dañar al jugador cercano cuando el enemigo está disponible y terminó la espera.
+     *
+     * @param jugador jugador con el que interactúa el enemigo o el escenario
+     * @param nivel nivel que contiene los elementos del juego
+     */
     @Override
     public void atacar(Jugador jugador, Nivel nivel) {
         if (!estaDisponible() || !puedeAtacar() || jugador == null || jugador.estaMuerto()) {
@@ -220,6 +348,14 @@ public class Spectrum extends Enemigo {
         }
     }
 
+    /**
+     * Actualiza animaciones y procesa la persecución, el ataque o la espera para renacer.
+     * Ignora tiempos no positivos o no finitos.
+     *
+     * @param dt tiempo transcurrido en segundos
+     * @param jugador jugador con el que interactúa el enemigo o el escenario
+     * @param nivel nivel que contiene los elementos del juego
+     */
     @Override
     public void actualizar(double dt, Jugador jugador, Nivel nivel) {
         if (dt <= 0.0 || !Double.isFinite(dt)) return;
@@ -245,6 +381,9 @@ public class Spectrum extends Enemigo {
         }
     }
 
+    /**
+     * Programa el renacimiento tras la primera muerte o la eliminación definitiva tras la segunda.
+     */
     @Override
     public void morir() {
         if (estaVivo()) {
