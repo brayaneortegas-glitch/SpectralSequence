@@ -1,0 +1,36 @@
+name: Pruebas del juego
+on:
+  pull_request:
+    branches: [dev]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Preparar Java y las dependencias del juego
+        run: mvn -B test-compile dependency:build-classpath -Dmdep.outputFile=target/dependencias.txt
+      - name: Compilar los formularios de IntelliJ
+        run: |
+          mkdir -p "$RUNNER_TEMP/idea"
+          curl --fail --location --retry 2 --silent --show-error https://download.jetbrains.com/idea/ideaIC-2024.3.tar.gz |
+            tar -xz -C "$RUNNER_TEMP/idea" --strip-components=1 --wildcards --no-wildcards-match-slash '*/lib/*.jar' '*/plugins/java/lib/*.jar'
+          ant -f .github/formularios.xml -Didea="$RUNNER_TEMP/idea"
+      - name: Probar la lógica y la navegación de las pantallas
+        run: |
+          export CLASSPATH="$PWD/target/classes:$PWD/target/test-classes:$RUNNER_TEMP/idea/lib/forms_rt.jar:$(cat target/dependencias.txt)"
+          cd "$RUNNER_TEMP"
+          for prueba in PruebaControladorJuego PruebaArenaArghon PruebaPanelJuego PruebaCicloJuego; do
+            java -Djava.awt.headless=true "MVC.controlador.$prueba"
+          done
+          xvfb-run -a java -Djava.awt.headless=false MVC.PruebaFinPartida --automatico
