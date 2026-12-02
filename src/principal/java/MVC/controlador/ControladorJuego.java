@@ -208,10 +208,10 @@ public class ControladorJuego {
             if (bala.impactar(impacto.obtenerObjetivo()) && bala.obtenerOrigen() == Proyectil.Origen.JUGADOR) {
                 jugador.registrarImpactoValido();
                 if (impacto.obtenerObjetivo() instanceof Arghon arghon && arghon.estaDerrotado()) {
-                    agregarRecompensaFinal("arghon", 1000);
+                    agregarRecompensaFinal("arghon", 2500);
                 }
                 if (impacto.obtenerObjetivo() instanceof Espectro enemigo && !enemigo.estaVivo()) {
-                    partida.agregarPuntos("spectrum-" + enemigo.obtenerIdentificador() + "-" + enemigo.obtenerEstado(), 100);
+                    partida.agregarPuntos("spectrum-" + enemigo.obtenerIdentificador() + "-" + enemigo.obtenerEstado(), 300);
                 }
             }
         }
