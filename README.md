@@ -30,7 +30,7 @@ El código sigue el patrón **Modelo–Vista–Controlador (MVC)**, que separa l
 | `src/principal/java/MVC/vista` | Ventana principal, menús, formularios y dibujo del juego mediante Swing y AWT. |
 | `src/principal/java/MVC/controlador` | Entrada del teclado y mando, ciclo de actualización, audio y coordinación de la partida. |
 | `src/principal/recursos` | Imágenes, sonidos y otros recursos visuales. |
-| `src/pruebas/java` | Pruebas de distintos componentes del juego. |
+| `src/principal/java/MVC/pruebas/prueba` | Pruebas de distintos componentes del juego. |
 
 El punto de entrada es `MVC.Principal`, que abre la ventana principal. Al comenzar una partida, `Juego` crea el controlador y el panel del juego. `CicloJuego` actualiza la lógica y solicita el redibujado; `ControladorJuego` coordina el movimiento, las colisiones, la puntuación y el final de la partida.
 

@@ -30,7 +30,7 @@
 
     <build>
         <sourceDirectory>src/principal/java</sourceDirectory>
-        <testSourceDirectory>src/pruebas/java</testSourceDirectory>
+        <testSourceDirectory>src/principal/java/MVC/pruebas/java</testSourceDirectory>
         <resources>
             <resource>
                 <directory>src/principal/recursos</directory>

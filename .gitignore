@@ -14,7 +14,7 @@ target/
 *.ipr
 .idea
 .mvn
-src/pruebas
+src/principal/java/MVC/pruebas
 
 ### Eclipse ###
 .apt_generated

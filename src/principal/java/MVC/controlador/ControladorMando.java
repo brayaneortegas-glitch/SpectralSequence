@@ -13,7 +13,7 @@ import java.awt.*;
  *
  * @author Brayan Estiven Ortega Soto
  */
-public class ControladorMando {
+public class    ControladorMando {
     /** Desplazamiento mínimo de la palanca para iniciar movimiento. */
     private float rangoMuerto = 0.25f;
     /** Valor mínimo del gatillo derecho que cuenta como disparo. */
